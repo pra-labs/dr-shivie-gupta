@@ -62,7 +62,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
+    <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
           <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#2D4A3E] text-[#C5A059] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">

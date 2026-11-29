@@ -27,6 +27,7 @@
     "heroSubtitleAfter": "A quiet, unhurried space for personal anxiety, couple relationships, and family harmony—conducted strictly by phone call with optional Reiki healing on request.",
     "ctaRequestSession": "Request a voice session",
     "ctaCallHours": "Call during practice hours",
+    "ctaCallHoursSub": "10 AM – 7 PM IST • +91 98378 91692",
     "pillars": {
       "yearsTitle": "35+ Years",
       "yearsSub": "Experienced presence",
@@ -303,6 +304,8 @@
     "namePlaceholder": "How should we address you?",
     "phoneLabel": "Phone number for audio call *",
     "phonePlaceholder": "e.g. +91 98378 12345",
+    "phoneHint": "10-digit Indian mobile or +91 format",
+    "phoneValid": "Valid phone number format",
     "serviceLabel": "Session type",
     "timeLabel": "Preferred call window",
     "emailLabel": "Email address (optional)",

@@ -12,7 +12,7 @@ export function ConnectClient() {
   const c = t.connect;
 
   return (
-    <div className="py-10 sm:py-16 lg:py-20 space-y-10 sm:space-y-16">
+    <div className="py-10 sm:py-16 lg:py-20 space-y-10 sm:space-y-16 overflow-x-hidden max-w-full">
       {/* Header */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3 pb-2 sm:pb-4">
         <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-[#9E4A2A]">
@@ -28,9 +28,9 @@ export function ConnectClient() {
 
       {/* Main Grid */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start min-w-0 max-w-full">
           {/* Form Column */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="order-1 lg:order-2 lg:col-span-7 min-w-0 max-w-full">
             <Suspense
               fallback={
                 <div className="p-8 text-center text-xs text-[#52635A] bg-white rounded-3xl border border-[#E8E0D2]">
@@ -43,7 +43,7 @@ export function ConnectClient() {
           </div>
 
           {/* Contact Details Column */}
-          <div className="order-2 lg:order-1 lg:col-span-5 space-y-6 sm:space-y-8">
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-6 sm:space-y-8 min-w-0 max-w-full">
             <div className="bg-[#F2EDE4] p-6 sm:p-8 rounded-3xl border border-[#E8E0D2] space-y-5">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2924]">
                 {c.detailsTitle}

@@ -71,9 +71,10 @@ export function HomeClient() {
               data-umami-event="session_cta_click"
               data-umami-event-channel="call"
               data-umami-event-lang={lang}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white border border-[#2D4A3E]/30 text-[#2D4A3E] font-medium text-xs sm:text-sm hover:bg-[#FAF8F5] transition-all"
+              className="w-full sm:w-auto inline-flex flex-col items-center justify-center px-7 py-2.5 rounded-full bg-white border border-[#2D4A3E]/30 text-[#2D4A3E] hover:bg-[#FAF8F5] transition-all"
             >
-              <span>{h.ctaCallHours}</span>
+              <span className="font-medium text-xs sm:text-sm leading-tight">{h.ctaCallHours}</span>
+              <span className="text-[10px] text-[#52635A] font-normal mt-0.5">{h.ctaCallHoursSub}</span>
             </a>
           </div>
 

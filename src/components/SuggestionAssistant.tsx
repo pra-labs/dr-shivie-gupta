@@ -97,6 +97,7 @@ export function SuggestionAssistant() {
   const a = t.assistant;
 
   const [isOpen, setIsOpen] = useState(false);
+  const [isNearFooter, setIsNearFooter] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
@@ -125,6 +126,17 @@ export function SuggestionAssistant() {
       scrollToBottom();
     }
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsNearFooter(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleCustomOpen = () => {
@@ -228,7 +240,11 @@ export function SuggestionAssistant() {
   return (
     <>
       {/* Floating Trigger Button (Desktop Only) */}
-      <div className="hidden md:block fixed bottom-5 right-5 z-40">
+      <div
+        className={`hidden md:block fixed bottom-5 right-5 z-40 transition-opacity duration-200 ${
+          isNearFooter ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+      >
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}

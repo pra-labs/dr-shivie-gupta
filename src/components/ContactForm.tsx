@@ -37,11 +37,16 @@ export function ContactForm() {
   const serviceQuery = searchParams.get("service");
   const computedDefault = useMemo(() => resolveInitialService(serviceQuery), [serviceQuery]);
   const [userSelectedService, setUserSelectedService] = useState<string | null>(null);
+  const [phoneValue, setPhoneValue] = useState<string>("");
 
   const activeService = userSelectedService ?? computedDefault;
+  const digitsOnly = phoneValue.replace(/\D/g, "");
+  const isPhoneValid =
+    /^(?:91)?[6-9]\d{9}$/.test(digitsOnly) &&
+    (digitsOnly.length === 10 || digitsOnly.length === 12);
 
   return (
-    <div className="bg-white p-6 sm:p-10 rounded-3xl border border-[#E8E0D2] shadow-sm">
+    <div className="w-full max-w-full min-w-0 bg-white p-6 sm:p-10 rounded-3xl border border-[#E8E0D2] shadow-sm">
       <div className="flex items-center gap-2 mb-2 text-[#2D4A3E]">
         <PhoneCall className="w-5 h-5 text-[#9E4A2A]" />
         <h2 className="font-serif text-2xl font-bold text-[#1F2924]">
@@ -109,28 +114,45 @@ export function ContactForm() {
               )}
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="phone" className="block text-xs font-medium text-[#1F2924] mb-1.5">
                 {t.contactForm.phoneLabel}
               </label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                required
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder={t.contactForm.phonePlaceholder}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] placeholder:text-sm placeholder:text-[#52635A]/60 focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
-              />
+              <div className="relative">
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phoneValue}
+                  onChange={(e) => setPhoneValue(e.target.value)}
+                  placeholder={t.contactForm.phonePlaceholder}
+                  className="w-full max-w-full min-w-0 min-h-[48px] px-4 pr-10 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] placeholder:text-sm placeholder:text-[#52635A]/60 focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
+                />
+                {isPhoneValid && (
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+              <p
+                className={`text-[11px] mt-1 ${
+                  isPhoneValid ? "text-emerald-700 font-medium" : "text-[#52635A]/80"
+                }`}
+              >
+                {isPhoneValid ? t.contactForm.phoneValid : t.contactForm.phoneHint}
+              </p>
               {state.errors?.phone && (
                 <p className="text-[11px] text-[#9E4A2A] mt-1">{state.errors.phone[0]}</p>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+            <div className="min-w-0">
               <label htmlFor="serviceType" className="block text-xs font-medium text-[#1F2924] mb-1.5">
                 {t.contactForm.serviceLabel}
               </label>
@@ -139,7 +161,7 @@ export function ContactForm() {
                 name="serviceType"
                 value={activeService}
                 onChange={(e) => setUserSelectedService(e.target.value)}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
+                className="w-full max-w-full min-w-0 truncate min-h-[48px] px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
               >
                 {t.contactForm.serviceOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -149,7 +171,7 @@ export function ContactForm() {
               </select>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="preferredTime" className="block text-xs font-medium text-[#1F2924] mb-1.5">
                 {t.contactForm.timeLabel}
               </label>
@@ -157,7 +179,7 @@ export function ContactForm() {
                 id="preferredTime"
                 name="preferredTime"
                 defaultValue="Morning (10 AM - 1 PM)"
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
+                className="w-full max-w-full min-w-0 truncate min-h-[48px] px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-sm text-[#1F2924] focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all shadow-2xs"
               >
                 {t.contactForm.timeOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
