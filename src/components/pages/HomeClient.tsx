@@ -146,13 +146,24 @@ export function HomeClient() {
                 {h.reikiCalloutDesc}
               </p>
             </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D4A3E] hover:underline shrink-0"
-            >
-              <span>{h.reikiCalloutLink}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://wa.me/919575004555?text=Hello%20Arpita%20Gupta,%20I%20would%20like%20to%20enquire%20about%20a%20Tarot%20Guidance%20session."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E4A2A] hover:underline"
+              >
+                <span>WhatsApp Arpita (Tarot)</span>
+              </a>
+              <span className="text-[#E8E0D2]">•</span>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D4A3E] hover:underline"
+              >
+                <span>{h.reikiCalloutLink}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

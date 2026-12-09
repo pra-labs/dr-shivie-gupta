@@ -63,7 +63,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-2">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4 lg:gap-6">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
           <img
             src="/images/logo.jpg"
@@ -74,7 +74,7 @@ export function Navbar() {
             <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2D4A3E] block leading-none truncate">
               {t.nav.brandName}
             </span>
-            <span className="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-[#9E4A2A] hidden sm:block whitespace-nowrap">
+            <span className="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-[#9E4A2A] hidden sm:block truncate">
               {t.nav.brandSubtitle}
             </span>
           </div>
