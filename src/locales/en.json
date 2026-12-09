@@ -43,6 +43,7 @@
     "reikiCalloutTitle": "Reiki Energy Balancing & Tarot Guidance — Optional on Request",
     "reikiCalloutDesc": "Traditional Usui Reiki by Dr. Shivie Gupta (₹1,000 / 45 mins) for bodily stillness and sleep support. For Tarot Guidance sessions, connect with Arpita Gupta at +91 957500 4555.",
     "reikiCalloutLink": "View all service details",
+    "reikiCalloutTarotCta": "WhatsApp Arpita (Tarot)",
     "journeyEyebrow": "Client Journey",
     "journeyTitle": "How a Voice Session Unfolds",
     "journeySubtitle": "A calm, step-by-step process designed so first-time callers feel clear, comfortable, and unhurried.",
@@ -159,7 +160,7 @@
   },
   "about": {
     "badge": "Shivie's Healing & Counselling • ~35 Years Dedicated Practice • Dayalbagh, Agra",
-    "title": "About Shivie's Healing & Counselling & Dr. Shivie Gupta",
+    "title": "About Shivie's Healing & Counselling — Dr. Shivie Gupta",
     "p1": "With approximately 35 years of dedicated counselling experience, Dr. Shivie Gupta has walked alongside hundreds of individuals, couples, and families navigating emotional turmoil, relational strain, life transitions, and self-doubt.",
     "p2": "Her therapeutic philosophy is anchored in deep, patient active listening and confidential guidance. Recognizing that facing a therapist in a formal clinic or over high-stress video calls can heighten vulnerability and self-consciousness, Dr. Gupta conducts all counselling sessions exclusively via telephone/voice call—allowing clients to speak from their personal sanctuary in total safety and comfort, in either Hindi or English.",
     "p3": "As a secondary wellness complement, Dr. Gupta also offers traditional Usui Reiki biofield balancing strictly upon request for clients who wish to cultivate somatic calm and relaxation alongside their emotional journey.",
@@ -195,7 +196,7 @@
     "firstCallBadge": "First-Time Callers",
     "firstCallTitle": "What to Expect on Your First Call",
     "firstCallDesc": "There is no need to prepare formal notes or rehearse your concerns, and you are warmly welcome to speak in Hindi or English. Dr. Shivie Gupta guides the conversation with patient, non-judgmental listening. No video cameras are ever used, and whatever you share remains strictly between you and Dr. Gupta.",
-    "searchPlaceholder": "Search topics (e.g. phone, confidentiality, fees, rishte, reiki)...",
+    "searchPlaceholder": "Search topics (e.g. phone, privacy, fees, Reiki)...",
     "clearBtn": "Clear",
     "clearAria": "Clear search query",
     "noResultsBefore": "No matching answers found for",
@@ -249,11 +250,6 @@
         "answer": "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9634512156."
       },
       {
-        "category": "Reiki (Optional)",
-        "question": "Is Reiki compulsory or is it a separate offering?",
-        "answer": "Reiki is completely optional and secondary. Dr. Shivie Gupta's primary practice is voice-only counselling. Traditional Usui Reiki is available exclusively for clients who specifically express interest in subtle energy balancing and deep relaxation."
-      },
-      {
         "category": "Counselling",
         "question": "Is counselling suitable for emergency mental health crises?",
         "answer": "No. Voice counselling with Dr. Shivie Gupta is an emotional support and personal guidance practice. It is not an emergency crisis intervention hotline or psychiatric emergency service. Individuals experiencing severe acute distress or crisis should contact national helplines (such as Tele-MANAS at 14416 in India) or visit a local hospital immediately."
@@ -262,11 +258,6 @@
         "category": "Hindi & Local",
         "question": "Is voice-only phone counselling just as effective as in-person sessions?",
         "answer": "Yes, completely. Speaking over a phone call lets you open up from the peace of your home without hesitation, camera anxiety, or clinic travel. With ~35 years of experience, Dr. Shivie Gupta listens with full attention and complete confidentiality."
-      },
-      {
-        "category": "Hindi & Local",
-        "question": "How do I book or schedule a session?",
-        "answer": "You can submit your name, phone number, and preferred time through the 'Request Session' form on this website, or call/WhatsApp directly at +91 9634512156 to schedule your session."
       },
       {
         "category": "Hindi & Local",

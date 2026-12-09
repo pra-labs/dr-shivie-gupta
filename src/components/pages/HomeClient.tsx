@@ -153,7 +153,7 @@ export function HomeClient() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E4A2A] hover:underline"
               >
-                <span>WhatsApp Arpita (Tarot)</span>
+                <span>{h.reikiCalloutTarotCta}</span>
               </a>
               <span className="text-[#E8E0D2]">•</span>
               <Link
