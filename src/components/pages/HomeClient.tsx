@@ -21,10 +21,10 @@ export function HomeClient() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-[#2D4A3E]/5 rounded-full blur-2xl pointer-events-none -z-10" />
 
-        <div className="absolute -top-6 -left-8 text-[#2D4A3E] opacity-20 hidden md:block">
+        <div className="absolute -top-6 -left-8 text-[#2D4A3E] opacity-20 hidden md:block animate-calm-breath pointer-events-none">
           <BotanicalLeafMotif size={130} />
         </div>
-        <div className="absolute top-12 -right-8 text-[#9E4A2A] opacity-15 hidden md:block rotate-45">
+        <div className="absolute top-12 -right-8 text-[#9E4A2A] opacity-15 hidden md:block rotate-45 animate-slow-spin pointer-events-none">
           <RelationshipArcsMotif size={140} />
         </div>
 
