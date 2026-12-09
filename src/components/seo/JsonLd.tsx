@@ -35,9 +35,56 @@ export function ComprehensiveJsonLd() {
         },
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": siteConfig.location.locality,
+          "addressLocality": `${siteConfig.location.locality}, ${siteConfig.location.city}`,
           "addressRegion": siteConfig.location.state,
-          "addressCountry": siteConfig.location.country,
+          "postalCode": "282005",
+          "addressCountry": "IN",
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "19:00",
+          },
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Counselling, Reiki & Tarot Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Individual Voice Counselling (50 mins)" },
+              "price": "1200",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Couple & Relationship Counselling (60 mins)" },
+              "price": "1800",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Family Counselling (60 mins)" },
+              "price": "2200",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Traditional Usui Reiki Energy Balancing (45 mins)" },
+              "price": "1000",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tarot Guidance Session",
+                "provider": { "@type": "Person", "name": "Arpita Gupta", "telephone": "+91-957500-4555" },
+              },
+            },
+          ],
         },
       },
 
@@ -63,9 +110,56 @@ export function ComprehensiveJsonLd() {
         ],
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": siteConfig.location.locality,
+          "addressLocality": `${siteConfig.location.locality}, ${siteConfig.location.city}`,
           "addressRegion": siteConfig.location.state,
-          "addressCountry": siteConfig.location.country,
+          "postalCode": "282005",
+          "addressCountry": "IN",
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "19:00",
+          },
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Counselling, Reiki & Tarot Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Individual Voice Counselling (50 mins)" },
+              "price": "1200",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Couple & Relationship Counselling (60 mins)" },
+              "price": "1800",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Family Counselling (60 mins)" },
+              "price": "2200",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Traditional Usui Reiki Energy Balancing (45 mins)" },
+              "price": "1000",
+              "priceCurrency": "INR",
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tarot Guidance Session",
+                "provider": { "@type": "Person", "name": "Arpita Gupta", "telephone": "+91-957500-4555" },
+              },
+            },
+          ],
         },
       },
 

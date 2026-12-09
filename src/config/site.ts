@@ -4,9 +4,9 @@ export const siteConfig = {
   practitionerName: "Dr. Shivie Gupta",
   name: "Shivie's Healing & Counselling",
   credentials: "Dr. Shivie Gupta • Reiki, Tarot Guidance & Counselling (~35 Years Experience)",
-  title: "Shivie's Healing & Counselling — Dr. Shivie Gupta | Reiki, Tarot Guidance & Counselling",
+  title: "Dr. Shivie Gupta | Phone Counselling, Reiki & Tarot (India)",
   description:
-    "Shivie's Healing & Counselling: Confidential voice-only counselling, Tarot guidance, and Reiki healing with ~35 years of experience by Dr. Shivie Gupta based in Dayalbagh, Agra.",
+    "35+ years experience in Dayalbagh, Agra. Confidential Hindi & English audio counselling, Reiki & Tarot guidance across India. Sessions from ₹1,200.",
   url: "https://dr-shivie-gupta.vercel.app",
   ogImage: "/images/og-image.png",
   logo: "/images/logo.jpg",
