@@ -6,7 +6,13 @@ import { siteConfig } from "@/config/site";
 import { SessionCardsCarousel } from "@/components/SessionCardsCarousel";
 import { BreathingGuide } from "@/components/wellness/BreathingGuide";
 import { ThoughtUnloader } from "@/components/wellness/ThoughtUnloader";
+import dynamic from "next/dynamic";
 import { BotanicalLeafMotif, CalmWavesMotif, RelationshipArcsMotif } from "@/components/motifs/SanctuaryMotifs";
+
+const CalmLottie = dynamic(
+  () => import("@/components/CalmLottie").then((m) => m.CalmLottie),
+  { ssr: false }
+);
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/analytics";
 
@@ -30,6 +36,9 @@ export function HomeClient() {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8">
           {/* Eyebrow badge */}
+          <div className="flex justify-center">
+            <CalmLottie src="/animations/inner-peace.lottie" className="w-24 h-24 sm:w-28 sm:h-28" speed={0.65} />
+          </div>
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F2EDE4] border border-[#E8E0D2] text-[#2D4A3E] text-[11px] sm:text-xs font-medium tracking-wide shadow-2xs whitespace-normal">
             <Clock className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
             <span>{h.heroBadge}</span>
