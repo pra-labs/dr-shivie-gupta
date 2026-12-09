@@ -65,16 +65,18 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4 lg:gap-6">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <img
-            src="/images/logo.jpg"
-            alt={t.nav.brandName}
-            className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform shrink-0 border border-[#C5A059]/40"
-          />
-          <div className="min-w-0">
+          <div className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 overflow-hidden rounded-full border border-[#C5A059]/40 bg-[#f6f3ec] shadow-sm group-hover:scale-105 transition-transform">
+            <img
+              src="/images/logo.jpg"
+              alt={t.nav.brandName}
+              className="h-full w-full object-cover scale-125"
+            />
+          </div>
+          <div className="min-w-0 flex flex-col justify-center">
             <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2D4A3E] block leading-none truncate">
               {t.nav.brandName}
             </span>
-            <span className="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-[#9E4A2A] hidden sm:block truncate">
+            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-[#9E4A2A] hidden sm:block truncate">
               {t.nav.brandSubtitle}
             </span>
           </div>
