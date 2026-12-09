@@ -89,6 +89,58 @@ textarea,
   padding-right: env(safe-area-inset-right, 0px);
 }
 
+/* Calm Sanctuary Motion */
+@keyframes calm-breath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.28;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aura-shimmer {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-calm-breath {
+  animation: calm-breath 9s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 48s linear infinite;
+}
+
+.animate-aura-shimmer {
+  animation: aura-shimmer 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-calm-breath,
+  .animate-slow-spin,
+  .animate-aura-shimmer {
+    animation: none;
+  }
+}
+
 /* Custom aesthetic accents */
 .bg-alabaster {
   background-color: #FAF8F5;

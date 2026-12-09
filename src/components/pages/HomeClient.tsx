@@ -137,7 +137,7 @@ export function HomeClient() {
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E0D2] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#C5A059] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#C5A059] shrink-0 animate-aura-shimmer" />
                 <h4 className="font-serif text-base sm:text-lg font-bold text-[#1F2924]">
                   {h.reikiCalloutTitle}
                 </h4>
