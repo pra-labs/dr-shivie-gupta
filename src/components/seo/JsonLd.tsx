@@ -20,7 +20,7 @@ export function ComprehensiveJsonLd() {
         "inLanguage": ["en-IN", "hi-IN"],
       },
 
-      // 2. ProfessionalService Entity (SamvadUrja)
+      // 2. ProfessionalService Entity (Shivie's Healing & Counselling)
       {
         "@type": "ProfessionalService",
         "@id": `${siteConfig.url}/#organization`,
@@ -50,7 +50,7 @@ export function ComprehensiveJsonLd() {
         "worksFor": {
           "@id": `${siteConfig.url}/#organization`,
         },
-        "description": `Founder of SamvadUrja with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus optional Reiki healing in Dayalbagh, Agra.`,
+        "description": `Founder of Shivie's Healing & Counselling with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus optional Reiki healing in Dayalbagh, Agra.`,
         "url": siteConfig.url,
         "telephone": siteConfig.phone,
         "email": siteConfig.email,

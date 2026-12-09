@@ -35,7 +35,7 @@ export function identifyUmami(
   }
 }
 
-const WHATSAPP_NUMBER = "919837891692";
+const WHATSAPP_NUMBER = "919634512156";
 
 export function getWhatsAppUrl(lang: Language, customText?: string): string {
   if (customText) {
@@ -44,8 +44,8 @@ export function getWhatsAppUrl(lang: Language, customText?: string): string {
 
   const greeting =
     lang === "hi"
-      ? "नमस्ते डॉ. शिवी गुप्ता जी, मैंने संवाद ऊर्जा (SamvadUrja) वेबसाइट देखी और फ़ोन परामर्श के बारे में बात करना चाहता/चाहती हूँ।"
-      : "Hello Dr. Shivie Gupta, I visited SamvadUrja and would like to enquire about a voice counselling session. I am comfortable speaking in English or Hindi.";
+      ? "नमस्ते डॉ. शिवी गुप्ता जी, मैंने शिवीज़ हीलिंग एंड काउंसलिंग वेबसाइट देखी और फ़ोन परामर्श के बारे में बात करना चाहता/चाहती हूँ।"
+      : "Hello Dr. Shivie Gupta, I visited Shivie's Healing & Counselling and would like to enquire about a voice counselling session. I am comfortable speaking in English or Hindi.";
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(greeting)}`;
 }

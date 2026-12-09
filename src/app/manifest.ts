@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SamvadUrja — Dr. Shivie Gupta | Voice-Only Counselling & Reiki",
-    short_name: "SamvadUrja",
+    name: "Shivie's Healing & Counselling — Dr. Shivie Gupta | Voice-Only Counselling & Reiki",
+    short_name: "Shivie's Healing & Counselling",
     description:
-      "SamvadUrja: Confidential voice-only counselling and optional Reiki healing by Dr. Shivie Gupta (~35 years experience, Dayalbagh, Agra).",
+      "Shivie's Healing & Counselling: Confidential voice-only counselling and optional Reiki healing by Dr. Shivie Gupta (~35 years experience, Dayalbagh, Agra).",
     start_url: "/",
     display: "standalone",
     background_color: "#FAF8F5",

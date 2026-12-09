@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: "%s | SamvadUrja — Dr. Shivie Gupta",
+    template: "%s | Shivie's Healing & Counselling — Dr. Shivie Gupta",
   },
   description: siteConfig.description,
   keywords: [
-    "SamvadUrja",
-    "Samvad Urja",
-    "संवाद ऊर्जा",
+    "Shivie's Healing & Counselling",
+    "Shivie's Healing & Counselling",
+    "शिवीज़ हीलिंग एंड काउंसलिंग",
     "Voice counselling India",
     "Dr. Shivie Gupta",
     "Audio phone counselling",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: "SamvadUrja — Dr. Shivie Gupta",
+    siteName: "Shivie's Healing & Counselling — Dr. Shivie Gupta",
     images: [
       {
         url: siteConfig.ogImage,

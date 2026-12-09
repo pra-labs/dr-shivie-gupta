@@ -228,7 +228,7 @@ export function SuggestionAssistant() {
           },
           secondaryAction: {
             label: a.fallbackAction2,
-            href: "tel:+919837891692",
+            href: "tel:+919634512156",
           },
         },
       ]);

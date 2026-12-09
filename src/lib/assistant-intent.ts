@@ -135,8 +135,8 @@ Whenever you feel comfortable, you can explore session details on [Services & Pr
         href: "/services",
       },
       secondaryAction: {
-        label: "Gentle Inquiries (+91 98378 91692)",
-        href: "tel:+919837891692",
+        label: "Gentle Inquiries (+91 96345 12156)",
+        href: "tel:+919634512156",
       },
     };
   }
@@ -186,7 +186,7 @@ Whenever you and your family are ready to speak, **Family Voice Counselling** of
       },
       secondaryAction: {
         label: "Speak with Dr. Gupta",
-        href: "tel:+919837891692",
+        href: "tel:+919634512156",
       },
     };
   }
@@ -208,7 +208,7 @@ Whether you choose to speak together or start with individual clarity first, sup
       },
       secondaryAction: {
         label: "Soft WhatsApp Note",
-        href: "https://wa.me/919837891692?text=Hello%20Dr.%20Shivie%20Gupta,%20I%20would%20like%20to%20learn%20more%20about%20couple%20guidance%20sessions.",
+        href: "https://wa.me/919634512156?text=Hello%20Dr.%20Shivie%20Gupta,%20I%20would%20like%20to%20learn%20more%20about%20couple%20guidance%20sessions.",
       },
     };
   }
@@ -252,7 +252,7 @@ Monday to Saturday, 10:00 AM – 7:00 PM IST via private phone or WhatsApp voice
 
 *Would you like to take your time reading through our [Client Guide](/guide), or is there a particular day or time of day when your space feels quietest?*
 
-Whenever you are ready, you can submit your details at [Request a Voice Session](/connect) or reach out directly at **+91 98378 91692**.`,
+Whenever you are ready, you can submit your details at [Request a Voice Session](/connect) or reach out directly at **+91 96345 12156**.`,
       suggestedAction: {
         label: "View Client Guide",
         href: "/guide",

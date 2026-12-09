@@ -70,7 +70,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    setLangState(activeLang);
+    queueMicrotask(() => setLangState(activeLang));
     document.documentElement.lang = activeLang;
     identifyUmami({ preferred_lang: activeLang });
   }, []);

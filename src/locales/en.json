@@ -1,7 +1,7 @@
 {
   "nav": {
-    "brandName": "SamvadUrja",
-    "brandSubtitle": "Dr. Shivie Gupta • Voice Counselling & Healing",
+    "brandName": "Shivie's Healing & Counselling",
+    "brandSubtitle": "Dr. Shivie Gupta • Reiki, Tarot Guidance & Counselling",
     "home": "Home",
     "about": "About",
     "services": "Services & Pricing",
@@ -24,10 +24,10 @@
     "heroTitleMid": "for",
     "heroTitleHighlight2": "inner peace & clarity",
     "heroSubtitleBefore": "Empathetic, private telephone sessions by",
-    "heroSubtitleAfter": "A quiet, unhurried space for personal anxiety, couple relationships, and family harmony—conducted strictly by phone call with optional Reiki healing on request.",
+    "heroSubtitleAfter": "A journey from stress to peace and harmony in relationships — Reiki, Tarot Guidance & Counselling conducted strictly by confidential phone or WhatsApp audio call.",
     "ctaRequestSession": "Request a voice session",
     "ctaCallHours": "Call during practice hours",
-    "ctaCallHoursSub": "10 AM – 7 PM IST • +91 98378 91692",
+    "ctaCallHoursSub": "10 AM – 7 PM IST • +91 96345 12156",
     "pillars": {
       "yearsTitle": "35+ Years",
       "yearsSub": "Experienced presence",
@@ -40,8 +40,8 @@
     "offeringsEyebrow": "Transparent Pricing & Scope",
     "offeringsTitle": "Primary Counselling Services",
     "offeringsSubtitle": "All sessions take place strictly over audio/phone call. No webcam requirements, clinic travel, or waiting rooms.",
-    "reikiCalloutTitle": "Reiki Energy Balancing — Optional on Request (₹1,000 / 45 mins)",
-    "reikiCalloutDesc": "Traditional Usui biofield relaxation offered as a secondary wellness complement for bodily stillness and sleep support.",
+    "reikiCalloutTitle": "Reiki Energy Balancing & Tarot Guidance — Optional on Request",
+    "reikiCalloutDesc": "Traditional Usui Reiki by Dr. Shivie Gupta (₹1,000 / 45 mins) for bodily stillness and sleep support. For Tarot Guidance sessions, connect with Arpita Gupta at +91 957500 4555.",
     "reikiCalloutLink": "View all service details",
     "journeyEyebrow": "Client Journey",
     "journeyTitle": "How a Voice Session Unfolds",
@@ -111,7 +111,7 @@
         "desc": "A private, comforting space over phone call to reflect on anxiety loops, life dilemmas, emotional fatigue, and personal clarity.",
         "areas": [
           "Stress, overthinking, and persistent worry",
-          "Navigating grief, career transitions, and emotional lows",
+          "Navigating grief, life transitions, and emotional lows",
           "Building grounded self-worth and emotional boundaries"
         ],
         "cta": "Request Individual Session"
@@ -158,8 +158,8 @@
     "whatsappBtn": "Message on WhatsApp"
   },
   "about": {
-    "badge": "SamvadUrja • ~35 Years Dedicated Practice • Dayalbagh, Agra",
-    "title": "About SamvadUrja & Dr. Shivie Gupta",
+    "badge": "Shivie's Healing & Counselling • ~35 Years Dedicated Practice • Dayalbagh, Agra",
+    "title": "About Shivie's Healing & Counselling & Dr. Shivie Gupta",
     "p1": "With approximately 35 years of dedicated counselling experience, Dr. Shivie Gupta has walked alongside hundreds of individuals, couples, and families navigating emotional turmoil, relational strain, life transitions, and self-doubt.",
     "p2": "Her therapeutic philosophy is anchored in deep, patient active listening and confidential guidance. Recognizing that facing a therapist in a formal clinic or over high-stress video calls can heighten vulnerability and self-consciousness, Dr. Gupta conducts all counselling sessions exclusively via telephone/voice call—allowing clients to speak from their personal sanctuary in total safety and comfort, in either Hindi or English.",
     "p3": "As a secondary wellness complement, Dr. Gupta also offers traditional Usui Reiki biofield balancing strictly upon request for clients who wish to cultivate somatic calm and relaxation alongside their emotional journey.",
@@ -246,7 +246,7 @@
       {
         "category": "Counselling",
         "question": "What are the session charges and how do I schedule an appointment?",
-        "answer": "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9837891692."
+        "answer": "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9634512156."
       },
       {
         "category": "Reiki (Optional)",
@@ -266,7 +266,7 @@
       {
         "category": "Hindi & Local",
         "question": "How do I book or schedule a session?",
-        "answer": "You can submit your name, phone number, and preferred time through the 'Request Session' form on this website, or call/WhatsApp directly at +91 9837891692 to schedule your session."
+        "answer": "You can submit your name, phone number, and preferred time through the 'Request Session' form on this website, or call/WhatsApp directly at +91 9634512156 to schedule your session."
       },
       {
         "category": "Hindi & Local",
@@ -448,12 +448,12 @@
     "crisisNotice": "Gentle voice consultations. For acute distress or crises, please call Tele-MANAS (14416).",
     "placeholder": "Share whatever is on your mind...",
     "sendAria": "Send message",
-    "initialGreeting": "Namaste and welcome to **SamvadUrja**. I am here to offer a calm, unhurried space for your thoughts.\n\nDr. Shivie Gupta brings **over 35 years** of compassionate listening from Dayalbagh, Agra. All consultations take place strictly via confidential telephone or WhatsApp audio call (in Hindi or English), so there is never any video pressure.\n\n*Take your time. What is feeling heavy or in need of gentle care today?*\n\nWhenever you are ready, you can explore the sanctuary of options on [Services & Pricing](/services) or read our gentle [Client Guide](/guide).",
+    "initialGreeting": "Namaste and welcome to **Shivie's Healing & Counselling**. I am here to offer a calm, unhurried space for your thoughts.\n\nDr. Shivie Gupta brings **over 35 years** of compassionate listening from Dayalbagh, Agra. All consultations take place strictly via confidential telephone or WhatsApp audio call (in Hindi or English), so there is never any video pressure.\n\n*Take your time. What is feeling heavy or in need of gentle care today?*\n\nWhenever you are ready, you can explore the sanctuary of options on [Services & Pricing](/services) or read our gentle [Client Guide](/guide).",
     "initialAction1": "Explore Session Ways",
     "initialAction2": "Read Client Guide",
     "fallbackReply": "Thank you for sharing. Dr. Shivie Gupta offers compassionate, confidential phone consultations for personal wellbeing, relationship communication, and family harmony. Whenever you feel ready, you can explore [Services & Pricing](/services) or leave a quiet note on [Request a Voice Session](/connect).",
     "fallbackAction1": "Explore Services",
-    "fallbackAction2": "Gentle Inquiries (+91 98378 91692)",
+    "fallbackAction2": "Gentle Inquiries (+91 96345 12156)",
     "quickChips": [
       "Feeling overwhelmed lately",
       "Tension in relationships",
@@ -464,9 +464,9 @@
     ]
   },
   "footer": {
-    "brandTitle": "SamvadUrja",
+    "brandTitle": "Shivie's Healing & Counselling",
     "brandPractitioner": "by Dr. Shivie Gupta (~35 Yrs Exp)",
-    "desc": "SamvadUrja: Confidential voice-only counselling for individuals, couples, and families across India, with optional Reiki healing by Dr. Shivie Gupta (~35 years of dedicated practice in Dayalbagh, Agra).",
+    "desc": "Shivie's Healing & Counselling: Confidential voice-only counselling for individuals, couples, and families across India, with optional Reiki healing by Dr. Shivie Gupta (~35 years of dedicated practice in Dayalbagh, Agra).",
     "audioBadge": "Audio Calls Only • Hindi & English • Complete Privacy",
     "navTitle": "Practice Navigation",
     "navHome": "Home",
@@ -487,6 +487,6 @@
     "emergencyStrong": "Non-Emergency Notice:",
     "emergencyTextBefore": "This counselling practice provides emotional and relationship guidance via phone call. It does not provide emergency crisis response, medical diagnosis, or psychiatric prescriptions. If experiencing acute distress, call Tele-MANAS (",
     "emergencyTextAfter": ").",
-    "copyright": "© 2026 SamvadUrja • Dr. Shivie Gupta. All rights reserved."
+    "copyright": "© 2026 Shivie's Healing & Counselling • Dr. Shivie Gupta. All rights reserved."
   }
 }

@@ -177,7 +177,7 @@ export const faqsData: FAQ[] = [
     category: "Counselling",
     question: "What are the session charges and how do I schedule an appointment?",
     answer:
-      "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9837891692.",
+      "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9634512156.",
   },
   {
     category: "Reiki (Optional)",
@@ -201,7 +201,7 @@ export const faqsData: FAQ[] = [
     category: "Hindi & Local",
     question: "Session book karne ke liye kya karna hoga?",
     answer:
-      "Aap is website ke 'Session Request' form ke zariye apna naam, phone number aur suvidhajanak samay bhej sakte hain, ya seedhe +91 9837891692 par Call ya WhatsApp message bhejkar apna session schedule kar sakte hain.",
+      "Aap is website ke 'Session Request' form ke zariye apna naam, phone number aur suvidhajanak samay bhej sakte hain, ya seedhe +91 9634512156 par Call ya WhatsApp message bhejkar apna session schedule kar sakte hain.",
   },
   {
     category: "Hindi & Local",

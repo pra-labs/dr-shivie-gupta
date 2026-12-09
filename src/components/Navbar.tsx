@@ -65,9 +65,11 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#2D4A3E] text-[#C5A059] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
-            <Sparkles className="w-4 h-4 md:w-5 md:h-5" />
-          </div>
+          <img
+            src="/images/logo.jpg"
+            alt={t.nav.brandName}
+            className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform shrink-0 border border-[#C5A059]/40"
+          />
           <div className="min-w-0">
             <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2D4A3E] block leading-none truncate">
               {t.nav.brandName}

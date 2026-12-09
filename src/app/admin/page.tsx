@@ -7,7 +7,7 @@ import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const metadata: Metadata = {
   title: "Practice Admin Workspace",
-  description: "Administrative management panel for SamvadUrja (Dr. Shivie Gupta).",
+  description: "Administrative management panel for Shivie's Healing & Counselling (Dr. Shivie Gupta).",
   robots: {
     index: false,
     follow: false,

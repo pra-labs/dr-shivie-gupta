@@ -18,7 +18,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        setNoteContent(saved);
+        queueMicrotask(() => setNoteContent(saved));
       }
     } catch {
       // Ignore storage read errors
