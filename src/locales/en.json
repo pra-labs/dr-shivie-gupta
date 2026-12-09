@@ -82,6 +82,34 @@
     "bothPartners": "Both Partners",
     "familyDialogue": "Family Dialogue",
     "optionalSecondary": "Optional Secondary",
+    "tarot": {
+      "badge": "With Arpita Gupta",
+      "meta": "Voice / Audio Call • 15 or 30 mins",
+      "title": "Tarot Guidance Call",
+      "practitioner": "Conducted by Arpita Gupta",
+      "desc": "For those seeking clear, focused answers to specific life questions through intuitive Tarot card guidance.",
+      "phoneDisplay": "+91 957500 4555",
+      "whatsappCta": "WhatsApp Arpita",
+      "callCta": "Call Arpita"
+    },
+    "combos": {
+      "eyebrow": "Integrated Healing",
+      "title": "Combo Packages",
+      "subtitle": "Thoughtfully combined sessions bringing together Tarot clarity, Counselling, and Reiki healing.",
+      "items": [
+        {
+          "title": "Clarity & Healing Session",
+          "badge": "Tarot + Reiki / Counselling",
+          "desc": "Begin with a 15–20 minute Tarot card reading to understand the root of your concern, followed by Reiki or Counselling for mental peace and resolution."
+        },
+        {
+          "title": "Relationship Guidance Package",
+          "badge": "Tarot + Counselling",
+          "desc": "Combine Tarot reading with empathetic Counselling to navigate emotional overwhelm, communication gaps, and relationship harmony."
+        }
+      ],
+      "cta": "Enquire for Combo"
+    },
     "cards": {
       "individual": {
         "title": "Individual Counselling",

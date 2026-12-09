@@ -216,6 +216,90 @@ export function ServicesClient() {
               </Link>
             </div>
           </div>
+
+          {/* 5. Tarot Guidance Call (Separate Practitioner: Arpita Gupta) */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#FAF8F5] border border-[#E8E0D2] shadow-sm space-y-5 flex flex-col justify-between md:col-span-2">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E4A2A]">
+                  {s.tarot.meta}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F2EDE4] text-[#9E4A2A] border border-[#9E4A2A]/30 text-[10px] uppercase font-bold tracking-wider">
+                  {s.tarot.badge}
+                </span>
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-[#1F2924]">
+                {s.tarot.title}
+              </h2>
+              <p className="text-xs font-semibold text-[#2D4A3E]">
+                {s.tarot.practitioner} • {s.tarot.phoneDisplay}
+              </p>
+              <p className="text-xs sm:text-sm text-[#52635A] leading-relaxed">
+                {s.tarot.desc}
+              </p>
+            </div>
+
+            <div className="pt-4 flex flex-wrap gap-3">
+              <a
+                href="https://wa.me/919575004555?text=Hello%20Arpita%20Gupta,%20I%20would%20like%20to%20enquire%20about%20a%20Tarot%20Guidance%20Call."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center py-3 px-6 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1F352C] transition-colors shadow-xs"
+              >
+                {s.tarot.whatsappCta}
+              </a>
+              <a
+                href="tel:+919575004555"
+                className="inline-flex items-center justify-center py-3 px-6 rounded-full border-2 border-[#2D4A3E] text-[#2D4A3E] text-xs font-semibold uppercase tracking-wider hover:bg-[#2D4A3E] hover:text-white transition-colors shadow-xs"
+              >
+                {s.tarot.callCta}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Combo Packages Section */}
+        <div className="mt-14 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#9E4A2A]">
+              {s.combos.eyebrow}
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2924]">
+              {s.combos.title}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#52635A]">
+              {s.combos.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {s.combos.items.map((combo, idx) => (
+              <div
+                key={idx}
+                className="p-6 sm:p-8 rounded-3xl bg-[#F2EDE4]/60 border border-[#E8E0D2] shadow-sm space-y-4 flex flex-col justify-between"
+              >
+                <div className="space-y-2">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white text-[#9E4A2A] border border-[#E8E0D2] text-[10px] uppercase font-bold tracking-wider">
+                    {combo.badge}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-[#1F2924]">
+                    {combo.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#52635A] leading-relaxed">
+                    {combo.desc}
+                  </p>
+                </div>
+                <div className="pt-2">
+                  <Link
+                    href="/connect"
+                    className="inline-flex items-center justify-center py-2.5 px-5 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1F352C] transition-colors"
+                  >
+                    {s.combos.cta}
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Direct Phone/WhatsApp Booking Box */}
