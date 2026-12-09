@@ -23,7 +23,7 @@ export function HomeClient() {
   return (
     <div className="space-y-12 sm:space-y-20 lg:space-y-24 pb-20">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-6 sm:pt-12 lg:pt-16 pb-4 sm:pb-6">
+      <section className="relative overflow-hidden pt-4 sm:pt-8 lg:pt-10 pb-4 sm:pb-6">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-[#2D4A3E]/5 rounded-full blur-2xl pointer-events-none -z-10" />
 
@@ -34,10 +34,12 @@ export function HomeClient() {
           <RelationshipArcsMotif size={140} />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 sm:space-y-6">
           {/* Eyebrow badge */}
           <div className="flex justify-center">
-            <CalmLottie src="/animations/inner-peace.lottie" className="w-24 h-24 sm:w-28 sm:h-28" speed={0.65} />
+            <div className="w-20 h-20 rounded-full overflow-hidden border border-[#C5A059]/40 shadow-sm">
+              <CalmLottie src="/animations/inner-peace.lottie" className="w-full h-full" speed={0.65} />
+            </div>
           </div>
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F2EDE4] border border-[#E8E0D2] text-[#2D4A3E] text-[11px] sm:text-xs font-medium tracking-wide shadow-2xs whitespace-normal">
             <Clock className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
