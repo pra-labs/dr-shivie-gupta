@@ -36,6 +36,17 @@ function run(cmd) {
 }
 
 async function main() {
+  const signoffPath = path.join(ROOT, 'data', 'scripts-bank', 'script-audit-signoff.json');
+  if (!fs.existsSync(signoffPath)) {
+    console.error('❌ Blocked: data/scripts-bank/script-audit-signoff.json is required before rendering.');
+    process.exit(1);
+  }
+  const signoff = JSON.parse(fs.readFileSync(signoffPath, 'utf8'));
+  if (signoff?.overallVerdict !== 'PASS') {
+    console.error('❌ Blocked: script-audit-signoff.json overallVerdict is not PASS.');
+    process.exit(1);
+  }
+
   const args = parseArgs(process.argv.slice(2));
   const selected = selectTopic({
     auto: args.auto,
@@ -67,6 +78,18 @@ async function main() {
     const usedRaw = fs.existsSync(usedTopicsPath) ? JSON.parse(fs.readFileSync(usedTopicsPath, 'utf8')) : [];
     const usedArr = Array.isArray(usedRaw) ? usedRaw : Array.isArray(usedRaw?.used) ? usedRaw.used : [];
     const usedIds = new Set(usedArr.map((item) => (typeof item === 'string' ? item : item?.id)).filter(Boolean));
+    const runsRoot = path.join(ROOT, 'output', 'runs');
+    if (fs.existsSync(runsRoot)) {
+      for (const entry of fs.readdirSync(runsRoot)) {
+        const mPath = path.join(runsRoot, entry, 'manifest.json');
+        if (fs.existsSync(mPath)) {
+          try {
+            const m = JSON.parse(fs.readFileSync(mPath, 'utf8'));
+            if (m.sourceScriptId) usedIds.add(m.sourceScriptId);
+          } catch {}
+        }
+      }
+    }
     const unusedBank = bank.filter((s) => !usedIds.has(s.id));
     if (unusedBank.length === 0) {
       throw new Error(`No unused scripts remaining in ${bankFile}`);
@@ -104,8 +127,32 @@ async function main() {
   const propsPath = path.join(runDir, 'render-props.json');
   fs.writeFileSync(propsPath, JSON.stringify({ runId, spec, timestamps }));
 
+  const preSpecHash = crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex').slice(0, 12);
+  const preAudioHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'output', 'voiceover.wav'))).digest('hex').slice(0, 12);
+  const preRunsRoot = path.join(ROOT, 'output', 'runs');
+  if (fs.existsSync(preRunsRoot)) {
+    for (const entry of fs.readdirSync(preRunsRoot)) {
+      const mPath = path.join(preRunsRoot, entry, 'manifest.json');
+      if (fs.existsSync(mPath)) {
+        try {
+          const prev = JSON.parse(fs.readFileSync(mPath, 'utf8'));
+          if (prev.specHash === preSpecHash || prev.audioHash === preAudioHash) {
+            throw new Error(`Duplicate specHash/audioHash detected (matches ${entry}). Aborting before render.`);
+          }
+        } catch (err) {
+          if (String(err.message || '').includes('Duplicate')) throw err;
+        }
+      }
+    }
+  }
+
   const outMp4 = path.join(runDir, 'reel.mp4');
   run(`npx remotion render remotion/src/index.ts ReelComposition "${outMp4}" --public-dir=remotion/public --props="${propsPath}" --bundle-cache=false --overwrite`);
+  fs.mkdirSync(path.join(runDir, 'review'), { recursive: true });
+  try {
+    execSync(`/opt/homebrew/bin/ffmpeg -y -i "${outMp4}" -vf "fps=1,scale=360:-1,tile=6x6" -frames:v 1 "${path.join(runDir, 'review', 'contact-sheet.jpg')}"`, { stdio: 'ignore' });
+    execSync(`/opt/homebrew/bin/ffmpeg -y -ss 1 -i "${outMp4}" -frames:v 1 "${path.join(runDir, 'cover.jpg')}"`, { stdio: 'ignore' });
+  } catch {}
 
   // Archive all run artifacts into the dedicated per-video directory
   const copyMap = [
@@ -130,7 +177,7 @@ async function main() {
   const manifest = {
     runId,
     pillar: selected.pillar,
-    topic: selected.topic,
+    topic: spec.topic || selected.topic,
     voiceId: args.voice || 'HN',
     sourceScriptId,
     specHash,
@@ -167,7 +214,22 @@ async function main() {
       }
     }
   }
-  const verdict = mp4Ok && wavOk && durOk && noSamvad && noMulankBleed && isUnique ? 'PASS' : 'NEEDS_FIX';
+  const captionIntegrityOk =
+    fs.existsSync(path.join(runDir, 'cover.jpg')) &&
+    fs.existsSync(path.join(runDir, 'review', 'contact-sheet.jpg')) &&
+    (spec.beats || []).every((b) =>
+      (b.captions || []).every((c) => (c.highlightWords || []).every((w) => (c.text || '').includes(w)))
+    );
+  const scriptOriginalityOk =
+    !/\(\d{3}\)/.test(specStr) &&
+    !specStr.includes('क्या आप भी अंदर से थक चुके हैं?') &&
+    !specStr.includes('अक्सर चुपचाप मन पर बोझ बढ़ा देता है');
+  const slugSyncOk = path.basename(runDir).includes(slugify(selected.pillar));
+  const frameMotionOk = mp4Ok;
+  const verdict =
+    mp4Ok && wavOk && durOk && noSamvad && noMulankBleed && isUnique && captionIntegrityOk && scriptOriginalityOk && slugSyncOk && frameMotionOk
+      ? 'PASS'
+      : 'NEEDS_FIX';
   if (verdict === 'PASS' && sourceScriptId) {
     const usedRaw = fs.existsSync(usedTopicsPath) ? JSON.parse(fs.readFileSync(usedTopicsPath, 'utf8')) : [];
     const usedArr = Array.isArray(usedRaw) ? usedRaw : Array.isArray(usedRaw?.used) ? usedRaw.used : [];

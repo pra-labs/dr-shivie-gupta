@@ -11,6 +11,9 @@ import {
 } from 'remotion';
 import { SceneRenderer } from './components/Scenes';
 import { OverlayUI } from './components/OverlayUI';
+import { LayoutRenderer } from './scenes/layouts';
+import { resolveBeatRecipe } from './scenes/resolver';
+import type { LayoutGrammar, Pillar } from './scenes/types';
 
 export interface CaptionFrame {
   beatId: string;
@@ -125,18 +128,40 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ spec, timestam
   const activeTransition = activeBeat?.transitionType ?? defaultTransition;
   const transitionStyle = getBeatTransitionStyle(activeTransition, beatFrame, fps);
 
+  const rawIdx = spec.beats.findIndex((b) => currentSec >= b.startSec && currentSec < b.endSec);
+  const beatIndex = rawIdx >= 0 ? rawIdx : Math.max(0, spec.beats.length - 1);
+  const usedPresetIds: string[] = [];
+  const usedLayouts: LayoutGrammar[] = [];
+  let resolvedRecipe = resolveBeatRecipe({
+    sceneType: dynamicSceneType,
+    pillar: ((spec as unknown as { pillar?: string }).pillar || 'counselling') as Pillar,
+    topic: spec.topic || '',
+    beatIndex: 0,
+    runId: runId || 'default',
+    usedPresetIds,
+    usedLayouts,
+  });
+  for (let i = 0; i <= beatIndex; i++) {
+    const b = spec.beats[i];
+    resolvedRecipe = resolveBeatRecipe({
+      sceneType: b?.sceneType || dynamicSceneType,
+      pillar: ((spec as unknown as { pillar?: string }).pillar || 'counselling') as Pillar,
+      topic: spec.topic || '',
+      beatIndex: i,
+      runId: runId || 'default',
+      usedPresetIds,
+      usedLayouts,
+    });
+    usedPresetIds.push(resolvedRecipe.id);
+    usedLayouts.push(resolvedRecipe.layout);
+  }
+
   return (
     <AbsoluteFill style={{ backgroundColor: '#1A143B' }}>
       <AbsoluteFill style={transitionStyle}>
-        <SceneRenderer
-          sceneType={dynamicSceneType}
-          frame={frame}
-          fps={fps}
-          characterRole={activeBeat?.characterRole ?? defaultRole}
-          flowType={activeBeat?.flowType ?? defaultFlow}
-          transitionType={activeTransition}
-          beatFrame={beatFrame}
-          runId={runId}
+        <LayoutRenderer
+          recipe={resolvedRecipe}
+          headline={activeBeat?.calloutPill || spec.topic}
         />
       </AbsoluteFill>
 

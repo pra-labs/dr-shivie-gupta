@@ -973,10 +973,10 @@ export const SceneRenderer: React.FC<{
 
   const panX =
     (flowType === 'scroll_pan'
-      ? interpolate(beatFrame, [0, 180], [-18, 18], { extrapolateRight: 'clamp' })
-      : Math.sin(frame * 0.015) * 6) * driftDir;
+      ? interpolate(beatFrame, [0, 180], [-22, 22], { extrapolateRight: 'clamp' })
+      : Math.sin(beatFrame * 0.04 + seed) * 14) * driftDir;
 
-  const panY = Math.cos(frame * 0.012) * 5 * driftDir;
+  const panY = Math.cos(beatFrame * 0.03 + seed) * 10 * driftDir;
 
   const transProgress = interpolate(beatFrame, [0, 14], [0, 1], { extrapolateRight: 'clamp' });
   const transOpacity = transitionType === 'smooth_fade' ? transProgress : 1;
@@ -984,6 +984,45 @@ export const SceneRenderer: React.FC<{
 
   const renderScene = () => {
     switch (sceneType) {
+      case 'editorial_typography':
+        return (
+          <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 96px' }}>
+            <div style={{ textAlign: 'center', transform: `scale(${interpolate(beatFrame, [0, 20], [0.94, 1], { extrapolateRight: 'clamp' })})` }}>
+              <div style={{ width: interpolate(beatFrame, [0, 30], [0, 220], { extrapolateRight: 'clamp' }), height: 4, backgroundColor: '#C5A059', margin: '0 auto 28px', borderRadius: 2 }} />
+              <div style={{ color: '#FFF8E7', fontSize: 54, fontWeight: 800, lineHeight: 1.35, fontFamily: 'Noto Sans Devanagari, Poppins, sans-serif' }}>
+                शांत मन • स्पष्ट संवाद
+              </div>
+            </div>
+          </AbsoluteFill>
+        );
+      case 'split_contrast':
+        return (
+          <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 72px' }}>
+            <div style={{ display: 'flex', gap: 24, width: '100%' }}>
+              <div style={{ flex: 1, backgroundColor: 'rgba(224,122,95,0.16)', border: '1px solid #E07A5F', borderRadius: 24, padding: 28, textAlign: 'center', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
+                अतिरिक्त दबाव
+              </div>
+              <div style={{ flex: 1, backgroundColor: 'rgba(46,196,182,0.16)', border: '1px solid #2EC4B6', borderRadius: 24, padding: 28, textAlign: 'center', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
+                सहज ठहराव
+              </div>
+            </div>
+          </AbsoluteFill>
+        );
+      case 'step_reveal':
+        return (
+          <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 96px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20, width: '100%' }}>
+              {['1. रुकें और सांस लें', '2. बिना जजमेंट सुनें', '3. शांत कदम चुनें'].map((label, idx) => {
+                const op = interpolate(beatFrame, [idx * 14, idx * 14 + 14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+                return (
+                  <div key={label} style={{ opacity: op, backgroundColor: 'rgba(26,20,59,0.9)', border: '1px solid #C5A059', borderRadius: 20, padding: '20px 28px', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
+                    {label}
+                  </div>
+                );
+              })}
+            </div>
+          </AbsoluteFill>
+        );
       case 'night_mountains':
         return <NightMountainsScene frame={frame} />;
       case 'heart_halves':

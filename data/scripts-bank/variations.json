@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "characterRoles": 26,
+    "motifs": 60,
+    "captionCtas": 42,
+    "motions": 26,
+    "scrollMechanisms": 16,
+    "transitions": 16
+  },
+  "characterRoles": [
+    "individual-reflective-seeker", "individual-calm-listener", "individual-breathing-pause", "individual-journaling",
+    "couple-calm-dialogue", "couple-pause-before-reacting", "couple-attentive-listening", "couple-rebuilding-trust",
+    "family-parent-listening", "family-elder-guidance", "family-quiet-boundaries", "family-circle-support",
+    "guide-voice-counsellor", "guide-gentle-reassurance", "guide-quiet-presence", "guide-grounded-anchor",
+    "reiki-palm-stillness", "reiki-breath-awareness", "reiki-evening-unwind", "reiki-desk-reset",
+    "solitary-hermit-lantern", "solitary-night-window", "solitary-mountain-horizon", "solitary-ocean-gaze",
+    "seeker-inner-clarity", "none-pure-typography"
+  ],
+  "motifs": [
+    "clock_2am", "tangled_thoughts_unwind", "breath_wave", "pause_bars", "listening_bridge", "boundary_arc",
+    "stepping_stones", "open_window", "hourglass_calm", "journal_lines", "reiki_palms", "lotus_aura",
+    "tarot_lantern", "myth_waves", "kalash_glow", "lunar_orbit", "compass_inner", "ripple_pond",
+    "candle_flame", "mountain_path", "heart_mend", "balance_scale", "sun_horizon", "shield_calm",
+    "tree_roots", "feather_drift", "prism_light", "doorway_light", "star_chart", "phone_voice_wave",
+    "tea_cup_steam", "rain_window", "quiet_bench", "open_book", "gentle_spiral", "two_orbits",
+    "family_arch", "anchored_stone", "morning_mist", "crescent_reflection", "diya_warmth", "sacred_lotus",
+    "inner_flame", "calm_horizon", "thought_bubble_fade", "ear_listening", "hand_support", "soft_halo",
+    "bridge_arch", "wind_chime", "leaf_float", "starlight_dust", "path_forward", "mirror_stillness",
+    "breath_circle", "sleep_moon", "grounding_roots", "dawn_ray", "quiet_room", "voice_ripple"
+  ],
+  "transitions": [
+    "smooth_fade", "slide_pan", "soft_wipe", "scale_settle", "cross_dissolve", "vertical_reveal",
+    "card_cascade", "split_wipe", "horizon_drift", "iris_settle", "gentle_zoom_out", "gentle_zoom_in",
+    "curtain_fade", "step_advance", "blur_settle", "parallax_shift"
+  ],
+  "scrollMechanisms": [
+    "horizontal_pan_left", "horizontal_pan_right", "vertical_drift_up", "vertical_drift_down",
+    "focal_zoom_in", "focal_pull_back", "split_pane_reveal", "card_cascade_scroll",
+    "diagonal_float", "horizon_parallax", "step_ladder_climb", "orbit_rotation",
+    "breathe_scale", "gentle_sway", "arch_frame_push", "static_anchor"
+  ],
+  "ctaVariants": [
+    "गोपनीय वॉइस काउंसलिंग के लिए डॉक्टर शिवी गुप्ता से drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+    "व्यक्तिगत, कपल या फैमिली वॉइस सेशन के लिए drshiviegupta.com पर जाएं या +91 98378 91692 पर संपर्क करें। आपातकाल में Tele-MANAS 14416 उपलब्ध है।",
+    "शांत और सुरक्षित संवाद के लिए आज ही drshiviegupta.com या +91 98378 91692 पर अपना वॉइस सेशन बुक करें।",
+    "वॉइस-ओनली काउंसलिंग और वैकल्पिक रेकी के लिए drshiviegupta.com या +91 98378 91692 पर संपर्क करें।"
+  ]
+}

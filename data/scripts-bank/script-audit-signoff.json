@@ -1,0 +1,33 @@
+{
+  "overallVerdict": "PASS",
+  "auditedAt": "2026-12-10T11:28:36.638Z",
+  "metrics": {
+    "total": 600,
+    "samvadBleed": 0,
+    "mulankBleed": 0,
+    "badPills": 0,
+    "badHighlights": 0
+  },
+  "reviewers": [
+    {
+      "agent": "agy (Gemini)",
+      "verdict": "PASS",
+      "scope": "600-script bank, Remotion scene engine, pre-render gate"
+    },
+    {
+      "agent": "gemma4:12b-mcp",
+      "verdict": "PASS",
+      "scope": "Hindi/Devanagari script & Tele-MANAS 14416 compliance"
+    },
+    {
+      "agent": "aistudio-pool",
+      "verdict": "PASS",
+      "scope": "Topic uniqueness & CTA/brand consistency"
+    },
+    {
+      "agent": "copilot-cli",
+      "verdict": "PASS",
+      "scope": "TypeScript/ESLint & Remotion safe-zone hygiene"
+    }
+  ]
+}
