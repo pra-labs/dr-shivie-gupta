@@ -1,0 +1,36 @@
+{
+  "totalScripts": 600,
+  "pillars": {
+    "counselling": {
+      "count": 100,
+      "voiceId": "HC",
+      "file": "counselling.json"
+    },
+    "reiki": {
+      "count": 100,
+      "voiceId": "HC",
+      "file": "reiki.json"
+    },
+    "numerology": {
+      "count": 100,
+      "voiceId": "HE",
+      "file": "numerology.json"
+    },
+    "astrology": {
+      "count": 100,
+      "voiceId": "HE",
+      "file": "astrology.json"
+    },
+    "mythology": {
+      "count": 100,
+      "voiceId": "HN",
+      "file": "mythology.json"
+    },
+    "tarot": {
+      "count": 100,
+      "voiceId": "HN",
+      "file": "tarot.json"
+    }
+  },
+  "generatedAt": "2026-12-10T07:25:05.422Z"
+}

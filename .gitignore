@@ -40,3 +40,19 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 data/*.json
+
+# generated videos & outputs
+/output/
+/videos-archive/
+/experiments/
+/.remotion/
+/renders/
+/review/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+.idea/
+CLAUDE.png
+*.zip
