@@ -49,6 +49,7 @@ function resolveInitialService(serviceParam?: string | null): string {
 
 export function ContactForm() {
   const { lang, t } = useLanguage();
+  const [callLanguage, setCallLanguage] = useState<string | null>(null);
   const [state, formAction, isPending] = useActionState(submitContactInquiry, initialState);
   const searchParams = useSearchParams();
   const serviceQuery = searchParams.get("service");
@@ -222,6 +223,25 @@ export function ContactForm() {
                 ))}
               </select>
             </div>
+          </div>
+
+          <div className="min-w-0">
+            <label htmlFor="callLanguage" className="block text-xs font-medium text-foreground mb-1.5">
+              {t.contactForm.callLanguageLabel}
+            </label>
+            <select
+              id="callLanguage"
+              name="callLanguage"
+              value={callLanguage ?? (lang === "hi" ? "Hindi" : "English")}
+              onChange={(e) => setCallLanguage(e.target.value)}
+              className="w-full max-w-full min-w-0 truncate min-h-[48px] pl-4 pr-9 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+            >
+              {t.contactForm.callLanguageOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>

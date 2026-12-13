@@ -15,6 +15,7 @@ export interface SessionInquiry {
   dateOfBirth?: string;
   timeOfBirth?: string;
   placeOfBirth?: string;
+  callLanguage?: string;
   message: string;
   timestamp: string;
   status: "new" | "contacted" | "scheduled" | "archived";

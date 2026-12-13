@@ -71,7 +71,8 @@
     "whyBullet3": "क्लिनिक आने-जाने का समय या वेटिंग रूम की झिझक बिल्कुल नहीं",
     "connectCardTitle": "डॉ. शिवी गुप्ता से सीधे जुड़ें",
     "connectCardDesc": "अपनी पसंद का दिन और समय तय करने के लिए कॉल करें या WhatsApp संदेश भेजें। बात करने का समय: सोमवार से शनिवार, दोपहर 1:00 – शाम 6:00 बजे।",
-    "whatsappLabel": "WhatsApp करें"
+    "whatsappLabel": "WhatsApp करें",
+    "switchLang": "Read in English →"
   },
   "services": {
     "perSession": "/ सेशन",
@@ -451,6 +452,21 @@
       {
         "value": "Flexible / As Available",
         "label": "लचीला"
+      }
+    ],
+    "callLanguageLabel": "कॉल के लिए पसंदीदा भाषा",
+    "callLanguageOptions": [
+      {
+        "value": "Hindi",
+        "label": "हिन्दी"
+      },
+      {
+        "value": "English",
+        "label": "अंग्रेज़ी"
+      },
+      {
+        "value": "Hindi + English",
+        "label": "दोनों मिलाकर"
       }
     ]
   },

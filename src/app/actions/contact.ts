@@ -15,8 +15,11 @@ export interface ContactFormState {
     dateOfBirth?: string[];
     timeOfBirth?: string[];
     placeOfBirth?: string[];
+    callLanguage?: string[];
   };
 }
+
+const ALLOWED_CALL_LANGUAGES = ["Hindi", "English", "Hindi + English"];
 
 const ALLOWED_TIMES = [
   "1 PM - 3 PM",
@@ -84,6 +87,7 @@ export async function submitContactInquiry(
   const serviceType = formData.get("serviceType")?.toString().trim() || "Individual Counselling (Voice Call)";
   const preferredTime = formData.get("preferredTime")?.toString().trim() || "Flexible / As Available";
   const message = formData.get("message")?.toString().trim() || "";
+  const callLanguageRaw = formData.get("callLanguage")?.toString().trim() || "";
   const dateOfBirth = formData.get("dateOfBirth")?.toString().trim() || "";
   const timeOfBirth = formData.get("timeOfBirth")?.toString().trim() || "";
   const placeOfBirth = (formData.get("placeOfBirth")?.toString() || "")
@@ -134,6 +138,10 @@ export async function submitContactInquiry(
     errors.timeOfBirth = ["Please enter a valid time of birth."];
   }
 
+  if (callLanguageRaw && !ALLOWED_CALL_LANGUAGES.includes(callLanguageRaw)) {
+    errors.callLanguage = ["Please choose a valid call language."];
+  }
+
   if (placeOfBirth.length > 120) {
     errors.placeOfBirth = ["Place of birth is too long."];
   }
@@ -163,6 +171,7 @@ export async function submitContactInquiry(
       dateOfBirth: dateOfBirth || undefined,
       timeOfBirth: timeOfBirth || undefined,
       placeOfBirth: placeOfBirth || undefined,
+      callLanguage: callLanguageRaw || undefined,
       timestamp: new Date().toISOString(),
       status: "new",
     };

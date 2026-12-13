@@ -13,7 +13,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/analytics";
 
 export function HomeClient() {
-  const { lang, t } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
   const h = t.home;
 
   return (
@@ -101,6 +101,14 @@ export function HomeClient() {
             </a>
           </div>
           <p>
+            <button
+              type="button"
+              lang={lang === "hi" ? "en" : "hi"}
+              onClick={() => setLang(lang === "hi" ? "en" : "hi", "hero")}
+              className="inline-flex items-center min-h-[40px] text-xs sm:text-sm font-semibold text-sage underline underline-offset-4 hover:text-sage-deep mr-4"
+            >
+              {t.home.switchLang}
+            </button>
             <a
               href="#grounding"
               className="inline-flex items-center min-h-[40px] text-xs sm:text-sm font-semibold text-sage underline underline-offset-4 hover:text-sage-deep"

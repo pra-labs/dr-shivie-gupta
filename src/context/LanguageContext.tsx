@@ -40,7 +40,22 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage access errors in restricted modes
     }
 
-    if (storedLang === "en" || storedLang === "hi") {
+    // Shareable links: ?lang=hi or ?lang=en wins over saved choice and browser language
+    let paramLang: string | null = null;
+    try {
+      paramLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase() ?? null;
+    } catch {
+      // Ignore malformed URLs
+    }
+
+    if (paramLang === "en" || paramLang === "hi") {
+      activeLang = paramLang;
+      try {
+        localStorage.setItem(STORAGE_KEY, paramLang);
+      } catch {
+        // Ignore storage write errors
+      }
+    } else if (storedLang === "en" || storedLang === "hi") {
       activeLang = storedLang;
     } else {
       const rawLangs =

@@ -71,7 +71,8 @@
     "whyBullet3": "Zero travel time, waiting rooms, or clinical awkwardness",
     "connectCardTitle": "Connect Directly with Dr. Shivie Gupta",
     "connectCardDesc": "Call or send a WhatsApp message to coordinate your preferred day and time. Calling hours are Monday to Saturday, 1:00 PM – 6:00 PM IST.",
-    "whatsappLabel": "WhatsApp"
+    "whatsappLabel": "WhatsApp",
+    "switchLang": "हिन्दी में पढ़ें →"
   },
   "services": {
     "perSession": "/ session",
@@ -451,6 +452,21 @@
       {
         "value": "Flexible / As Available",
         "label": "Flexible"
+      }
+    ],
+    "callLanguageLabel": "Preferred language for the call",
+    "callLanguageOptions": [
+      {
+        "value": "Hindi",
+        "label": "Hindi"
+      },
+      {
+        "value": "English",
+        "label": "English"
+      },
+      {
+        "value": "Hindi + English",
+        "label": "Mix of both"
       }
     ]
   },

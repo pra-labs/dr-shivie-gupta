@@ -396,6 +396,9 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         <span>•</span>
                         <span className="text-gold-deep font-semibold">{inq.serviceType}</span>
                       </div>
+                      {inq.callLanguage && (
+                        <div className="text-[11px] text-muted mt-1">Call language: {inq.callLanguage}</div>
+                      )}
                       {formatBirthDetails(inq) && (
                         <div className="text-[11px] text-muted mt-1">{formatBirthDetails(inq)}</div>
                       )}
