@@ -77,10 +77,10 @@ export function Navbar() {
             />
           </div>
           <div className="min-w-0 flex flex-col justify-center">
-            <span className="font-serif text-base leading-tight sm:text-2xl sm:leading-none font-bold tracking-tight text-sage block line-clamp-2 break-words">
+            <span className="font-serif text-base leading-tight sm:text-2xl sm:leading-[1.2] sm:pb-0.5 font-bold tracking-tight text-sage block line-clamp-2 break-words">
               {t.nav.brandName}
             </span>
-            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-gold-deep hidden sm:block truncate">
+            <span className="mt-1 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-gold-deep hidden sm:block truncate">
               {t.nav.brandSubtitle}
             </span>
           </div>
