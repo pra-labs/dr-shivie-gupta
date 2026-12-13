@@ -12,6 +12,9 @@ export interface ContactFormState {
     serviceType?: string[];
     preferredTime?: string[];
     message?: string[];
+    dateOfBirth?: string[];
+    timeOfBirth?: string[];
+    placeOfBirth?: string[];
   };
 }
 
@@ -49,6 +52,16 @@ function isAllowedService(value: string): boolean {
   return ALLOWED_SERVICES.includes(base);
 }
 
+function isValidBirthDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const [y, m, d] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  if (y < 1900) return false;
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return false;
+  return date.getTime() <= Date.now();
+}
+
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
 const rateLimitMap = new Map<string, number>();
 
@@ -71,6 +84,12 @@ export async function submitContactInquiry(
   const serviceType = formData.get("serviceType")?.toString().trim() || "Individual Counselling (Voice Call)";
   const preferredTime = formData.get("preferredTime")?.toString().trim() || "Flexible / As Available";
   const message = formData.get("message")?.toString().trim() || "";
+  const dateOfBirth = formData.get("dateOfBirth")?.toString().trim() || "";
+  const timeOfBirth = formData.get("timeOfBirth")?.toString().trim() || "";
+  const placeOfBirth = (formData.get("placeOfBirth")?.toString() || "")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   // Rate limiting check
   const identifier = phone || email;
@@ -107,6 +126,18 @@ export async function submitContactInquiry(
     errors.email = ["Please enter a valid email address."];
   }
 
+  if (dateOfBirth && !isValidBirthDate(dateOfBirth)) {
+    errors.dateOfBirth = ["Please enter a valid date of birth."];
+  }
+
+  if (timeOfBirth && !/^([01]\d|2[0-3]):[0-5]\d$/.test(timeOfBirth)) {
+    errors.timeOfBirth = ["Please enter a valid time of birth."];
+  }
+
+  if (placeOfBirth.length > 120) {
+    errors.placeOfBirth = ["Place of birth is too long."];
+  }
+
   if (Object.keys(errors).length > 0) {
     return {
       success: false,
@@ -129,6 +160,9 @@ export async function submitContactInquiry(
       serviceType,
       preferredTime,
       message,
+      dateOfBirth: dateOfBirth || undefined,
+      timeOfBirth: timeOfBirth || undefined,
+      placeOfBirth: placeOfBirth || undefined,
       timestamp: new Date().toISOString(),
       status: "new",
     };

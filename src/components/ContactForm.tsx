@@ -12,6 +12,11 @@ const initialState: ContactFormState = {
   message: "",
 };
 
+function localDateISO(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 function resolveInitialService(serviceParam?: string | null): string {
   if (!serviceParam) return "Individual Counselling (Voice Call)";
   const param = serviceParam.toLowerCase();
@@ -41,6 +46,7 @@ export function ContactForm() {
   const computedDefault = useMemo(() => resolveInitialService(serviceQuery), [serviceQuery]);
   const [userSelectedService, setUserSelectedService] = useState<string | null>(null);
   const [phoneValue, setPhoneValue] = useState<string>("");
+  const [todayISO] = useState<string>(() => localDateISO(new Date()));
 
   const activeService = userSelectedService ?? computedDefault;
   const digitsOnly = phoneValue.replace(/\D/g, "");
@@ -207,9 +213,71 @@ export function ContactForm() {
             />
           </div>
 
+          <fieldset className="rounded-2xl border border-border bg-cream/60 p-4 sm:p-5 min-w-0 space-y-4">
+            <legend className="px-1 text-xs font-medium text-foreground">
+              {t.contactForm.birthSectionTitle}
+            </legend>
+            <p className="text-[11px] text-muted/80 -mt-1 leading-relaxed">
+              {t.contactForm.birthSectionHint}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+              <div className="min-w-0">
+                <label htmlFor="dateOfBirth" className="block text-xs font-medium text-foreground mb-1.5">
+                  {t.contactForm.dobLabel}
+                </label>
+                <input
+                  type="date"
+                  id="dateOfBirth"
+                  name="dateOfBirth"
+                  max={todayISO}
+                  min="1900-01-01"
+                  className="w-full max-w-full min-w-0 min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                />
+                {state.errors?.dateOfBirth && (
+                  <p className="text-[11px] text-gold-deep mt-1">{state.errors.dateOfBirth[0]}</p>
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <label htmlFor="timeOfBirth" className="block text-xs font-medium text-foreground mb-1.5">
+                  {t.contactForm.tobLabel}
+                </label>
+                <input
+                  type="time"
+                  id="timeOfBirth"
+                  name="timeOfBirth"
+                  className="w-full max-w-full min-w-0 min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                />
+                <p className="text-[11px] text-muted/80 mt-1">{t.contactForm.tobHint}</p>
+                {state.errors?.timeOfBirth && (
+                  <p className="text-[11px] text-gold-deep mt-1">{state.errors.timeOfBirth[0]}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <label htmlFor="placeOfBirth" className="block text-xs font-medium text-foreground mb-1.5">
+                {t.contactForm.pobLabel}
+              </label>
+              <input
+                type="text"
+                id="placeOfBirth"
+                name="placeOfBirth"
+                maxLength={120}
+                autoComplete="off"
+                placeholder={t.contactForm.pobPlaceholder}
+                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+              />
+              {state.errors?.placeOfBirth && (
+                <p className="text-[11px] text-gold-deep mt-1">{state.errors.placeOfBirth[0]}</p>
+              )}
+            </div>
+          </fieldset>
+
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="message" className="block text-xs font-medium text-foreground">
+              <label htmlFor="message"className="block text-xs font-medium text-foreground">
                 {t.contactForm.messageLabel}
               </label>
               <span className="text-[11px] text-muted/70">{t.contactForm.messageHint}</span>

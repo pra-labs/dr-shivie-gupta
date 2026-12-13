@@ -31,6 +31,33 @@ interface AdminDashboardClientProps {
   initialDb: AppDatabase;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatBirthDate(value?: string): string | null {
+  const match = value?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return value || null;
+  const month = MONTHS[Number(match[2]) - 1];
+  return month ? `${match[3]} ${month} ${match[1]}` : value || null;
+}
+
+function formatBirthTime(value?: string): string | null {
+  const match = value?.match(/^(\d{1,2}):(\d{2})$/);
+  if (!match) return value || null;
+  const hours24 = Number(match[1]);
+  const period = hours24 >= 12 ? "PM" : "AM";
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  return `${hours12}:${match[2]} ${period}`;
+}
+
+function formatBirthDetails(inq: SessionInquiry): string | null {
+  const parts = [
+    formatBirthDate(inq.dateOfBirth),
+    formatBirthTime(inq.timeOfBirth),
+    inq.placeOfBirth?.trim() || null,
+  ].filter((part): part is string => Boolean(part));
+  return parts.length ? `Birth: ${parts.join(" · ")}` : null;
+}
+
 export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
   const [activeTab, setActiveTab] = useState<
     "inbox" | "services" | "faqs" | "notes" | "settings" | "analytics"
@@ -369,6 +396,9 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         <span>•</span>
                         <span className="text-gold-deep font-semibold">{inq.serviceType}</span>
                       </div>
+                      {formatBirthDetails(inq) && (
+                        <div className="text-[11px] text-muted mt-1">{formatBirthDetails(inq)}</div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-1.5 flex-wrap">

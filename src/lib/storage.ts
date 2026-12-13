@@ -12,6 +12,9 @@ export interface SessionInquiry {
   email: string;
   serviceType: string;
   preferredTime: string;
+  dateOfBirth?: string;
+  timeOfBirth?: string;
+  placeOfBirth?: string;
   message: string;
   timestamp: string;
   status: "new" | "contacted" | "scheduled" | "archived";
