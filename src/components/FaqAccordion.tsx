@@ -97,10 +97,11 @@ export function FaqAccordion() {
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder={t.guide.searchPlaceholder}
-          className="w-full pl-10 pr-16 py-2.5 min-h-[44px] rounded-full border border-border bg-white text-base sm:text-sm text-foreground placeholder:text-xs sm:placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all shadow-xs"
+          className="w-full pl-10 pr-16 py-2.5 min-h-[44px] rounded-full border border-border bg-white text-base sm:text-sm text-foreground placeholder:text-xs sm:placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all shadow-xs"
         />
         {searchQuery && (
           <button
+            type="button"
             onClick={() => handleSearchChange("")}
             className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-xs font-semibold text-muted hover:text-foreground cursor-pointer"
             aria-label={t.guide.clearAria}
@@ -120,6 +121,7 @@ export function FaqAccordion() {
           return (
             <button
               key={cat}
+              type="button"
               onClick={() => {
                 setSelectedCategory(cat);
                 setOpenIndex(0);

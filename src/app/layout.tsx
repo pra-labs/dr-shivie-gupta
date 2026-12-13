@@ -9,6 +9,7 @@ import { SuggestionAssistant } from "@/components/SuggestionAssistant";
 import { MobileNavigationDock } from "@/components/MobileNavigationDock";
 import { BookingBottomSheet } from "@/components/BookingBottomSheet";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -88,6 +89,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-background text-foreground selection:bg-sage-tint selection:text-sage-deep pb-20 md:pb-0">
         <LanguageProvider>
+          <ScrollToTop />
           <ComprehensiveJsonLd />
           <Navbar />
           <main className="flex-1">{children}</main>

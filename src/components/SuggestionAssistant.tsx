@@ -97,7 +97,6 @@ export function SuggestionAssistant() {
   const a = t.assistant;
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isNearFooter, setIsNearFooter] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
@@ -126,17 +125,6 @@ export function SuggestionAssistant() {
       scrollToBottom();
     }
   }, [messages, isOpen]);
-
-  useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsNearFooter(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const handleCustomOpen = () => {
@@ -240,13 +228,10 @@ export function SuggestionAssistant() {
   return (
     <>
       {/* Floating Trigger Button (Desktop Only) */}
-      <div
-        className={`hidden md:block fixed bottom-5 right-5 z-40 transition-opacity duration-200 ${
-          isNearFooter ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
-      >
+      <div className="hidden md:block fixed bottom-5 right-5 z-40">
         {!isOpen && (
           <button
+            type="button"
             onClick={() => setIsOpen(true)}
             className="flex items-center gap-2.5 px-4 py-3 min-h-[48px] rounded-full bg-cream text-sage shadow-lg hover:shadow-xl hover:bg-sand transition-all hover:scale-105 active:scale-95 cursor-pointer border border-border group"
             aria-label={a.triggerAria}
@@ -255,7 +240,7 @@ export function SuggestionAssistant() {
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <span className="text-xs font-serif font-medium tracking-wide text-sage">
-              {a.triggerLabel}
+              {a.floatingLabel}
             </span>
           </button>
         )}
@@ -294,6 +279,7 @@ export function SuggestionAssistant() {
 
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={handleReset}
                   className="flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs text-muted hover:text-foreground hover:bg-white/60 transition-colors cursor-pointer"
                   title={a.resetTitle}
@@ -302,6 +288,7 @@ export function SuggestionAssistant() {
                   <span>{a.clearBtn}</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
                   className="p-2 min-w-[44px] min-h-[44px] rounded-full hover:bg-white/60 text-muted hover:text-foreground transition-colors cursor-pointer flex items-center justify-center"
                   aria-label={a.closeAria}
@@ -326,7 +313,11 @@ export function SuggestionAssistant() {
             </div>
 
             {/* Message History */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-cream">
+            <div
+              role="log"
+              aria-live="polite"
+              className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-cream"
+            >
               {messages.map((m, idx) => {
                 const displayContent = m.isInitial ? a.initialGreeting : m.content;
                 const action1 = m.isInitial
@@ -391,7 +382,7 @@ export function SuggestionAssistant() {
             {/* Bottom Crisis Boundary Notice */}
             <div className="px-4 py-2 bg-sand/80 border-t border-border text-[10px] text-muted flex items-center gap-2 shrink-0">
               <ShieldCheck className="w-3.5 h-3.5 text-sage shrink-0" />
-              <span className="truncate">{a.crisisNotice}</span>
+              <span className="min-w-0">{a.crisisNotice}</span>
             </div>
 
             {/* Input Form */}
@@ -407,7 +398,7 @@ export function SuggestionAssistant() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={a.placeholder}
-                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full border border-border bg-cream text-base sm:text-xs text-foreground placeholder:text-muted/70 placeholder:text-xs focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full border border-border bg-cream text-base sm:text-xs text-foreground placeholder:text-muted placeholder:text-xs focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
               />
               <button
                 type="submit"

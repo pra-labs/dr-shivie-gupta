@@ -86,7 +86,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+        <nav className="hidden md:flex items-center gap-4 xl:gap-7">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -106,17 +106,19 @@ export function Navbar() {
               </Link>
             );
           })}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 xl:gap-2.5">
             <LanguagePillToggle source="header" />
             <a
               href={`tel:${siteConfig.phone}`}
               data-umami-event="session_cta_click"
               data-umami-event-channel="call"
               data-umami-event-lang={lang}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-primary text-xs font-semibold tracking-wider transition-all shadow-xs whitespace-nowrap"
+              aria-label={t.nav.directCall}
+              title={t.nav.directCall}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] xl:min-w-0 px-2.5 xl:px-4 py-2 rounded-full btn-primary text-xs font-semibold tracking-wider transition-all shadow-xs whitespace-nowrap"
             >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span>{t.nav.directCall}</span>
+              <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden xl:inline">{t.nav.directCall}</span>
             </a>
           </div>
         </nav>

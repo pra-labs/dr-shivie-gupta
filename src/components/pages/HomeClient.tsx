@@ -87,12 +87,32 @@ export function HomeClient() {
               <span className="font-medium text-xs sm:text-sm leading-tight">{h.ctaCallHours}</span>
               <span className="text-[10px] text-muted font-normal mt-0.5">{h.ctaCallHoursSub}</span>
             </a>
+            <a
+              href={getWhatsAppUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="session_cta_click"
+              data-umami-event-channel="whatsapp"
+              data-umami-event-lang={lang}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-white border border-sage-soft text-sage hover:bg-cream transition-all"
+            >
+              <MessageCircle className="w-4 h-4 text-sage" />
+              <span className="font-medium text-xs sm:text-sm">{t.home.ctaWhatsApp}</span>
+            </a>
           </div>
+          <p>
+            <a
+              href="#grounding"
+              className="inline-flex items-center min-h-[40px] text-xs sm:text-sm font-semibold text-sage underline underline-offset-4 hover:text-sage-deep"
+            >
+              {t.home.groundingLink}
+            </a>
+          </p>
 
           {/* Reassuring Pillars Strip */}
           <div className="pt-6 sm:pt-8 border-t border-border/80 max-w-2xl mx-auto">
-            <div className="grid grid-cols-3 gap-2 sm:gap-6 text-center">
-              <div className="px-2 py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-3 sm:gap-6 text-center">
+              <div className="px-4 py-4 min-[420px]:px-2 min-[420px]:py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
                 <div className="text-xs sm:text-lg font-serif font-semibold text-sage whitespace-nowrap">
                   {h.pillars.yearsTitle}
                 </div>
@@ -100,7 +120,7 @@ export function HomeClient() {
                   {h.pillars.yearsSub}
                 </div>
               </div>
-              <div className="px-2 py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
+              <div className="px-4 py-4 min-[420px]:px-2 min-[420px]:py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
                 <div className="text-xs sm:text-lg font-serif font-semibold text-sage whitespace-nowrap">
                   {h.pillars.audioTitle}
                 </div>
@@ -108,7 +128,7 @@ export function HomeClient() {
                   {h.pillars.audioSub}
                 </div>
               </div>
-              <div className="px-2 py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
+              <div className="px-4 py-4 min-[420px]:px-2 min-[420px]:py-3 sm:p-4 rounded-2xl bg-white/60 border border-border/80 shadow-2xs flex flex-col justify-center min-h-[72px] sm:min-h-0">
                 <div className="text-xs sm:text-lg font-serif font-semibold text-sage whitespace-nowrap">
                   <span className="sm:hidden">{h.pillars.feesTitleMobile}</span>
                   <span className="hidden sm:inline">{h.pillars.feesTitleDesktop}</span>
@@ -166,7 +186,7 @@ export function HomeClient() {
               >
                 <span>{h.reikiCalloutTarotCta}</span>
               </a>
-              <span className="text-border">•</span>
+              <span className="text-muted" aria-hidden="true">•</span>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-sage hover:underline"
@@ -262,7 +282,7 @@ export function HomeClient() {
       </section>
 
       {/* 4. Gentle Wellness Tools */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <section id="grounding" className="scroll-mt-20 md:scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs font-medium uppercase tracking-wider text-gold-deep">
             {h.wellnessEyebrow}

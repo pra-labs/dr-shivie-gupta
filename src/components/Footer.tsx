@@ -12,9 +12,9 @@ export function Footer() {
   return (
     <footer className="bg-mint text-foreground pt-16 pb-12 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-border">
           {/* Brand Col */}
-          <div className="space-y-4 md:col-span-1">
+          <div className="space-y-4">
             <div>
               <p className="font-serif text-2xl font-bold text-heading leading-tight">
                 <span>{t.footer.brandTitle}</span>
@@ -32,46 +32,15 @@ export function Footer() {
             <div className="pt-1 text-xs text-gold-deep font-medium">
               {t.footer.audioBadge}
             </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-wider text-gold-deep">
-              {t.footer.navTitle}
-            </p>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/" className="hover:text-sage transition-colors">
-                  {t.footer.navHome}
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-sage transition-colors">
-                  {t.footer.navAbout}
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-sage transition-colors">
-                  {t.footer.navServices}
-                </Link>
-              </li>
-              <li>
-                <Link href="/guide" className="hover:text-sage transition-colors">
-                  {t.footer.navFaqs}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/connect"
-                  data-umami-event="session_cta_click"
-                  data-umami-event-channel="form"
-                  data-umami-event-lang={lang}
-                  className="hover:text-sage transition-colors"
-                >
-                  {t.footer.navConnect}
-                </Link>
-              </li>
-            </ul>
+            <Link
+              href="/connect"
+              data-umami-event="session_cta_click"
+              data-umami-event-channel="form"
+              data-umami-event-lang={lang}
+              className="inline-flex items-center min-h-[40px] text-xs font-semibold text-sage underline underline-offset-2 hover:text-sage-deep transition-colors"
+            >
+              {t.footer.navConnect}
+            </Link>
           </div>
 
           {/* Practice Principles */}

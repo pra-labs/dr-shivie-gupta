@@ -17,9 +17,18 @@ function localDateISO(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+function comboPrefillKey(serviceParam?: string | null): "comboReikiPrefill" | "comboTarotPrefill" | null {
+  const param = serviceParam?.toLowerCase();
+  if (param === "combo-reiki") return "comboReikiPrefill";
+  if (param === "combo-tarot") return "comboTarotPrefill";
+  return null;
+}
+
 function resolveInitialService(serviceParam?: string | null): string {
   if (!serviceParam) return "Individual Counselling (Voice Call)";
   const param = serviceParam.toLowerCase();
+  if (param === "combo-reiki") return "Tarot Card Reading";
+  if (param === "combo-tarot") return "Tarot Card Reading";
   if (param.includes("couple") || param.includes("relationship")) {
     return "Couple Counselling (Voice Call)";
   }
@@ -47,6 +56,10 @@ export function ContactForm() {
   const [userSelectedService, setUserSelectedService] = useState<string | null>(null);
   const [phoneValue, setPhoneValue] = useState<string>("");
   const [todayISO] = useState<string>(() => localDateISO(new Date()));
+  const comboKey = comboPrefillKey(serviceQuery);
+  const comboPrefill = comboKey ? t.contactForm[comboKey] : "";
+  const [messageDraft, setMessageDraft] = useState<string | null>(null);
+  const messageValue = messageDraft ?? comboPrefill;
 
   const activeService = userSelectedService ?? computedDefault;
   const digitsOnly = phoneValue.replace(/\D/g, "");
@@ -66,6 +79,7 @@ export function ContactForm() {
         {t.contactForm.subtitle}
       </p>
 
+      <div aria-live="polite">
       {state.success ? (
         <div className="p-6 rounded-2xl bg-sand border border-sage-soft text-sage space-y-3 animate-in fade-in duration-300">
           <div className="flex items-center gap-2 font-serif text-lg font-bold">
@@ -92,8 +106,12 @@ export function ContactForm() {
           className="space-y-4 sm:space-y-5"
         >
           {state.message && !state.success && (
-            <div className="p-4 rounded-xl bg-cream border border-gold-deep/30 text-gold-deep text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="p-4 rounded-xl bg-cream border border-gold-deep/30 text-gold-deep text-xs flex items-center gap-2"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{state.message}</span>
             </div>
           )}
@@ -115,11 +133,13 @@ export function ContactForm() {
                 name="name"
                 required
                 autoComplete="name"
+                aria-invalid={state.errors?.name ? true : undefined}
+                aria-describedby={state.errors?.name ? "name-error" : undefined}
                 placeholder={t.contactForm.namePlaceholder}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
               />
               {state.errors?.name && (
-                <p className="text-[11px] text-gold-deep mt-1">{state.errors.name[0]}</p>
+                <p id="name-error" className="text-[11px] text-gold-deep mt-1">{state.errors.name[0]}</p>
               )}
             </div>
 
@@ -135,10 +155,14 @@ export function ContactForm() {
                   required
                   inputMode="tel"
                   autoComplete="tel"
+                  aria-invalid={state.errors?.phone ? true : undefined}
+                  aria-describedby={
+                    state.errors?.phone ? "phone-hint phone-error" : "phone-hint"
+                  }
                   value={phoneValue}
                   onChange={(e) => setPhoneValue(e.target.value)}
                   placeholder={t.contactForm.phonePlaceholder}
-                  className="w-full max-w-full min-w-0 min-h-[48px] px-4 pr-10 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                  className="w-full max-w-full min-w-0 min-h-[48px] px-4 pr-10 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
                 />
                 {isPhoneValid && (
                   <CheckCircle2
@@ -148,14 +172,15 @@ export function ContactForm() {
                 )}
               </div>
               <p
+                id="phone-hint"
                 className={`text-[11px] mt-1 ${
-                  isPhoneValid ? "text-sage font-medium" : "text-muted/80"
+                  isPhoneValid ? "text-sage font-medium" : "text-muted"
                 }`}
               >
                 {isPhoneValid ? t.contactForm.phoneValid : t.contactForm.phoneHint}
               </p>
               {state.errors?.phone && (
-                <p className="text-[11px] text-gold-deep mt-1">{state.errors.phone[0]}</p>
+                <p id="phone-error" className="text-[11px] text-gold-deep mt-1">{state.errors.phone[0]}</p>
               )}
             </div>
           </div>
@@ -170,7 +195,7 @@ export function ContactForm() {
                 name="serviceType"
                 value={activeService}
                 onChange={(e) => setUserSelectedService(e.target.value)}
-                className="w-full max-w-full min-w-0 truncate min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                className="w-full max-w-full min-w-0 truncate min-h-[48px] pl-4 pr-9 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
               >
                 {t.contactForm.serviceOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -188,7 +213,7 @@ export function ContactForm() {
                 id="preferredTime"
                 name="preferredTime"
                 defaultValue="1 PM - 3 PM"
-                className="w-full max-w-full min-w-0 truncate min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                className="w-full max-w-full min-w-0 truncate min-h-[48px] pl-4 pr-9 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
               >
                 {t.contactForm.timeOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -209,7 +234,7 @@ export function ContactForm() {
               name="email"
               autoComplete="email"
               placeholder={t.contactForm.emailPlaceholder}
-              className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+              className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
             />
           </div>
 
@@ -217,7 +242,7 @@ export function ContactForm() {
             <legend className="px-1 text-xs font-medium text-foreground">
               {t.contactForm.birthSectionTitle}
             </legend>
-            <p className="text-[11px] text-muted/80 -mt-1 leading-relaxed">
+            <p className="text-[11px] text-muted -mt-1 leading-relaxed">
               {t.contactForm.birthSectionHint}
             </p>
 
@@ -232,10 +257,12 @@ export function ContactForm() {
                   name="dateOfBirth"
                   max={todayISO}
                   min="1900-01-01"
+                  aria-invalid={state.errors?.dateOfBirth ? true : undefined}
+                  aria-describedby={state.errors?.dateOfBirth ? "dob-error" : undefined}
                   className="w-full max-w-full min-w-0 min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
                 />
                 {state.errors?.dateOfBirth && (
-                  <p className="text-[11px] text-gold-deep mt-1">{state.errors.dateOfBirth[0]}</p>
+                  <p id="dob-error" className="text-[11px] text-gold-deep mt-1">{state.errors.dateOfBirth[0]}</p>
                 )}
               </div>
 
@@ -247,11 +274,15 @@ export function ContactForm() {
                   type="time"
                   id="timeOfBirth"
                   name="timeOfBirth"
+                  aria-invalid={state.errors?.timeOfBirth ? true : undefined}
+                  aria-describedby={
+                    state.errors?.timeOfBirth ? "tob-hint tob-error" : "tob-hint"
+                  }
                   className="w-full max-w-full min-w-0 min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
                 />
-                <p className="text-[11px] text-muted/80 mt-1">{t.contactForm.tobHint}</p>
+                <p id="tob-hint" className="text-[11px] text-muted mt-1">{t.contactForm.tobHint}</p>
                 {state.errors?.timeOfBirth && (
-                  <p className="text-[11px] text-gold-deep mt-1">{state.errors.timeOfBirth[0]}</p>
+                  <p id="tob-error" className="text-[11px] text-gold-deep mt-1">{state.errors.timeOfBirth[0]}</p>
                 )}
               </div>
             </div>
@@ -266,11 +297,13 @@ export function ContactForm() {
                 name="placeOfBirth"
                 maxLength={120}
                 autoComplete="off"
+                aria-invalid={state.errors?.placeOfBirth ? true : undefined}
+                aria-describedby={state.errors?.placeOfBirth ? "pob-error" : undefined}
                 placeholder={t.contactForm.pobPlaceholder}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+                className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
               />
               {state.errors?.placeOfBirth && (
-                <p className="text-[11px] text-gold-deep mt-1">{state.errors.placeOfBirth[0]}</p>
+                <p id="pob-error" className="text-[11px] text-gold-deep mt-1">{state.errors.placeOfBirth[0]}</p>
               )}
             </div>
           </fieldset>
@@ -280,14 +313,16 @@ export function ContactForm() {
               <label htmlFor="message"className="block text-xs font-medium text-foreground">
                 {t.contactForm.messageLabel}
               </label>
-              <span className="text-[11px] text-muted/70">{t.contactForm.messageHint}</span>
+              <span className="text-[11px] text-muted">{t.contactForm.messageHint}</span>
             </div>
             <textarea
               id="message"
               name="message"
               rows={3}
+              value={messageValue}
+              onChange={(e) => setMessageDraft(e.target.value)}
               placeholder={t.contactForm.messagePlaceholder}
-              className="w-full px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
+              className="w-full px-4 py-3 rounded-xl border border-border bg-cream text-base sm:text-sm text-foreground placeholder:text-sm placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all shadow-2xs"
             />
           </div>
 
@@ -318,6 +353,7 @@ export function ContactForm() {
           </button>
         </form>
       )}
+      </div>
     </div>
   );
 }

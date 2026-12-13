@@ -25,6 +25,7 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
   const [selectedPatternId, setSelectedPatternId] = useState<string>('gentle');
   const [isActive, setIsActive] = useState<boolean>(false);
   const [phaseIndex, setPhaseIndex] = useState<number>(0);
+  const [announcement, setAnnouncement] = useState<string>('');
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const b = t.breathing;
@@ -63,6 +64,9 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
 
   const pattern = BREATHING_PATTERNS.find((p) => p.id === selectedPatternId) || BREATHING_PATTERNS[0];
   const currentPhase = pattern.phases[phaseIndex] || pattern.phases[0];
+  const phaseCount = pattern.phases.length;
+  const nextPhaseIndex = (phaseIndex + 1) % phaseCount;
+  const nextPhaseLabel = pattern.phases[nextPhaseIndex].label;
 
   useEffect(() => {
     if (!isActive) {
@@ -72,13 +76,14 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
 
     const durationMs = currentPhase.duration * 1000;
     timerRef.current = setTimeout(() => {
-      setPhaseIndex((prevIndex) => (prevIndex + 1) % pattern.phases.length);
+      setPhaseIndex(nextPhaseIndex);
+      setAnnouncement(nextPhaseLabel);
     }, durationMs);
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isActive, phaseIndex, currentPhase.duration, pattern.phases.length]);
+  }, [isActive, currentPhase.duration, nextPhaseIndex, nextPhaseLabel]);
 
   const handlePatternChange = (newPatternId: string) => {
     setSelectedPatternId(newPatternId);
@@ -86,7 +91,8 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
   };
 
   const togglePlay = () => {
-    setIsActive((prev) => !prev);
+    setAnnouncement(isActive ? b.pauseBtn : currentPhase.label);
+    setIsActive(!isActive);
   };
 
   const resetCycle = () => {
@@ -131,14 +137,14 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
               type="button"
               onClick={() => handlePatternChange(p.id)}
               aria-pressed={isSelected}
-              className={`text-xs px-3.5 py-1.5 rounded-full transition-all duration-300 font-medium ${
+              className={`text-xs min-h-[40px] px-3.5 py-1.5 rounded-full transition-all duration-300 font-medium ${
                 isSelected
                   ? 'btn-primary shadow-xs'
                   : 'bg-cream text-muted hover:bg-sage-tint border border-sage-soft/50'
               }`}
             >
               <span>{p.title}</span>
-              <span className={`ml-1.5 text-[10px] ${isSelected ? 'text-gold-deep' : 'text-muted/70'}`}>
+              <span className={`ml-1.5 text-[10px] ${isSelected ? 'text-gold-deep' : 'text-muted'}`}>
                 ({p.subtitle})
               </span>
             </button>
@@ -150,8 +156,6 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
       <div className="relative z-10 flex flex-col items-center justify-center my-4">
         <div
           className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center"
-          aria-live="polite"
-          aria-atomic="true"
         >
           {/* Subtle Outer Halo Ring */}
           <div
@@ -164,19 +168,22 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
           <div className="absolute inset-4 rounded-full border border-sage-soft/50 border-dashed pointer-events-none" />
 
           {/* Expanding / Contracting Organic Circle */}
-          <div
-            className={`w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-border via-cream to-border border border-gold/40 shadow-inner flex flex-col items-center justify-center text-center p-4 transition-all ease-in-out ${
-              isActive ? `${currentPhase.scale} ${currentPhase.opacity}` : 'scale-95 opacity-80'
-            }`}
-            style={{
-              transitionDuration: isActive ? `${currentPhase.duration}s` : '0.8s',
-            }}
-          >
-            <p className="font-serif text-lg sm:text-xl text-sage transition-all duration-700 font-medium px-2">
+          <div className="relative w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center text-center p-4">
+            {/* Only the background layer scales and fades; text stays at full strength for contrast */}
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 rounded-full bg-gradient-to-br from-border via-cream to-border border border-gold/40 shadow-inner transition-all ease-in-out ${
+                isActive ? `${currentPhase.scale} ${currentPhase.opacity}` : 'scale-95 opacity-80'
+              }`}
+              style={{
+                transitionDuration: isActive ? `${currentPhase.duration}s` : '0.8s',
+              }}
+            />
+            <p className="relative z-10 font-serif text-lg sm:text-xl text-sage-deep transition-colors duration-700 font-medium px-2">
               {isActive ? currentPhase.prompt : b.restSoftly}
             </p>
             {isActive && (
-              <span className="text-[11px] uppercase tracking-wider text-gold-deep font-medium mt-1">
+              <span className="relative z-10 text-[11px] uppercase tracking-wider text-gold-ink font-medium mt-1">
                 {currentPhase.label}
               </span>
             )}
@@ -190,6 +197,10 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
           </p>
         </div>
       </div>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
 
       {/* Controls */}
       <div className="relative z-10 flex items-center justify-center gap-3 mt-6">

@@ -59,6 +59,15 @@ h1, h2, h3, h4, .font-serif {
   letter-spacing: -0.01em;
 }
 
+/* Sticky header is 56px (mobile) / 80px (md+); keep anchors and jumps clear of it */
+html {
+  scroll-padding-top: 6rem;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
 /* Devanagari headings: looser leading so matras don't collide (set by LanguageContext on documentElement.lang) */
 :lang(hi) h1,
 :lang(hi) h2,

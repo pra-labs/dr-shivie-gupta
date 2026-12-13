@@ -158,6 +158,7 @@ export function BookingBottomSheet() {
             </p>
           </div>
           <button
+            type="button"
             onClick={handleClose}
             className="p-2 min-w-[44px] min-h-[44px] rounded-full text-muted hover:bg-cream flex items-center justify-center transition-colors active:scale-95"
             aria-label={t.bookingSheet.closeAria}
@@ -180,6 +181,7 @@ export function BookingBottomSheet() {
                 <span>{t.bookingSheet.successPrivacy}</span>
               </div>
               <button
+                type="button"
                 onClick={handleClose}
                 className="w-full mt-2 py-2.5 rounded-full btn-primary text-xs font-semibold uppercase tracking-wider"
               >
@@ -205,7 +207,7 @@ export function BookingBottomSheet() {
                       key={opt.value}
                       type="button"
                       onClick={() => setService(opt.value)}
-                      className={`p-2.5 rounded-xl border text-left text-xs transition-all active:scale-[0.98] ${
+                      className={`min-h-[40px] p-2.5 rounded-xl border text-left text-xs transition-all active:scale-[0.98] ${
                         service === opt.value
                           ? "border-sage bg-sand font-semibold text-sage"
                           : "border-border bg-cream text-muted"
@@ -221,7 +223,7 @@ export function BookingBottomSheet() {
               {showReikiAddon && (
                 <div
                   onClick={() => setIncludeReiki(!includeReiki)}
-                  className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between active:scale-[0.98] ${
+                  className={`min-h-[40px] p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between active:scale-[0.98] ${
                     includeReiki
                       ? "bg-cream border-gold-deep text-foreground"
                       : "bg-white border-border text-muted"
@@ -284,7 +286,7 @@ export function BookingBottomSheet() {
                 <select
                   value={preferredTime}
                   onChange={(e) => setPreferredTime(e.target.value)}
-                  className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-border bg-cream text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full min-h-[48px] pl-4 pr-9 py-2.5 truncate rounded-xl border border-border bg-cream text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   {t.bookingSheet.timeOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>

@@ -371,7 +371,7 @@ export function ServicesClient() {
                 </div>
                 <div className="pt-2">
                   <Link
-                    href="/connect"
+                    href={`/connect?service=${idx === 0 ? "combo-reiki" : "combo-tarot"}`}
                     className="inline-flex items-center justify-center py-2.5 px-5 rounded-full btn-primary text-xs font-semibold uppercase tracking-wider transition-colors"
                   >
                     {s.combos.cta}

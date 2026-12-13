@@ -55,6 +55,7 @@ export function MobileNavigationDock() {
 
         {/* 3. Session Companion (Triggers Guidance AI Bottom Sheet) */}
         <button
+          type="button"
           onClick={handleOpenAssistant}
           className="flex flex-col items-center justify-center gap-1 min-h-[46px] rounded-xl text-muted hover:text-sage transition-all active:scale-[0.96] cursor-pointer"
           aria-label={t.assistant.triggerAria}

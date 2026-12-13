@@ -18,6 +18,8 @@
     "book": "Book"
   },
   "home": {
+    "ctaWhatsApp": "Message on WhatsApp",
+    "groundingLink": "Take a calming breath first",
     "heroBadge": "~35 years dedicated counselling • Sessions in Hindi & English (हिन्दी व अंग्रेज़ी)",
     "heroTitlePrefix": "Confidential",
     "heroTitleHighlight1": "voice counselling",
@@ -41,7 +43,7 @@
     "offeringsTitle": "How much does phone counselling cost?",
     "offeringsSubtitle": "All sessions take place strictly over audio/phone call. No webcam requirements, clinic travel, or waiting rooms.",
     "reikiCalloutTitle": "Distance Reiki & Tarot Card Reading",
-    "reikiCalloutDesc": "Distance (remote) Reiki by Dr. Shivie Gupta — 21-day package ₹2,100 (10 minutes per day). Tarot Card Reading also available — fee on request.",
+    "reikiCalloutDesc": "Distance (remote) Reiki by Dr. Shivie Gupta — 21-day package ₹2,100 (10 minutes per day). Tarot Card Reading also available — fee shared before booking.",
     "reikiCalloutLink": "View all service details",
     "reikiCalloutTarotCta": "WhatsApp for Tarot",
     "journeyEyebrow": "Client Journey",
@@ -84,10 +86,10 @@
     "optionalSecondary": "Optional Secondary",
     "tarot": {
       "badge": "With Dr. Shivie Gupta",
-      "meta": "Voice / Audio Call • Fee on request",
+      "meta": "Voice / Audio Call • Fee shared before booking",
       "title": "Tarot Card Reading",
       "practitioner": "Conducted by Dr. Shivie Gupta",
-      "desc": "Reflective guidance on the questions on your mind through intuitive Tarot Card Reading by Dr. Shivie Gupta. Fee shared on request.",
+      "desc": "Reflective guidance on the questions on your mind through intuitive Tarot Card Reading by Dr. Shivie Gupta. Fee shared before booking.",
       "phoneDisplay": "+91 96345 12156",
       "whatsappCta": "WhatsApp for Tarot",
       "callCta": "Call for Tarot"
@@ -183,7 +185,7 @@
       "tarot": {
         "meta": "Phone / Audio Call",
         "title": "Tarot Card Reading",
-        "price": "Fee on request",
+        "price": "Fee shared before booking",
         "unit": "",
         "desc": "Tarot Card Reading by Dr. Shivie Gupta over phone — reflective guidance on the questions on your mind.",
         "clarification": "Tarot Card Reading is for guidance and self-reflection; it is not a substitute for medical, legal, or financial advice.",
@@ -202,7 +204,7 @@
       "formatDistance": "Distance (remote)",
       "minUnit": "min",
       "reikiDuration": "10 min/day × 21 days",
-      "onRequest": "On request"
+      "onRequest": "Shared before booking"
     },
     "directBoxTitle": "Prefer Direct Booking via Phone or WhatsApp?",
     "directBoxDesc": "You can connect directly with Dr. Shivie Gupta to discuss your preferred timing or clarify any question before confirming your voice session.",
@@ -310,7 +312,7 @@
       {
         "category": "Tarot",
         "question": "What is a Tarot card reading with Dr. Shivie Gupta?",
-        "answer": "A Tarot reading uses a deck of symbolic cards as prompts to reflect on a question about relationships, career or a life decision. Dr. Shivie Gupta does readings personally over a phone call, in Hindi or English. The fee is shared on request: call or WhatsApp +91 96345 12156. Tarot is for guidance and self-reflection. It does not guarantee outcomes and is not medical, legal or financial advice."
+        "answer": "A Tarot reading uses a deck of symbolic cards as prompts to reflect on a question about relationships, career or a life decision. Dr. Shivie Gupta does readings personally over a phone call, in Hindi or English. The fee is shared before you book: call or WhatsApp +91 96345 12156. Tarot is for guidance and self-reflection. It does not guarantee outcomes and is not medical, legal or financial advice."
       },
       {
         "category": "Voice Sessions",
@@ -330,7 +332,7 @@
       {
         "category": "Counselling",
         "question": "What are the session charges and how do I schedule an appointment?",
-        "answer": "Counselling sessions range from ₹1,200 to ₹2,200 (Individual, Couple, or Family); Distance Reiki is a 21-day package at ₹2,100; Tarot fee on request. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 96345 12156."
+        "answer": "Counselling sessions range from ₹1,200 to ₹2,200 (Individual, Couple, or Family); Distance Reiki is a 21-day package at ₹2,100; Tarot fee shared before booking. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 96345 12156."
       },
       {
         "category": "Voice Sessions",
@@ -377,6 +379,8 @@
     "emergencyDesc": "This practice provides personal and relational guidance; it is not an emergency psychiatric hospital or acute crisis line. If in acute crisis, please call Tele-MANAS (14416) or visit a hospital."
   },
   "contactForm": {
+    "comboReikiPrefill": "I'd like to enquire about the Clarity & Healing Session (Tarot + distance Reiki / Counselling).",
+    "comboTarotPrefill": "I'd like to enquire about the Relationship Guidance Package (Tarot + Counselling).",
     "title": "Request a Voice Counselling Session",
     "subtitle": "All sessions are conducted strictly over audio or phone call for your full privacy and peace of mind. Please take your time—you don't need to have every detail figured out before reaching out.",
     "successTitle": "Inquiry Received",
@@ -406,18 +410,48 @@
     "submitBtn": "Submit Session Request",
     "submittingBtn": "Submitting Request...",
     "serviceOptions": [
-      { "value": "Individual Counselling (Voice Call)", "label": "Individual Counselling (Voice Call - 50m)" },
-      { "value": "Couple Counselling (Voice Call)", "label": "Couple & Relationship Counselling (Voice Call - 60m)" },
-      { "value": "Family Counselling (Voice Call)", "label": "Family Counselling (Voice Call - 60m)" },
-      { "value": "Reiki Healing (Optional)", "label": "Distance Reiki (21 days, ₹2,100)" },
-      { "value": "Tarot Card Reading", "label": "Tarot Card Reading (fee on request)" },
-      { "value": "General Consultation Question", "label": "General Inquiries & Availability" }
+      {
+        "value": "Individual Counselling (Voice Call)",
+        "label": "Individual · 50 min"
+      },
+      {
+        "value": "Couple Counselling (Voice Call)",
+        "label": "Couple · 60 min"
+      },
+      {
+        "value": "Family Counselling (Voice Call)",
+        "label": "Family · 60 min"
+      },
+      {
+        "value": "Reiki Healing (Optional)",
+        "label": "Distance Reiki · ₹2,100"
+      },
+      {
+        "value": "Tarot Card Reading",
+        "label": "Tarot Card Reading (fee shared before booking)"
+      },
+      {
+        "value": "General Consultation Question",
+        "label": "General question"
+      }
     ],
     "timeOptions": [
-      { "value": "1 PM - 3 PM", "label": "Early afternoon (1:00 – 3:00 PM IST)" },
-      { "value": "3 PM - 4:30 PM", "label": "Mid-afternoon (3:00 – 4:30 PM IST)" },
-      { "value": "4:30 PM - 6 PM", "label": "Evening (4:30 – 6:00 PM IST)" },
-      { "value": "Flexible / As Available", "label": "Flexible / As Available" }
+      {
+        "value": "1 PM - 3 PM",
+        "label": "1:00 – 3:00 PM"
+      },
+      {
+        "value": "3 PM - 4:30 PM",
+        "label": "3:00 – 4:30 PM"
+      },
+      {
+        "value": "4:30 PM - 6 PM",
+        "label": "4:30 – 6:00 PM"
+      },
+      {
+        "value": "Flexible / As Available",
+        "label": "Flexible"
+      }
     ]
   },
   "bookingSheet": {
@@ -442,17 +476,44 @@
     "whatsappBtn": "Or Schedule via WhatsApp",
     "errorFallback": "An error occurred while submitting your request. Please try WhatsApp.",
     "serviceOptions": [
-      { "value": "Individual Counselling (Voice Call)", "label": "Individual Voice (₹1,200 / 50m)" },
-      { "value": "Couple Counselling (Voice Call)", "label": "Couple Guidance (₹1,800 / 60m)" },
-      { "value": "Family Counselling (Voice Call)", "label": "Family Dialogue (₹2,200 / 60m)" },
-      { "value": "Reiki Healing (Optional)", "label": "Distance Reiki (₹2,100 / 21 days)" },
-      { "value": "Tarot Card Reading", "label": "Tarot Card Reading (fee on request)" }
+      {
+        "value": "Individual Counselling (Voice Call)",
+        "label": "Individual · 50 min · ₹1,200"
+      },
+      {
+        "value": "Couple Counselling (Voice Call)",
+        "label": "Couple · 60 min · ₹1,800"
+      },
+      {
+        "value": "Family Counselling (Voice Call)",
+        "label": "Family · 60 min · ₹2,200"
+      },
+      {
+        "value": "Reiki Healing (Optional)",
+        "label": "Distance Reiki · ₹2,100"
+      },
+      {
+        "value": "Tarot Card Reading",
+        "label": "Tarot Card Reading (fee shared before booking)"
+      }
     ],
     "timeOptions": [
-      { "value": "1 PM - 3 PM", "label": "Early afternoon (1:00 – 3:00 PM IST)" },
-      { "value": "3 PM - 4:30 PM", "label": "Mid-afternoon (3:00 – 4:30 PM IST)" },
-      { "value": "4:30 PM - 6 PM", "label": "Evening (4:30 – 6:00 PM IST)" },
-      { "value": "Flexible / As Available", "label": "Flexible / As Available" }
+      {
+        "value": "1 PM - 3 PM",
+        "label": "1:00 – 3:00 PM"
+      },
+      {
+        "value": "3 PM - 4:30 PM",
+        "label": "3:00 – 4:30 PM"
+      },
+      {
+        "value": "4:30 PM - 6 PM",
+        "label": "4:30 – 6:00 PM"
+      },
+      {
+        "value": "Flexible / As Available",
+        "label": "Flexible"
+      }
     ]
   },
   "breathing": {
@@ -528,6 +589,7 @@
     "noBtn": "No"
   },
   "assistant": {
+    "floatingLabel": "Session Companion",
     "triggerLabel": "Session Companion",
     "triggerAria": "Open Session Companion",
     "title": "Session Companion",

@@ -7,12 +7,13 @@ import { useLanguage } from '@/context/LanguageContext';
 const STORAGE_KEY = 'dr_shivie_private_notes';
 
 export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const u = t.thoughtUnloader;
 
   const [noteContent, setNoteContent] = useState<string>('');
   const [hasCopied, setHasCopied] = useState<boolean>(false);
   const [showClearConfirm, setShowClearConfirm] = useState<boolean>(false);
+  const [announcement, setAnnouncement] = useState<string>('');
 
   useEffect(() => {
     try {
@@ -57,6 +58,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
     try {
       await navigator.clipboard.writeText(noteContent);
       setHasCopied(true);
+      setAnnouncement(u.copiedBtn);
       setTimeout(() => setHasCopied(false), 2400);
     } catch {
       // Fallback
@@ -66,6 +68,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
   const handleClear = () => {
     setNoteContent('');
     setShowClearConfirm(false);
+    setAnnouncement(lang === 'hi' ? 'नोट साफ़ किए गए' : 'Notes cleared');
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -107,7 +110,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
               key={prompt}
               type="button"
               onClick={() => handlePromptClick(prompt)}
-              className="text-xs px-2.5 py-1 rounded-md bg-cream hover:bg-sand text-sage border border-sage-soft/50 transition-colors text-left"
+              className="text-xs min-h-[40px] px-3 py-1 rounded-md bg-cream hover:bg-sand text-sage border border-sage-soft/50 transition-colors text-left"
             >
               + {prompt}
             </button>
@@ -126,10 +129,14 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
           onChange={handleTextChange}
           placeholder={u.placeholder}
           rows={6}
-          className="w-full rounded-xl border border-sage-soft/50 bg-white p-4 text-sm sm:text-base text-foreground placeholder:text-muted/50 focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage resize-y transition-all leading-relaxed"
+          className="w-full rounded-xl border border-sage-soft/50 bg-white p-4 text-sm sm:text-base text-foreground placeholder:text-muted focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage resize-y transition-all leading-relaxed"
           style={{ minHeight: '150px' }}
         />
       </div>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
 
       {/* Bottom Bar: Action Controls & Privacy Reassurance */}
       <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -161,7 +168,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
             onClick={handleCopyNotes}
             disabled={!noteContent.trim()}
             aria-label={u.copyAria}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sage-soft bg-white hover:bg-cream text-xs font-medium text-sage disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sage-soft bg-white hover:bg-cream text-xs font-medium text-sage disabled:text-muted disabled:bg-sand disabled:border-border disabled:cursor-not-allowed transition-all shadow-xs"
           >
             {hasCopied ? (
               <>
