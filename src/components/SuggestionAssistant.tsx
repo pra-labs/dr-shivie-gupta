@@ -116,15 +116,39 @@ export function SuggestionAssistant() {
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  const logRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const [chipsAtEnd, setChipsAtEnd] = useState(false);
+
+  const updateChipsEdge = () => {
+    const el = chipsRef.current;
+    if (!el) return;
+    setChipsAtEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 4);
   };
 
+  // New assistant replies scroll to their first line; the user's own message and
+  // the thinking dots scroll to the bottom; the greeting stays at the top.
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
+    if (!isOpen) return;
+    const log = logRef.current;
+    if (!log) return;
+    const lastIdx = messages.length - 1;
+    const last = messages[lastIdx];
+    if (lastIdx === 0) {
+      log.scrollTo({ top: 0 });
+    } else if (last.role === "assistant") {
+      const el = log.querySelector<HTMLElement>(`[data-msg="${lastIdx}"]`);
+      log.scrollTo({ top: Math.max(0, (el?.offsetTop ?? 0) - 12), behavior: "smooth" });
+    } else {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = requestAnimationFrame(updateChipsEdge);
+    return () => cancelAnimationFrame(id);
+  }, [isOpen, lang]);
 
   useEffect(() => {
     const handleCustomOpen = () => {
@@ -299,7 +323,12 @@ export function SuggestionAssistant() {
             </div>
 
             {/* Quick Human-Centered Reflection Chips */}
-            <div className="px-3 py-2 bg-cream border-b border-border flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 text-[11px] shrink-0">
+            <div className="relative shrink-0 border-b border-border bg-cream">
+            <div
+              ref={chipsRef}
+              onScroll={updateChipsEdge}
+              className="px-3 py-2 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 text-[11px]"
+            >
               {a.quickChips.map((chip) => (
                 <button
                   key={chip}
@@ -311,12 +340,22 @@ export function SuggestionAssistant() {
                 </button>
               ))}
             </div>
+            {!chipsAtEnd && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-cream via-cream/80 to-transparent flex items-center justify-end pr-1.5 text-muted text-sm"
+              >
+                ›
+              </div>
+            )}
+            </div>
 
             {/* Message History */}
             <div
+              ref={logRef}
               role="log"
               aria-live="polite"
-              className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-cream"
+              className="relative flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-cream"
             >
               {messages.map((m, idx) => {
                 const displayContent = m.isInitial ? a.initialGreeting : m.content;
@@ -330,6 +369,7 @@ export function SuggestionAssistant() {
                 return (
                   <div
                     key={idx}
+                    data-msg={idx}
                     className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     <div
