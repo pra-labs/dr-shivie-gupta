@@ -51,7 +51,9 @@ export function AdminLoginForm() {
           />
           <p className="text-[10px] text-muted mt-1.5 flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-sage" />
-            <span>Default local development secret enabled.</span>
+            {process.env.NODE_ENV === "development" && (
+              <span>Default local development secret enabled.</span>
+            )}
           </p>
         </div>
 

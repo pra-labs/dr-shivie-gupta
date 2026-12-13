@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith("/admin")) {
     const allowDirectPath =
       process.env.ADMIN_ALLOW_DIRECT_PATH === "true" ||
-      process.env.NODE_ENV !== "production";
+      process.env.NODE_ENV === "development";
 
     // If strictly isolated to subdomain in production and request is not on admin subdomain, return 404
     if (!isHostAdminSubdomain && !allowDirectPath) {

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PhoneCall, Sparkles, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { PhoneCall, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/analytics";
@@ -20,7 +21,7 @@ function LanguagePillToggle({ source }: { source: string }) {
         type="button"
         onClick={() => setLang("en", source)}
         aria-pressed={lang === "en"}
-        className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+        className={`min-h-[40px] min-w-[40px] px-3 rounded-full transition-all cursor-pointer ${
           lang === "en"
             ? "bg-sage-tint text-sage-deep shadow-2xs"
             : "text-muted hover:text-sage"
@@ -32,7 +33,7 @@ function LanguagePillToggle({ source }: { source: string }) {
         type="button"
         onClick={() => setLang("hi", source)}
         aria-pressed={lang === "hi"}
-        className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+        className={`min-h-[40px] min-w-[40px] px-3 rounded-full transition-all cursor-pointer ${
           lang === "hi"
             ? "bg-sage-tint text-sage-deep shadow-2xs"
             : "text-muted hover:text-sage"
@@ -64,16 +65,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-cream/90 backdrop-blur-md border-b border-border transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4 lg:gap-6">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 min-h-[40px]">
           <div className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 overflow-hidden rounded-full border border-gold/40 bg-cream shadow-sm group-hover:scale-105 transition-transform">
-            <img
+            <Image
               src="/images/logo.jpg"
               alt={t.nav.brandName}
+              width={40}
+              height={40}
               className="h-full w-full object-cover scale-125"
             />
           </div>
           <div className="min-w-0 flex flex-col justify-center">
-            <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-sage block leading-none truncate">
+            <span className="font-serif text-base leading-tight sm:text-2xl sm:leading-none font-bold tracking-tight text-sage block line-clamp-2 break-words">
               {t.nav.brandName}
             </span>
             <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-gold-deep hidden sm:block truncate">

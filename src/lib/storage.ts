@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { servicesData, faqsData, type ServiceOffering, type FAQ, type ClientNote } from "@/data/site-content";
+import { siteConfig } from "@/config/site";
 
 export type { ServiceOffering, ClientNote };
 
@@ -65,7 +66,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   experienceYears: 35,
   phone: "+91 9634512156",
   whatsappUrl: "https://wa.me/919634512156?text=Hello%20Dr.%20Shivie%20Gupta,%20I%20would%20like%20to%20inquire%20about%20a%20voice%20counselling%20session.",
-  email: "contact@drshiviegupta.com",
+  email: siteConfig.email,
   country: "India",
   consultationMode: "Voice-Only (Phone / Audio Calls)",
   callingHours: "Monday to Saturday, 1:00 PM - 6:00 PM IST",

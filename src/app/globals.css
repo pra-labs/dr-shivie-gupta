@@ -59,6 +59,13 @@ h1, h2, h3, h4, .font-serif {
   letter-spacing: -0.01em;
 }
 
+/* Devanagari headings: looser leading so matras don't collide (set by LanguageContext on documentElement.lang) */
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(hi) h3 {
+  line-height: 1.3;
+}
+
 /* Global Accessible Focus-Visible Styling */
 :focus-visible {
   outline: 2px solid var(--c-ring);
