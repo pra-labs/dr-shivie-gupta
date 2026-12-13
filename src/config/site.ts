@@ -7,14 +7,14 @@ export const siteConfig = {
   title: "Dr. Shivie Gupta | Phone Counselling, Distance Reiki & Tarot Card Readings (India)",
   description:
     "~35 years experience. Confidential Hindi & English audio counselling, plus distance Reiki & Tarot card readings across India. Sessions from ₹1,200.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dr-shivie-gupta.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shiviehealing.com",
   ogImage: "/images/og-image.png",
   logo: "/images/logo.jpg",
   phone: "+919634512156",
   phoneDisplay: "+91 96345 12156",
   whatsappUrl:
     "https://wa.me/919634512156?text=Hello%20Dr.%20Shivie%20Gupta,%20I%20visited%20Shivie's%20Healing%20%26%20Counselling%20and%20would%20like%20to%20enquire%20about%20a%20session.",
-  email: "contact@drshiviegupta.com",
+  email: "contact@shiviehealing.com",
   location: {
     country: "India",
   },

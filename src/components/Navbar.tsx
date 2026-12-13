@@ -68,11 +68,12 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 min-h-[40px]">
           <div className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 overflow-hidden rounded-full border border-gold/40 bg-cream shadow-sm group-hover:scale-105 transition-transform">
             <Image
-              src="/images/logo.jpg"
+              src="/images/logo-mark.png"
               alt={t.nav.brandName}
-              width={40}
-              height={40}
-              className="h-full w-full object-cover scale-125"
+              width={80}
+              height={80}
+              priority
+              className="h-full w-full object-cover"
             />
           </div>
           <div className="min-w-0 flex flex-col justify-center">

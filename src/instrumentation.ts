@@ -5,7 +5,7 @@ export async function register() {
     }
     if (!process.env.NEXT_PUBLIC_SITE_URL) {
       console.warn(
-        "[config] NEXT_PUBLIC_SITE_URL is not set - canonicals fall back to the vercel.app URL"
+        "[config] NEXT_PUBLIC_SITE_URL is not set - canonicals fall back to https://shiviehealing.com"
       );
     }
   } catch {
