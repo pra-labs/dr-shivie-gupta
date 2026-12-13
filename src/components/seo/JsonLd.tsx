@@ -1,205 +1,126 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
-import { servicesData, faqsData } from "@/data/site-content";
+import { servicesData } from "@/data/site-content";
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const openingHours = {
+  "@type": "OpeningHoursSpecification",
+  dayOfWeek: WEEKDAYS,
+  opens: "13:00",
+  closes: "18:00",
+};
 
 export function ComprehensiveJsonLd() {
+  const orgId = `${siteConfig.url}/#organization`;
+  const personId = `${siteConfig.url}/#practitioner`;
+  const logoUrl = `${siteConfig.url}${siteConfig.logo}`;
+
+  const offerFor = (svc: (typeof servicesData)[number]) => ({
+    "@type": "Offer",
+    itemOffered: { "@id": `${siteConfig.url}/services#${svc.slug}` },
+    ...(svc.priceINR !== undefined ? { price: svc.priceINR, priceCurrency: "INR" } : {}),
+  });
+
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
-      // 1. WebSite Entity
+      // 1. WebSite
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
-        "url": siteConfig.url,
-        "name": siteConfig.brandName,
-        "alternateName": siteConfig.brandNameHi,
-        "description": siteConfig.description,
-        "publisher": {
-          "@id": `${siteConfig.url}/#organization`,
-        },
-        "inLanguage": ["en-IN", "hi-IN"],
+        url: siteConfig.url,
+        name: siteConfig.brandName,
+        alternateName: siteConfig.brandNameHi,
+        description: siteConfig.description,
+        publisher: { "@id": orgId },
+        inLanguage: ["en-IN", "hi-IN"],
       },
 
-      // 2. ProfessionalService Entity (Shivie's Healing & Counselling)
+      // 2. ProfessionalService
       {
         "@type": "ProfessionalService",
-        "@id": `${siteConfig.url}/#organization`,
-        "name": siteConfig.brandName,
-        "alternateName": siteConfig.brandNameHi,
-        "url": siteConfig.url,
-        "description": siteConfig.description,
-        "telephone": siteConfig.phone,
-        "email": siteConfig.email,
-        "founder": {
-          "@id": `${siteConfig.url}/#practitioner`,
+        "@id": orgId,
+        name: siteConfig.brandName,
+        alternateName: siteConfig.brandNameHi,
+        url: siteConfig.url,
+        logo: logoUrl,
+        image: logoUrl,
+        description: siteConfig.description,
+        telephone: siteConfig.phone,
+        email: siteConfig.email,
+        priceRange: "₹1,200–₹2,200",
+        founder: { "@id": personId },
+        areaServed: { "@type": "Country", name: siteConfig.location.country },
+        availableLanguage: ["Hindi", "English"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.phone,
+          email: siteConfig.email,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["Hindi", "English"],
+          hoursAvailable: openingHours,
         },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": `${siteConfig.location.locality}, ${siteConfig.location.city}`,
-          "addressRegion": siteConfig.location.state,
-          "postalCode": "282005",
-          "addressCountry": "IN",
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "10:00",
-            "closes": "19:00",
-          },
-        ],
-        "hasOfferCatalog": {
+        openingHoursSpecification: [openingHours],
+        ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
+        hasOfferCatalog: {
           "@type": "OfferCatalog",
-          "name": "Counselling, Reiki & Tarot Services",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Individual Voice Counselling (50 mins)" },
-              "price": "1200",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Couple & Relationship Counselling (60 mins)" },
-              "price": "1800",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Family Counselling (60 mins)" },
-              "price": "2200",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Traditional Usui Reiki Energy Balancing (45 mins)" },
-              "price": "1000",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Tarot Guidance Session",
-                "provider": { "@type": "Person", "name": "Arpita Gupta", "telephone": "+91-957500-4555" },
-              },
-            },
-          ],
+          name: "Counselling, Distance Reiki & Tarot Services",
+          itemListElement: servicesData.map(offerFor),
         },
       },
 
-      // 3. Person Entity (Dr. Shivie Gupta)
+      // 3. Person
       {
         "@type": "Person",
-        "@id": `${siteConfig.url}/#practitioner`,
-        "name": siteConfig.practitionerName,
-        "jobTitle": "Founder, Counsellor & Reiki Practitioner",
-        "worksFor": {
-          "@id": `${siteConfig.url}/#organization`,
-        },
-        "description": `Founder of Shivie's Healing & Counselling with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus optional Reiki healing in Dayalbagh, Agra.`,
-        "url": siteConfig.url,
-        "telephone": siteConfig.phone,
-        "email": siteConfig.email,
-        "knowsAbout": [
+        "@id": personId,
+        name: siteConfig.practitionerName,
+        honorificPrefix: "Dr.",
+        jobTitle: "Founder, Counsellor, Distance Reiki Practitioner & Tarot Reader",
+        worksFor: { "@id": orgId },
+        description: `Founder of Shivie's Healing & Counselling with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus distance Reiki and Tarot card readings across India.`,
+        url: siteConfig.url,
+        image: logoUrl,
+        telephone: siteConfig.phone,
+        email: siteConfig.email,
+        knowsLanguage: ["hi", "en"],
+        knowsAbout: [
           "Individual Voice Counselling",
           "Couple & Relationship Guidance",
           "Family & Intergenerational Counselling",
-          "Stress & Anxiety Management",
-          "Traditional Usui Reiki Healing",
+          "Stress & Anxiety Support",
+          "Distance Reiki",
+          "Tarot Card Reading",
         ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": `${siteConfig.location.locality}, ${siteConfig.location.city}`,
-          "addressRegion": siteConfig.location.state,
-          "postalCode": "282005",
-          "addressCountry": "IN",
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "10:00",
-            "closes": "19:00",
-          },
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Counselling, Reiki & Tarot Services",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Individual Voice Counselling (50 mins)" },
-              "price": "1200",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Couple & Relationship Counselling (60 mins)" },
-              "price": "1800",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Family Counselling (60 mins)" },
-              "price": "2200",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Traditional Usui Reiki Energy Balancing (45 mins)" },
-              "price": "1000",
-              "priceCurrency": "INR",
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Tarot Guidance Session",
-                "provider": { "@type": "Person", "name": "Arpita Gupta", "telephone": "+91-957500-4555" },
-              },
-            },
-          ],
-        },
+        areaServed: { "@type": "Country", name: siteConfig.location.country },
+        ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
       },
 
-      // 4. Service Offerings
+      // 4. Services
       ...servicesData.map((svc) => ({
         "@type": "Service",
         "@id": `${siteConfig.url}/services#${svc.slug}`,
-        "name": svc.title,
-        "description": svc.overview,
-        "provider": {
-          "@id": `${siteConfig.url}/#organization`,
-        },
-        "offers": {
+        url: `${siteConfig.url}/services#${svc.slug}`,
+        name: svc.title,
+        serviceType: svc.category === "counselling" ? "Counselling" : svc.category === "reiki" ? "Distance Reiki" : "Tarot card reading",
+        description: svc.overview,
+        provider: { "@id": orgId },
+        areaServed: { "@type": "Country", name: siteConfig.location.country },
+        inLanguage: ["hi", "en"],
+        offers: {
           "@type": "Offer",
-          "price": svc.priceINR,
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock",
+          ...(svc.priceINR !== undefined ? { price: svc.priceINR, priceCurrency: "INR" } : {}),
+          availability: "https://schema.org/InStock",
         },
       })),
-
-      // 5. FAQPage Schema
-      {
-        "@type": "FAQPage",
-        "@id": `${siteConfig.url}/#faq`,
-        "mainEntity": faqsData.map((faq) => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer,
-          },
-        })),
-      },
     ],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph).replace(/</g, "\\u003c") }}
     />
   );
 }

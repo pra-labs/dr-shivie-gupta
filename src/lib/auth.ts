@@ -2,17 +2,17 @@ import { cookies } from "next/headers";
 import crypto from "crypto";
 
 const ADMIN_COOKIE_NAME = "dr_shivie_admin_session";
-const DEFAULT_SECRET = "shivie-dayalbagh-reiki-2026";
+const DEV_ONLY_SECRET = "dev-only-admin-secret";
 const AUTH_CHALLENGE = "sanctuary-admin-authenticated-v1";
 
 function getSecretKey(): string | null {
   const secret = process.env.ADMIN_PASSWORD;
   if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      // In production without an explicit secret configured, fail closed cleanly without unhandled crash
-      return null;
+    // Default secret is usable only under `next dev`; every other case fails closed.
+    if (process.env.NODE_ENV === "development") {
+      return DEV_ONLY_SECRET;
     }
-    return DEFAULT_SECRET;
+    return null;
   }
   return secret;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useId } from "react";
 import { ChevronDown, HelpCircle, Search, Languages, PhoneCall } from "lucide-react";
 import { expandSearchQuery } from "@/lib/search-synonyms";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,12 +11,14 @@ const CATEGORY_KEYS = [
   "Counselling",
   "Hindi & Local",
   "Reiki (Optional)",
+  "Tarot",
 ] as const;
 
 type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
 export function FaqAccordion() {
   const { t } = useLanguage();
+  const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -89,18 +91,18 @@ export function FaqAccordion() {
     <div className="space-y-5">
       {/* Search Input */}
       <div className="relative max-w-md mx-auto">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#52635A]" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder={t.guide.searchPlaceholder}
-          className="w-full pl-10 pr-16 py-2.5 min-h-[44px] rounded-full border border-[#E8E0D2] bg-white text-base sm:text-sm text-[#1F2924] placeholder:text-xs sm:placeholder:text-sm placeholder:text-[#52635A]/60 focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:border-transparent transition-all shadow-xs"
+          className="w-full pl-10 pr-16 py-2.5 min-h-[44px] rounded-full border border-border bg-white text-base sm:text-sm text-foreground placeholder:text-xs sm:placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all shadow-xs"
         />
         {searchQuery && (
           <button
             onClick={() => handleSearchChange("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#52635A] hover:text-[#1F2924] cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-xs font-semibold text-muted hover:text-foreground cursor-pointer"
             aria-label={t.guide.clearAria}
           >
             {t.guide.clearBtn}
@@ -124,12 +126,12 @@ export function FaqAccordion() {
               }}
               className={`shrink-0 px-3.5 py-1.5 min-h-[44px] rounded-full text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95 ${
                 isSelected
-                  ? "bg-[#2D4A3E] text-white shadow-xs font-semibold"
+                  ? "btn-primary shadow-xs font-semibold"
                   : isVoice
-                  ? "bg-[#FAF8F5] text-[#2D4A3E] border border-[#2D4A3E]/30 hover:bg-[#F2EDE4]"
+                  ? "bg-cream text-sage border border-sage-soft hover:bg-sand"
                   : isHindi
-                  ? "bg-[#FAF8F5] text-[#9E4A2A] border border-[#9E4A2A]/40 hover:bg-[#F2EDE4]"
-                  : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4] hover:text-[#1F2924]"
+                  ? "bg-cream text-gold-deep border border-gold-deep/40 hover:bg-sand"
+                  : "bg-white border border-border text-muted hover:bg-sand hover:text-foreground"
               }`}
             >
               {isVoice && <PhoneCall className="w-3.5 h-3.5" />}
@@ -143,7 +145,7 @@ export function FaqAccordion() {
       {/* Accordion Questions List */}
       <div className="space-y-3 pt-1">
         {filteredFaqs.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-white border border-[#E8E0D2] text-xs text-[#52635A]">
+          <div className="p-8 text-center rounded-2xl bg-white border border-border text-xs text-muted">
             {t.guide.noResultsBefore} &ldquo;{searchQuery}&rdquo;. {t.guide.noResultsAfter}
           </div>
         ) : (
@@ -151,38 +153,50 @@ export function FaqAccordion() {
             const isOpen = openIndex === idx;
             const catLabel =
               t.guide.categories[faq.category as CategoryKey] || faq.category;
+            const qId = `${baseId}-q-${idx}`;
+            const aId = `${baseId}-a-${idx}`;
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#E8E0D2] bg-white overflow-hidden transition-all shadow-xs"
+                className="rounded-2xl border border-border bg-white overflow-hidden transition-all shadow-xs"
               >
-                <button
-                  onClick={() => toggle(idx)}
-                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 focus:outline-none cursor-pointer"
-                  aria-expanded={isOpen}
+                <h3 className="m-0">
+                  <button
+                    id={qId}
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                    aria-expanded={isOpen}
+                    aria-controls={aId}
+                  >
+                    <span className="flex items-start gap-2.5 sm:gap-3">
+                      <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-sage shrink-0 mt-0.5" />
+                      <span className="font-serif text-base sm:text-lg font-bold text-foreground leading-snug">
+                        {faq.question}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 sm:w-5 sm:h-5 text-muted transition-transform duration-200 shrink-0 ${
+                        isOpen ? "rotate-180 text-sage" : ""
+                      }`}
+                    />
+                  </button>
+                </h3>
+                {/* Always in the DOM (crawlable); visually collapsed via the hidden attribute */}
+                <div
+                  id={aId}
+                  role="region"
+                  aria-labelledby={qId}
+                  hidden={!isOpen}
+                  className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-muted leading-relaxed border-t border-border/50"
                 >
-                  <div className="flex items-start gap-2.5 sm:gap-3">
-                    <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#2D4A3E] shrink-0 mt-0.5" />
-                    <span className="font-serif text-base sm:text-lg font-bold text-[#1F2924] leading-snug">
-                      {faq.question}
+                  <div className="mb-2">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-sand text-gold-deep">
+                      {catLabel}
                     </span>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 sm:w-5 sm:h-5 text-[#52635A] transition-transform duration-200 shrink-0 ${
-                      isOpen ? "rotate-180 text-[#2D4A3E]" : ""
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-[#52635A] leading-relaxed border-t border-[#E8E0D2]/50 animate-in fade-in duration-200">
-                    <div className="mb-2">
-                      <span className="inline-block px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-[#F2EDE4] text-[#9E4A2A]">
-                        {catLabel}
-                      </span>
-                    </div>
-                    {faq.answer}
-                  </div>
-                )}
+                  {faq.answer}
+                </div>
               </div>
             );
           })

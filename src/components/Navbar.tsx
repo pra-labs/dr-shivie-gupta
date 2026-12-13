@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PhoneCall, Sparkles, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { PhoneCall, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/analytics";
@@ -14,16 +15,16 @@ function LanguagePillToggle({ source }: { source: string }) {
     <div
       role="group"
       aria-label="Language switcher"
-      className="inline-flex items-center rounded-full bg-[#F2EDE4] border border-[#E8E0D2] p-0.5 text-[11px] font-semibold shadow-2xs shrink-0"
+      className="inline-flex items-center rounded-full bg-sand border border-border p-0.5 text-[11px] font-semibold shadow-2xs shrink-0"
     >
       <button
         type="button"
         onClick={() => setLang("en", source)}
         aria-pressed={lang === "en"}
-        className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+        className={`min-h-[40px] min-w-[40px] px-3 rounded-full transition-all cursor-pointer ${
           lang === "en"
-            ? "bg-[#2D4A3E] text-white shadow-2xs"
-            : "text-[#52635A] hover:text-[#2D4A3E]"
+            ? "bg-sage-tint text-sage-deep shadow-2xs"
+            : "text-muted hover:text-sage"
         }`}
       >
         EN
@@ -32,10 +33,10 @@ function LanguagePillToggle({ source }: { source: string }) {
         type="button"
         onClick={() => setLang("hi", source)}
         aria-pressed={lang === "hi"}
-        className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+        className={`min-h-[40px] min-w-[40px] px-3 rounded-full transition-all cursor-pointer ${
           lang === "hi"
-            ? "bg-[#2D4A3E] text-white shadow-2xs"
-            : "text-[#52635A] hover:text-[#2D4A3E]"
+            ? "bg-sage-tint text-sage-deep shadow-2xs"
+            : "text-muted hover:text-sage"
         }`}
       >
         हिन्दी
@@ -62,21 +63,23 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E0D2] transition-colors">
+    <header className="sticky top-0 z-40 w-screen max-w-full overflow-x-hidden bg-cream/90 backdrop-blur-md border-b border-border transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4 lg:gap-6">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <div className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 overflow-hidden rounded-full border border-[#C5A059]/40 bg-[#f6f3ec] shadow-sm group-hover:scale-105 transition-transform">
-            <img
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 min-h-[40px]">
+          <div className="relative h-9 w-9 md:h-10 md:w-10 shrink-0 overflow-hidden rounded-full border border-gold/40 bg-cream shadow-sm group-hover:scale-105 transition-transform">
+            <Image
               src="/images/logo.jpg"
               alt={t.nav.brandName}
+              width={40}
+              height={40}
               className="h-full w-full object-cover scale-125"
             />
           </div>
           <div className="min-w-0 flex flex-col justify-center">
-            <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#2D4A3E] block leading-none truncate">
+            <span className="font-serif text-base leading-tight sm:text-2xl sm:leading-none font-bold tracking-tight text-sage block line-clamp-2 break-words">
               {t.nav.brandName}
             </span>
-            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-[#9E4A2A] hidden sm:block truncate">
+            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-none text-gold-deep hidden sm:block truncate">
               {t.nav.brandSubtitle}
             </span>
           </div>
@@ -95,8 +98,8 @@ export function Navbar() {
                 data-umami-event-lang={link.href === "/connect" ? lang : undefined}
                 className={`text-xs font-semibold uppercase tracking-wider transition-colors relative py-1 whitespace-nowrap ${
                   active
-                    ? "text-[#2D4A3E] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#2D4A3E]"
-                    : "text-[#52635A] hover:text-[#2D4A3E] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#2D4A3E] hover:after:w-full after:transition-all"
+                    ? "text-sage after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-sage"
+                    : "text-muted hover:text-sage after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sage hover:after:w-full after:transition-all"
                 }`}
               >
                 {link.name}
@@ -110,7 +113,7 @@ export function Navbar() {
               data-umami-event="session_cta_click"
               data-umami-event-channel="call"
               data-umami-event-lang={lang}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold tracking-wider hover:bg-[#1E332A] transition-all shadow-xs whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-primary text-xs font-semibold tracking-wider transition-all shadow-xs whitespace-nowrap"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>{t.nav.directCall}</span>
@@ -121,8 +124,8 @@ export function Navbar() {
         {/* Mobile Top Header: Language Toggle, Compact Availability & WhatsApp */}
         <div className="md:hidden flex items-center gap-1.5 shrink-0">
           <LanguagePillToggle source="mobile_header" />
-          <div className="hidden xs:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2D4A3E]/10 border border-[#2D4A3E]/20 text-[#2D4A3E] text-[10px] font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2D4A3E] animate-pulse" />
+          <div className="hidden xs:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft/20 border border-sage-soft text-sage-deep text-[10px] font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" />
             <span>{t.nav.available}</span>
           </div>
           <a
@@ -132,7 +135,7 @@ export function Navbar() {
             data-umami-event="session_cta_click"
             data-umami-event-channel="whatsapp"
             data-umami-event-lang={lang}
-            className="p-2 min-w-[40px] min-h-[40px] rounded-full bg-[#2D4A3E] text-white flex items-center justify-center hover:bg-[#1E332A] transition-colors shadow-xs active:scale-95"
+            className="p-2 min-w-[40px] min-h-[40px] rounded-full btn-primary flex items-center justify-center transition-colors shadow-xs active:scale-95"
             aria-label={t.nav.whatsappAria}
           >
             <MessageCircle className="w-4 h-4" />

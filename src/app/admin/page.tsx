@@ -38,7 +38,7 @@ export default function AdminPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-16 text-center text-xs text-[#52635A]">
+        <div className="p-16 text-center text-xs text-muted">
           Loading Sanctuary Workspace...
         </div>
       }

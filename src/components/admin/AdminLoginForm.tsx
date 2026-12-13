@@ -13,15 +13,15 @@ export function AdminLoginForm() {
   );
 
   return (
-    <div className="max-w-md mx-auto p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E0D2] shadow-sm space-y-6">
+    <div className="max-w-md mx-auto p-6 sm:p-8 rounded-3xl bg-white border border-border shadow-sm space-y-6">
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F2EDE4] border border-[#2D4A3E]/20 flex items-center justify-center text-[#2D4A3E]">
+        <div className="w-12 h-12 mx-auto rounded-2xl bg-sand border border-sage-soft flex items-center justify-center text-sage">
           <Lock className="w-5 h-5" />
         </div>
-        <h1 className="font-serif text-2xl font-bold text-[#1F2924]">
+        <h1 className="font-serif text-2xl font-bold text-foreground">
           Practice Admin Access
         </h1>
-        <p className="text-xs text-[#52635A]">
+        <p className="text-xs text-muted">
           Administrative workspace for Dr. Shivie Gupta — Session inquiries, pricing management, and client FAQs.
         </p>
       </div>
@@ -36,7 +36,7 @@ export function AdminLoginForm() {
         <div>
           <label
             htmlFor="password"
-            className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1.5"
           >
             Sanctuary Passcode
           </label>
@@ -47,18 +47,20 @@ export function AdminLoginForm() {
             required
             autoComplete="current-password"
             placeholder="Enter administrative passcode..."
-            className="w-full px-4 py-3 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-sm text-[#1F2924] focus:outline-none focus:ring-2 focus:ring-[#2D4A3E] focus:bg-white transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-border bg-cream text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-white transition-all"
           />
-          <p className="text-[10px] text-[#52635A] mt-1.5 flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#2D4A3E]" />
-            <span>Default local development secret enabled.</span>
+          <p className="text-[10px] text-muted mt-1.5 flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-sage" />
+            {process.env.NODE_ENV === "development" && (
+              <span>Default local development secret enabled.</span>
+            )}
           </p>
         </div>
 
         <button
           type="submit"
           disabled={isPending}
-          className="w-full py-3 px-6 rounded-full bg-[#2D4A3E] text-white font-medium text-xs sm:text-sm uppercase tracking-wider hover:bg-[#1E332A] transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+          className="w-full py-3 px-6 rounded-full btn-primary font-medium text-xs sm:text-sm uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
         >
           <span>{isPending ? "Unlocking Sanctuary..." : "Enter Workspace"}</span>
           <ArrowRight className="w-4 h-4" />

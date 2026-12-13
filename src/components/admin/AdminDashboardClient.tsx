@@ -44,7 +44,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
   const [editingService, setEditingService] = useState<ServiceOffering | null>(null);
   const [editingFaq, setEditingFaq] = useState<{
     id?: string;
-    category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)";
+    category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)" | "Tarot";
     question: string;
     answer: string;
     isVisible: boolean;
@@ -57,7 +57,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
   // Inquiries filter
   const filteredInquiries = db.inquiries.filter((inq) => {
     const matchesStatus = statusFilter === "all" || inq.status === statusFilter;
-    const matchesService = serviceFilter === "all" || inq.serviceType === serviceFilter;
+    const matchesService = serviceFilter === "all" || inq.serviceType === serviceFilter || inq.serviceType.startsWith(`${serviceFilter} `);
     return matchesStatus && matchesService;
   });
 
@@ -174,16 +174,16 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
   return (
     <div className="space-y-8 pb-16">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-[#E8E0D2] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-border shadow-sm">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2EDE4] text-[#2D4A3E] text-[11px] font-semibold uppercase tracking-wider">
-            <PhoneCall className="w-3.5 h-3.5 text-[#C5A059]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand text-sage text-[11px] font-semibold uppercase tracking-wider">
+            <PhoneCall className="w-3.5 h-3.5 text-gold" />
             <span>Practice Administration Workspace</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2924]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
             Dr. Shivie Gupta — Practice Management
           </h1>
-          <p className="text-xs text-[#52635A]">
+          <p className="text-xs text-muted">
             Manage voice session inquiries, service durations &amp; INR prices, client FAQs, and practice contact details.
           </p>
         </div>
@@ -191,7 +191,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
         <form action={logoutAdmin}>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#E8E0D2] bg-[#FAF8F5] text-xs font-semibold text-[#52635A] hover:text-red-700 hover:border-red-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border bg-cream text-xs font-semibold text-muted hover:text-red-700 hover:border-red-200 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Lock Admin</span>
@@ -205,14 +205,14 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("inbox")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "inbox"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <Inbox className="w-4 h-4" />
           <span>Session Requests</span>
           {db.inquiries.filter((i) => i.status === "new").length > 0 && (
-            <span className="px-1.5 py-0.2 bg-[#9E4A2A] text-white rounded-full text-[10px]">
+            <span className="px-1.5 py-0.2 bg-gold-mid text-gold-ink rounded-full text-[10px]">
               {db.inquiries.filter((i) => i.status === "new").length}
             </span>
           )}
@@ -222,8 +222,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("services")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "services"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <Tag className="w-4 h-4" />
@@ -234,8 +234,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("faqs")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "faqs"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <HelpCircle className="w-4 h-4" />
@@ -246,8 +246,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("notes")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "notes"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <MessageSquare className="w-4 h-4" />
@@ -258,8 +258,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("settings")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "settings"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <Settings className="w-4 h-4" />
@@ -270,8 +270,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           onClick={() => setActiveTab("analytics")}
           className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
             activeTab === "analytics"
-              ? "bg-[#2D4A3E] text-white shadow-xs"
-              : "bg-white border border-[#E8E0D2] text-[#52635A] hover:bg-[#F2EDE4]"
+              ? "bg-sage-tint text-sage-deep shadow-xs"
+              : "bg-white border border-border text-muted hover:bg-sand"
           }`}
         >
           <BarChart2 className="w-4 h-4" />
@@ -282,15 +282,15 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 1: SESSION INQUIRIES INBOX */}
       {activeTab === "inbox" && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-[#E8E0D2]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-border">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="text-xs font-semibold text-[#1F2924] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
                 Status:
               </span>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924] focus:outline-none"
+                className="px-3 py-1.5 rounded-xl border border-border bg-cream text-xs text-foreground focus:outline-none"
               >
                 <option value="all">All ({db.inquiries.length})</option>
                 <option value="new">New ({db.inquiries.filter((i) => i.status === "new").length})</option>
@@ -299,42 +299,43 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                 <option value="archived">Archived</option>
               </select>
 
-              <span className="text-xs font-semibold text-[#1F2924] uppercase tracking-wider ml-2">
+              <span className="text-xs font-semibold text-foreground uppercase tracking-wider ml-2">
                 Service:
               </span>
               <select
                 value={serviceFilter}
                 onChange={(e) => setServiceFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924] focus:outline-none"
+                className="px-3 py-1.5 rounded-xl border border-border bg-cream text-xs text-foreground focus:outline-none"
               >
                 <option value="all">All Services</option>
                 <option value="Individual Counselling (Voice Call)">Individual Voice</option>
                 <option value="Couple Counselling (Voice Call)">Couple Voice</option>
                 <option value="Family Counselling (Voice Call)">Family Voice</option>
-                <option value="Reiki Healing (Optional)">Reiki Healing</option>
+                <option value="Reiki Healing (Optional)">Reiki Healing (Distance)</option>
+                <option value="Tarot Card Reading">Tarot Card Reading</option>
               </select>
             </div>
 
-            <span className="text-xs text-[#52635A]">
+            <span className="text-xs text-muted">
               Showing {filteredInquiries.length} of {db.inquiries.length} inquiries
             </span>
           </div>
 
           <div className="space-y-3">
             {filteredInquiries.length === 0 ? (
-              <div className="p-10 rounded-2xl bg-white border border-[#E8E0D2] text-center text-xs text-[#52635A]">
+              <div className="p-10 rounded-2xl bg-white border border-border text-center text-xs text-muted">
                 No session inquiries match this filter.
               </div>
             ) : (
               filteredInquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-4"
+                  className="p-5 sm:p-6 rounded-2xl bg-white border border-border shadow-xs space-y-4"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#E8E0D2]/50 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-border/50 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-serif text-base sm:text-lg font-bold text-[#1F2924]">
+                        <span className="font-serif text-base sm:text-lg font-bold text-foreground">
                           {inq.name}
                         </span>
                         <span
@@ -351,14 +352,14 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                           {inq.status}
                         </span>
                       </div>
-                      <div className="text-xs text-[#52635A] flex items-center gap-2 mt-0.5 flex-wrap">
-                        <a href={`tel:${inq.phone}`} className="text-[#2D4A3E] font-semibold underline">
+                      <div className="text-xs text-muted flex items-center gap-2 mt-0.5 flex-wrap">
+                        <a href={`tel:${inq.phone}`} className="text-sage font-semibold underline">
                           {inq.phone}
                         </a>
                         {inq.email && (
                           <>
                             <span>•</span>
-                            <a href={`mailto:${inq.email}`} className="text-[#52635A] underline">
+                            <a href={`mailto:${inq.email}`} className="text-muted underline">
                               {inq.email}
                             </a>
                           </>
@@ -366,32 +367,32 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         <span>•</span>
                         <span>{new Date(inq.timestamp).toLocaleDateString()}</span>
                         <span>•</span>
-                        <span className="text-[#9E4A2A] font-semibold">{inq.serviceType}</span>
+                        <span className="text-gold-deep font-semibold">{inq.serviceType}</span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <button
                         onClick={() => handleStatusChange(inq.id, "new")}
-                        className="px-2.5 py-1 rounded-lg text-[11px] border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                        className="px-2.5 py-1 rounded-lg text-[11px] border border-border hover:bg-sand"
                       >
                         New
                       </button>
                       <button
                         onClick={() => handleStatusChange(inq.id, "contacted")}
-                        className="px-2.5 py-1 rounded-lg text-[11px] border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                        className="px-2.5 py-1 rounded-lg text-[11px] border border-border hover:bg-sand"
                       >
                         Contacted
                       </button>
                       <button
                         onClick={() => handleStatusChange(inq.id, "scheduled")}
-                        className="px-2.5 py-1 rounded-lg text-[11px] border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                        className="px-2.5 py-1 rounded-lg text-[11px] border border-border hover:bg-sand"
                       >
                         Scheduled
                       </button>
                       <button
                         onClick={() => handleStatusChange(inq.id, "archived")}
-                        className="px-2.5 py-1 rounded-lg text-[11px] border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                        className="px-2.5 py-1 rounded-lg text-[11px] border border-border hover:bg-sand"
                       >
                         Archive
                       </button>
@@ -406,18 +407,18 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E0D2]/50">
-                      <strong className="text-[#9E4A2A] block uppercase text-[10px]">
+                    <div className="p-3 rounded-xl bg-cream border border-border/50">
+                      <strong className="text-gold-deep block uppercase text-[10px]">
                         Preferred Timing:
                       </strong>
                       <span>{inq.preferredTime}</span>
                     </div>
                     {inq.message && (
-                      <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E0D2]/50">
-                        <strong className="text-[#2D4A3E] block uppercase text-[10px]">
+                      <div className="p-3 rounded-xl bg-cream border border-border/50">
+                        <strong className="text-sage block uppercase text-[10px]">
                           Client Message / Context:
                         </strong>
-                        <p className="italic text-[#1F2924]">&ldquo;{inq.message}&rdquo;</p>
+                        <p className="italic text-foreground">&ldquo;{inq.message}&rdquo;</p>
                       </div>
                     )}
                   </div>
@@ -429,7 +430,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       defaultValue={inq.internalNotes || ""}
                       placeholder="Add private therapist note (e.g. called back on 24th, confirmed 6 PM)..."
                       onBlur={(e) => handleStatusChange(inq.id, inq.status, e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                      className="w-full px-3 py-1.5 rounded-xl border border-border bg-white text-xs text-foreground"
                     />
                     <a
                       href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, "")}?text=Namaste%20${encodeURIComponent(
@@ -437,7 +438,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       )},%20this%20is%20Dr.%20Shivie%20Gupta%20regarding%20your%20voice%20counselling%20inquiry.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shrink-0"
+                      className="px-3 py-1.5 rounded-full bg-sage-tint text-sage-deep text-xs font-semibold hover:bg-sage-soft shrink-0"
                     >
                       WhatsApp
                     </a>
@@ -452,11 +453,11 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 2: SERVICES & SESSION PRICING MANAGER */}
       {activeTab === "services" && (
         <div className="space-y-6">
-          <div className="p-4 rounded-2xl bg-white border border-[#E8E0D2] text-xs text-[#52635A] flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-white border border-border text-xs text-muted flex items-center justify-between">
             <span>
               Manage live session pricing, durations, and service descriptions shown across the site.
             </span>
-            <span className="font-semibold text-[#1F2924]">
+            <span className="font-semibold text-foreground">
               {db.services.length} Services Configured
             </span>
           </div>
@@ -464,42 +465,42 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           {editingService && (
             <form
               onSubmit={handleSaveService}
-              className="p-6 rounded-3xl bg-[#FAF8F5] border border-[#2D4A3E]/30 shadow-md space-y-4 animate-in fade-in"
+              className="p-6 rounded-3xl bg-cream border border-sage-soft shadow-md space-y-4 animate-in fade-in"
             >
-              <div className="flex items-center justify-between border-b border-[#E8E0D2] pb-3">
-                <h3 className="font-serif text-lg font-bold text-[#1F2924]">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="font-serif text-lg font-bold text-foreground">
                   Edit Service: {editingService.title}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingService(null)}
-                  className="text-xs text-[#52635A] hover:text-[#1F2924]"
+                  className="text-xs text-muted hover:text-foreground"
                 >
                   Cancel
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
-                    Session Fee (INR ₹)
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
+                    Session Fee (INR ₹) — blank = fee on request
                   </label>
                   <input
                     type="number"
-                    value={editingService.priceINR}
+                    value={editingService.priceINR ?? ""}
                     onChange={(e) =>
                       setEditingService({
                         ...editingService,
-                        priceINR: Number(e.target.value),
+                        priceINR: e.target.value === "" ? undefined : Number(e.target.value),
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-sm font-bold text-[#2D4A3E]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-sm font-bold text-sage"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
-                    Duration (Minutes)
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
+                    Duration (Minutes{editingService.programDays ? " per day" : ""})
                   </label>
                   <input
                     type="number"
@@ -510,12 +511,29 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         durationMinutes: Number(e.target.value),
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
+                    Program Days (optional)
+                  </label>
+                  <input
+                    type="number"
+                    value={editingService.programDays ?? ""}
+                    onChange={(e) =>
+                      setEditingService({
+                        ...editingService,
+                        programDays: e.target.value === "" ? undefined : Number(e.target.value),
+                      })
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                     Service Badge
                   </label>
                   <select
@@ -526,7 +544,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         badge: e.target.value as "Primary Service" | "Optional Secondary Service",
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                   >
                     <option value="Primary Service">Primary Service</option>
                     <option value="Optional Secondary Service">Optional Secondary Service</option>
@@ -535,7 +553,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Tagline / Short Summary
                 </label>
                 <input
@@ -547,12 +565,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       tagline: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Full Overview Description
                 </label>
                 <textarea
@@ -564,21 +582,21 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       overview: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                 />
               </div>
 
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold hover:bg-[#1E332A] cursor-pointer"
+                  className="px-6 py-2.5 rounded-full btn-primary text-xs font-semibold cursor-pointer"
                 >
                   Save Service Pricing
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingService(null)}
-                  className="px-4 py-2.5 rounded-full border border-[#E8E0D2] text-xs font-medium text-[#52635A]"
+                  className="px-4 py-2.5 rounded-full border border-border text-xs font-medium text-muted"
                 >
                   Cancel
                 </button>
@@ -590,26 +608,30 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
             {db.services.map((svc) => (
               <div
                 key={svc.id}
-                className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-3 flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#FAF8F5] text-[#9E4A2A] border border-[#E8E0D2]">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-cream text-gold-deep border border-border">
                       {svc.badge}
                     </span>
                     <button
                       onClick={() => setEditingService(svc)}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-border hover:bg-sand"
                     >
                       Edit Pricing
                     </button>
                   </div>
-                  <h4 className="font-serif text-lg font-bold text-[#1F2924]">{svc.title}</h4>
-                  <div className="text-xl font-serif font-bold text-[#2D4A3E]">
-                    ₹{svc.priceINR}{" "}
-                    <span className="text-xs font-sans text-[#52635A]">/ {svc.durationMinutes} mins</span>
+                  <h4 className="font-serif text-lg font-bold text-foreground">{svc.title}</h4>
+                  <div className="text-xl font-serif font-bold text-sage">
+                    {svc.priceINR != null ? `₹${svc.priceINR}` : "Fee on request"}{" "}
+                    <span className="text-xs font-sans text-muted">
+                      {svc.programDays
+                        ? `/ ${svc.programDays} days × ${svc.durationMinutes} min/day`
+                        : `/ ${svc.durationMinutes} mins`}
+                    </span>
                   </div>
-                  <p className="text-xs text-[#52635A] leading-relaxed">{svc.overview}</p>
+                  <p className="text-xs text-muted leading-relaxed">{svc.overview}</p>
                 </div>
               </div>
             ))}
@@ -620,8 +642,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 3: FAQ KNOWLEDGE BASE MANAGER */}
       {activeTab === "faqs" && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[#E8E0D2]">
-            <span className="text-xs text-[#52635A]">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-border">
+            <span className="text-xs text-muted">
               Manage questions displayed on the <strong>Client FAQs (/guide)</strong> accordion.
             </span>
             <button
@@ -633,7 +655,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   isVisible: true,
                 })
               }
-              className="px-4 py-2 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold hover:bg-[#1E332A] flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-full btn-primary text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add FAQ</span>
@@ -643,16 +665,16 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           {editingFaq && (
             <form
               onSubmit={handleSaveFaqSubmit}
-              className="p-6 rounded-3xl bg-[#FAF8F5] border border-[#2D4A3E]/30 shadow-md space-y-4 animate-in fade-in"
+              className="p-6 rounded-3xl bg-cream border border-sage-soft shadow-md space-y-4 animate-in fade-in"
             >
-              <div className="flex items-center justify-between border-b border-[#E8E0D2] pb-3">
-                <h3 className="font-serif text-lg font-bold text-[#1F2924]">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="font-serif text-lg font-bold text-foreground">
                   {editingFaq.id ? "Edit Question" : "Create New FAQ"}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingFaq(null)}
-                  className="text-xs text-[#52635A] hover:text-[#1F2924]"
+                  className="text-xs text-muted hover:text-foreground"
                 >
                   Cancel
                 </button>
@@ -660,7 +682,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                     Category
                   </label>
                   <select
@@ -668,15 +690,16 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                     onChange={(e) =>
                       setEditingFaq({
                         ...editingFaq,
-                        category: e.target.value as "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)",
+                        category: e.target.value as "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)" | "Tarot",
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                   >
                     <option value="Voice Sessions">Voice Sessions</option>
                     <option value="Counselling">Counselling</option>
                     <option value="Hindi & Local">Hindi &amp; Local</option>
                     <option value="Reiki (Optional)">Reiki (Optional)</option>
+                    <option value="Tarot">Tarot</option>
                   </select>
                 </div>
 
@@ -688,16 +711,16 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                     onChange={(e) =>
                       setEditingFaq({ ...editingFaq, isVisible: e.target.checked })
                     }
-                    className="rounded border-[#E8E0D2] text-[#2D4A3E] focus:ring-[#2D4A3E]"
+                    className="rounded border-border text-sage focus:ring-ring"
                   />
-                  <label htmlFor="isVisible" className="text-xs font-medium text-[#1F2924]">
+                  <label htmlFor="isVisible" className="text-xs font-medium text-foreground">
                     Visible to Public on /guide
                   </label>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Question *
                 </label>
                 <input
@@ -706,12 +729,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   value={editingFaq.question}
                   onChange={(e) => setEditingFaq({ ...editingFaq, question: e.target.value })}
                   placeholder="e.g. Kya phone call par baat karna confidential hota hai?"
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E8E0D2] bg-white text-xs sm:text-sm text-[#1F2924]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-border bg-white text-xs sm:text-sm text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Detailed Answer *
                 </label>
                 <textarea
@@ -720,21 +743,21 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   value={editingFaq.answer}
                   onChange={(e) => setEditingFaq({ ...editingFaq, answer: e.target.value })}
                   placeholder="Provide an empathetic explanation grounded in practical confidentiality..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E8E0D2] bg-white text-xs sm:text-sm text-[#1F2924]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-border bg-white text-xs sm:text-sm text-foreground"
                 />
               </div>
 
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold hover:bg-[#1E332A] cursor-pointer"
+                  className="px-6 py-2.5 rounded-full btn-primary text-xs font-semibold cursor-pointer"
                 >
                   Save FAQ Entry
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingFaq(null)}
-                  className="px-4 py-2.5 rounded-full border border-[#E8E0D2] text-xs font-medium text-[#52635A]"
+                  className="px-4 py-2.5 rounded-full border border-border text-xs font-medium text-muted"
                 >
                   Cancel
                 </button>
@@ -746,12 +769,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
             {db.faqs.map((faq) => (
               <div
                 key={faq.id}
-                className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-2"
+                className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-2"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-[#F2EDE4] text-[#9E4A2A]">
+                      <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-sand text-gold-deep">
                         {faq.category}
                       </span>
                       {!faq.isVisible && (
@@ -760,7 +783,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                         </span>
                       )}
                     </div>
-                    <h4 className="font-serif text-base font-bold text-[#1F2924]">
+                    <h4 className="font-serif text-base font-bold text-foreground">
                       {faq.question}
                     </h4>
                   </div>
@@ -768,7 +791,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       onClick={() => setEditingFaq(faq)}
-                      className="px-2.5 py-1 text-xs rounded-lg border border-[#E8E0D2] hover:bg-[#F2EDE4]"
+                      className="px-2.5 py-1 text-xs rounded-lg border border-border hover:bg-sand"
                     >
                       Edit
                     </button>
@@ -781,7 +804,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                     </button>
                   </div>
                 </div>
-                <p className="text-xs text-[#52635A] leading-relaxed pt-1">{faq.answer}</p>
+                <p className="text-xs text-muted leading-relaxed pt-1">{faq.answer}</p>
               </div>
             ))}
           </div>
@@ -791,8 +814,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 4: VERIFIED CLIENT NOTES (OPTIONAL) */}
       {activeTab === "notes" && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[#E8E0D2]">
-            <span className="text-xs text-[#52635A]">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-border">
+            <span className="text-xs text-muted">
               Starts clean and empty. Add only genuine, client-approved reflections with permission.
             </span>
             <button
@@ -800,13 +823,13 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                 setEditingNote({
                   id: `note-${Date.now()}`,
                   clientName: "",
-                  location: "Agra, UP",
+                  location: "",
                   note: "",
                   serviceType: "Individual Voice Counselling",
                   isPublished: true,
                 })
               }
-              className="px-4 py-2 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold hover:bg-[#1E332A] flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-full btn-primary text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Verified Note</span>
@@ -816,16 +839,16 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           {editingNote && (
             <form
               onSubmit={handleSaveNoteSubmit}
-              className="p-6 rounded-3xl bg-[#FAF8F5] border border-[#2D4A3E]/30 shadow-md space-y-4 animate-in fade-in"
+              className="p-6 rounded-3xl bg-cream border border-sage-soft shadow-md space-y-4 animate-in fade-in"
             >
-              <div className="flex items-center justify-between border-b border-[#E8E0D2] pb-3">
-                <h3 className="font-serif text-lg font-bold text-[#1F2924]">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="font-serif text-lg font-bold text-foreground">
                   Add / Edit Client Note
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingNote(null)}
-                  className="text-xs text-[#52635A]"
+                  className="text-xs text-muted"
                 >
                   Cancel
                 </button>
@@ -833,7 +856,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                     Client Name or Initial
                   </label>
                   <input
@@ -844,11 +867,11 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       setEditingNote({ ...editingNote, clientName: e.target.value })
                     }
                     placeholder="e.g. A. K."
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                     Location
                   </label>
                   <input
@@ -857,13 +880,13 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                     onChange={(e) =>
                       setEditingNote({ ...editingNote, location: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                    className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Verified Client Note
                 </label>
                 <textarea
@@ -872,21 +895,21 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   value={editingNote.note}
                   onChange={(e) => setEditingNote({ ...editingNote, note: e.target.value })}
                   placeholder="Client feedback regarding session clarity, listening presence, or guidance..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-white text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-foreground"
                 />
               </div>
 
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold hover:bg-[#1E332A]"
+                  className="px-6 py-2.5 rounded-full btn-primary text-xs font-semibold"
                 >
                   Save Note
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingNote(null)}
-                  className="px-4 py-2.5 rounded-full border border-[#E8E0D2] text-xs font-medium text-[#52635A]"
+                  className="px-4 py-2.5 rounded-full border border-border text-xs font-medium text-muted"
                 >
                   Cancel
                 </button>
@@ -895,7 +918,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           )}
 
           {db.clientNotes.length === 0 ? (
-            <div className="p-10 rounded-2xl bg-white border border-[#E8E0D2] text-center text-xs text-[#52635A]">
+            <div className="p-10 rounded-2xl bg-white border border-border text-center text-xs text-muted">
               No client notes published yet. This space remains clean and free of fabricated testimonials.
             </div>
           ) : (
@@ -903,14 +926,14 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
               {db.clientNotes.map((note) => (
                 <div
                   key={note.id}
-                  className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-3"
+                  className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-3"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="font-serif text-base font-bold text-[#1F2924]">
+                      <h4 className="font-serif text-base font-bold text-foreground">
                         {note.clientName}
                       </h4>
-                      <span className="text-xs text-[#52635A]">
+                      <span className="text-xs text-muted">
                         {note.location} • {note.serviceType}
                       </span>
                     </div>
@@ -921,7 +944,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-[#1F2924] italic">&ldquo;{note.note}&rdquo;</p>
+                  <p className="text-xs text-foreground italic">&ldquo;{note.note}&rdquo;</p>
                 </div>
               ))}
             </div>
@@ -932,13 +955,13 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 5: CONTACT & SITE SETTINGS */}
       {activeTab === "settings" && (
         <form onSubmit={handleSaveSettings} className="space-y-6">
-          <div className="p-6 rounded-3xl bg-white border border-[#E8E0D2] shadow-sm space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E8E0D2] pb-4">
+          <div className="p-6 rounded-3xl bg-white border border-border shadow-sm space-y-5">
+            <div className="flex items-center justify-between border-b border-border pb-4">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[#1F2924]">
+                <h3 className="font-serif text-xl font-bold text-foreground">
                   Practice Contact &amp; Hours
                 </h3>
-                <p className="text-xs text-[#52635A]">
+                <p className="text-xs text-muted">
                   Update phone number, calling hours, and non-emergency boundary disclaimers.
                 </p>
               </div>
@@ -951,7 +974,7 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Practitioner Name
                 </label>
                 <input
@@ -960,12 +983,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, practitionerName: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Years of Experience
                 </label>
                 <input
@@ -977,12 +1000,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                       experienceYears: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Direct Phone Number
                 </label>
                 <input
@@ -991,12 +1014,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, phone: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                   Calling Hours
                 </label>
                 <input
@@ -1005,13 +1028,13 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, callingHours: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                 Non-Emergency Healthcare Boundary Disclaimer
               </label>
               <textarea
@@ -1020,12 +1043,12 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                 onChange={(e) =>
                   setSettingsForm({ ...settingsForm, disclaimer: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#1F2924] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
                 Emergency Crisis Notice
               </label>
               <textarea
@@ -1034,13 +1057,13 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
                 onChange={(e) =>
                   setSettingsForm({ ...settingsForm, emergencyNotice: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-[#E8E0D2] bg-[#FAF8F5] text-xs text-[#1F2924]"
+                className="w-full px-3 py-2 rounded-xl border border-border bg-cream text-xs text-foreground"
               />
             </div>
 
             <button
               type="submit"
-              className="px-8 py-3 rounded-full bg-[#2D4A3E] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1E332A] cursor-pointer shadow-sm"
+              className="px-8 py-3 rounded-full btn-primary text-xs font-semibold uppercase tracking-wider cursor-pointer shadow-sm"
             >
               Save Practice Settings
             </button>
@@ -1051,8 +1074,8 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
       {/* MODULE 6: LOCAL PRIVACY-FIRST ANALYTICS */}
       {activeTab === "analytics" && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[#E8E0D2]">
-            <span className="text-xs text-[#52635A]">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-border">
+            <span className="text-xs text-muted">
               Aggregated local hit counters with zero third-party trackers or ad cookies.
             </span>
             <button
@@ -1064,61 +1087,61 @@ export function AdminDashboardClient({ initialDb }: AdminDashboardClientProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-3">
-              <h4 className="font-serif text-base font-bold text-[#1F2924] flex items-center justify-between">
+            <div className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-3">
+              <h4 className="font-serif text-base font-bold text-foreground flex items-center justify-between">
                 <span>Page Views</span>
-                <span className="text-xs font-mono bg-[#F2EDE4] px-2 py-0.5 rounded text-[#2D4A3E]">
+                <span className="text-xs font-mono bg-sand px-2 py-0.5 rounded text-sage">
                   {Object.values(db.analytics.pageViews).reduce((a, b) => a + b, 0)} total
                 </span>
               </h4>
               <div className="space-y-2">
                 {Object.entries(db.analytics.pageViews).map(([path, count]) => (
                   <div key={path} className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#52635A]">{path}</span>
-                    <span className="font-semibold text-[#1F2924]">{count}</span>
+                    <span className="font-mono text-muted">{path}</span>
+                    <span className="font-semibold text-foreground">{count}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-3">
-              <h4 className="font-serif text-base font-bold text-[#1F2924] flex items-center justify-between">
+            <div className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-3">
+              <h4 className="font-serif text-base font-bold text-foreground flex items-center justify-between">
                 <span>Top FAQ Searches</span>
-                <span className="text-xs text-[#52635A]">Queries</span>
+                <span className="text-xs text-muted">Queries</span>
               </h4>
               <div className="space-y-2">
                 {Object.entries(db.analytics.searchQueries).length === 0 ? (
-                  <p className="text-xs text-[#52635A]">No searches recorded yet.</p>
+                  <p className="text-xs text-muted">No searches recorded yet.</p>
                 ) : (
                   Object.entries(db.analytics.searchQueries)
                     .sort(([, a], [, b]) => b - a)
                     .slice(0, 8)
                     .map(([query, count]) => (
                       <div key={query} className="flex items-center justify-between text-xs">
-                        <span className="italic text-[#9E4A2A]">&ldquo;{query}&rdquo;</span>
-                        <span className="font-semibold text-[#1F2924]">{count}</span>
+                        <span className="italic text-gold-deep">&ldquo;{query}&rdquo;</span>
+                        <span className="font-semibold text-foreground">{count}</span>
                       </div>
                     ))
                 )}
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-xs space-y-3">
-              <h4 className="font-serif text-base font-bold text-[#1F2924] flex items-center justify-between">
+            <div className="p-5 rounded-2xl bg-white border border-border shadow-xs space-y-3">
+              <h4 className="font-serif text-base font-bold text-foreground flex items-center justify-between">
                 <span>FAQ Engagement</span>
-                <span className="text-xs text-[#52635A]">Clicks</span>
+                <span className="text-xs text-muted">Clicks</span>
               </h4>
               <div className="space-y-2">
                 {Object.entries(db.analytics.faqClicks).length === 0 ? (
-                  <p className="text-xs text-[#52635A]">No clicks recorded yet.</p>
+                  <p className="text-xs text-muted">No clicks recorded yet.</p>
                 ) : (
                   Object.entries(db.analytics.faqClicks)
                     .sort(([, a], [, b]) => b - a)
                     .slice(0, 6)
                     .map(([target, count]) => (
                       <div key={target} className="flex items-center justify-between text-xs gap-2">
-                        <span className="text-[#52635A] truncate">{target}</span>
-                        <span className="font-semibold text-[#1F2924] shrink-0">{count}</span>
+                        <span className="text-muted truncate">{target}</span>
+                        <span className="font-semibold text-foreground shrink-0">{count}</span>
                       </div>
                     ))
                 )}

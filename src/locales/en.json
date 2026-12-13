@@ -18,41 +18,41 @@
     "book": "Book"
   },
   "home": {
-    "heroBadge": "~35 years dedicated counselling • Dayalbagh, Agra • Sessions in Hindi & English (हिन्दी व अंग्रेज़ी)",
+    "heroBadge": "~35 years dedicated counselling • Sessions in Hindi & English (हिन्दी व अंग्रेज़ी)",
     "heroTitlePrefix": "Confidential",
     "heroTitleHighlight1": "voice counselling",
     "heroTitleMid": "for",
     "heroTitleHighlight2": "inner peace & clarity",
     "heroSubtitleBefore": "Empathetic, private telephone sessions by",
-    "heroSubtitleAfter": "A journey from stress to peace and harmony in relationships — Reiki, Tarot Guidance & Counselling conducted strictly by confidential phone or WhatsApp audio call.",
+    "heroSubtitleAfter": "A journey from stress to peace and harmony in relationships — Distance Reiki, Tarot Card Reading & Counselling conducted by confidential phone or WhatsApp audio call.",
     "ctaRequestSession": "Request a voice session",
     "ctaCallHours": "Call during practice hours",
-    "ctaCallHoursSub": "10 AM – 7 PM IST • +91 96345 12156",
+    "ctaCallHoursSub": "1 PM – 6 PM IST • +91 96345 12156",
     "pillars": {
-      "yearsTitle": "35+ Years",
+      "yearsTitle": "~35 Years",
       "yearsSub": "Experienced presence",
       "audioTitle": "Quiet Audio",
       "audioSub": "Private & camera-free",
       "feesTitleMobile": "Transparent",
       "feesTitleDesktop": "Transparent Fees",
-      "feesSub": "Per session • No locks"
+      "feesSub": "Per session • No hidden fees"
     },
     "offeringsEyebrow": "Transparent Pricing & Scope",
-    "offeringsTitle": "Primary Counselling Services",
+    "offeringsTitle": "How much does phone counselling cost?",
     "offeringsSubtitle": "All sessions take place strictly over audio/phone call. No webcam requirements, clinic travel, or waiting rooms.",
-    "reikiCalloutTitle": "Reiki Energy Balancing & Tarot Guidance — Optional on Request",
-    "reikiCalloutDesc": "Traditional Usui Reiki by Dr. Shivie Gupta (₹1,000 / 45 mins) for bodily stillness and sleep support. For Tarot Guidance sessions, connect with Arpita Gupta at +91 957500 4555.",
+    "reikiCalloutTitle": "Distance Reiki & Tarot Card Reading",
+    "reikiCalloutDesc": "Distance (remote) Reiki by Dr. Shivie Gupta — 21-day package ₹2,100 (10 minutes per day). Tarot Card Reading also available — fee on request.",
     "reikiCalloutLink": "View all service details",
-    "reikiCalloutTarotCta": "WhatsApp Arpita (Tarot)",
+    "reikiCalloutTarotCta": "WhatsApp for Tarot",
     "journeyEyebrow": "Client Journey",
-    "journeyTitle": "How a Voice Session Unfolds",
+    "journeyTitle": "How does a phone counselling session work?",
     "journeySubtitle": "A calm, step-by-step process designed so first-time callers feel clear, comfortable, and unhurried.",
     "step1Title": "Share & Request",
     "step1DescBefore": "Submit your consultation preference on the",
     "step1DescLink": "Session Request",
     "step1DescAfter": "page or send a brief WhatsApp note with the topics you wish to explore.",
     "step2Title": "Coordinate Call Window",
-    "step2Desc": "Agree on a mutually quiet, undisturbed time window during practice hours (Monday to Saturday, 10:00 AM – 7:00 PM IST) with no clinic travel.",
+    "step2Desc": "Agree on a mutually quiet, undisturbed time window during practice hours (Monday to Saturday, 1:00 PM – 6:00 PM IST) with no clinic travel.",
     "step3Title": "Speak Privately by Phone",
     "step3Desc": "Connect directly via telephone or audio call for 50–60 minutes of compassionate, non-judgmental guidance with ~35 years of practice depth.",
     "firstCallEyebrow": "What to Expect on Your First Call",
@@ -68,7 +68,7 @@
     "whyBullet2": "Speak from your quiet room, balcony, or sanctuary anywhere across India",
     "whyBullet3": "Zero travel time, waiting rooms, or clinical awkwardness",
     "connectCardTitle": "Connect Directly with Dr. Shivie Gupta",
-    "connectCardDesc": "Call or send a WhatsApp message to coordinate your preferred day and time. Calling hours are Monday to Saturday, 10:00 AM – 7:00 PM IST.",
+    "connectCardDesc": "Call or send a WhatsApp message to coordinate your preferred day and time. Calling hours are Monday to Saturday, 1:00 PM – 6:00 PM IST.",
     "whatsappLabel": "WhatsApp"
   },
   "services": {
@@ -76,36 +76,36 @@
     "requestSessionBtn": "Request Session",
     "eyebrow": "Confidential Practice",
     "title": "Voice-Only Counselling & Healing Services",
-    "subtitle": "All counselling sessions are conducted strictly over phone/audio calls for complete personal privacy and comfort. With ~35 years of therapeutic experience, Dr. Shivie Gupta provides compassionate, non-judgmental guidance for individuals, couples, and families across India—in Hindi or English.",
+    "subtitle": "All counselling sessions are conducted strictly over phone/audio calls for complete personal privacy and comfort. With ~35 years of counselling experience, Dr. Shivie Gupta provides compassionate, non-judgmental guidance for individuals, couples, and families across India—in Hindi or English.",
     "keyFocusAreas": "Key Focus Areas:",
     "importantClarification": "Important Clarification:",
     "bothPartners": "Both Partners",
     "familyDialogue": "Family Dialogue",
     "optionalSecondary": "Optional Secondary",
     "tarot": {
-      "badge": "With Arpita Gupta",
-      "meta": "Voice / Audio Call • 15 or 30 mins",
-      "title": "Tarot Guidance Call",
-      "practitioner": "Conducted by Arpita Gupta",
-      "desc": "For those seeking clear, focused answers to specific life questions through intuitive Tarot card guidance.",
-      "phoneDisplay": "+91 957500 4555",
-      "whatsappCta": "WhatsApp Arpita",
-      "callCta": "Call Arpita"
+      "badge": "With Dr. Shivie Gupta",
+      "meta": "Voice / Audio Call • Fee on request",
+      "title": "Tarot Card Reading",
+      "practitioner": "Conducted by Dr. Shivie Gupta",
+      "desc": "Reflective guidance on the questions on your mind through intuitive Tarot Card Reading by Dr. Shivie Gupta. Fee shared on request.",
+      "phoneDisplay": "+91 96345 12156",
+      "whatsappCta": "WhatsApp for Tarot",
+      "callCta": "Call for Tarot"
     },
     "combos": {
       "eyebrow": "Integrated Healing",
       "title": "Combo Packages",
-      "subtitle": "Thoughtfully combined sessions bringing together Tarot clarity, Counselling, and Reiki healing.",
+      "subtitle": "Thoughtfully combined sessions bringing together Tarot clarity, Counselling, and distance Reiki healing.",
       "items": [
         {
           "title": "Clarity & Healing Session",
-          "badge": "Tarot + Reiki / Counselling",
-          "desc": "Begin with a 15–20 minute Tarot card reading to understand the root of your concern, followed by Reiki or Counselling for mental peace and resolution."
+          "badge": "Tarot + Reiki (distance Reiki) / Counselling",
+          "desc": "Begin with a Tarot card reading to reflect on your concern, followed by Reiki (distance Reiki) or Counselling for calm and perspective."
         },
         {
           "title": "Relationship Guidance Package",
           "badge": "Tarot + Counselling",
-          "desc": "Combine Tarot reading with empathetic Counselling to navigate emotional overwhelm, communication gaps, and relationship harmony."
+          "desc": "Combine Tarot Card Reading with empathetic Counselling to navigate emotional overwhelm, communication gaps, and relationship harmony."
         }
       ],
       "cta": "Enquire for Combo"
@@ -172,14 +172,37 @@
         "cta": "Request Family Session"
       },
       "reiki": {
-        "meta": "Remote / On Request • 45 Minutes",
-        "title": "Reiki Energy Balancing (Optional)",
-        "price": "₹1,000",
-        "unit": "/ 45-minute session",
-        "desc": "Offered strictly on request as a secondary wellness practice for subtle energy alignment, deep somatic relaxation, and restful sleep support.",
-        "clarification": "Reiki is an optional complementary modality. It is never required for counselling clients and never replaces conventional medical or psychiatric care.",
-        "cta": "Inquire for Reiki Balancing"
+        "meta": "Distance-only (remote) • 21 days, 10 min daily",
+        "title": "Distance Reiki Healing (21-Day Package)",
+        "price": "₹2,100",
+        "unit": "/ 21-day package",
+        "desc": "Reiki given remotely by Dr. Shivie Gupta — 10 minutes per day for 21 days — for a sense of calm and relaxation (individual experiences vary).",
+        "clarification": "Reiki is offered remotely (distance) only and is not required for counselling clients. It never replaces conventional medical or psychiatric care.",
+        "cta": "Inquire about Distance Reiki"
+      },
+      "tarot": {
+        "meta": "Phone / Audio Call",
+        "title": "Tarot Card Reading",
+        "price": "Fee on request",
+        "unit": "",
+        "desc": "Tarot Card Reading by Dr. Shivie Gupta over phone — reflective guidance on the questions on your mind.",
+        "clarification": "Tarot Card Reading is for guidance and self-reflection; it is not a substitute for medical, legal, or financial advice.",
+        "cta": "Inquire about Tarot"
       }
+    },
+    "lastReviewed": "Last reviewed:",
+    "table": {
+      "heading": "Fees at a glance",
+      "caption": "Session formats, durations and fees (INR)",
+      "colService": "Service",
+      "colFormat": "Format",
+      "colDuration": "Duration",
+      "colFee": "Fee",
+      "formatPhone": "Phone / WhatsApp audio call",
+      "formatDistance": "Distance (remote)",
+      "minUnit": "min",
+      "reikiDuration": "10 min/day × 21 days",
+      "onRequest": "On request"
     },
     "directBoxTitle": "Prefer Direct Booking via Phone or WhatsApp?",
     "directBoxDesc": "You can connect directly with Dr. Shivie Gupta to discuss your preferred timing or clarify any question before confirming your voice session.",
@@ -187,21 +210,22 @@
     "whatsappBtn": "Message on WhatsApp"
   },
   "about": {
-    "badge": "Shivie's Healing & Counselling • ~35 Years Dedicated Practice • Dayalbagh, Agra",
+    "badge": "Shivie's Healing & Counselling • ~35 Years Dedicated Practice",
     "title": "About Shivie's Healing & Counselling — Dr. Shivie Gupta",
-    "p1": "With approximately 35 years of dedicated counselling experience, Dr. Shivie Gupta has walked alongside hundreds of individuals, couples, and families navigating emotional turmoil, relational strain, life transitions, and self-doubt.",
-    "p2": "Her therapeutic philosophy is anchored in deep, patient active listening and confidential guidance. Recognizing that facing a therapist in a formal clinic or over high-stress video calls can heighten vulnerability and self-consciousness, Dr. Gupta conducts all counselling sessions exclusively via telephone/voice call—allowing clients to speak from their personal sanctuary in total safety and comfort, in either Hindi or English.",
-    "p3": "As a secondary wellness complement, Dr. Gupta also offers traditional Usui Reiki biofield balancing strictly upon request for clients who wish to cultivate somatic calm and relaxation alongside their emotional journey.",
+    "p1": "With approximately 35 years of dedicated counselling experience, Dr. Shivie Gupta has walked alongside many individuals, couples, and families navigating emotional turmoil, relational strain, life transitions, and self-doubt.",
+    "p2": "Her counselling approach is anchored in deep, patient active listening and confidential guidance. Recognizing that facing a therapist in a formal clinic or over high-stress video calls can heighten vulnerability and self-consciousness, Dr. Gupta conducts all counselling sessions exclusively via telephone/voice call—allowing clients to speak from their personal sanctuary in total safety and comfort, in either Hindi or English.",
+    "p3": "Alongside counselling, Dr. Gupta also offers Distance (remote) Reiki — a 21-day package — and Tarot Card Reading for clients who wish to cultivate calm and clarity alongside their emotional journey.",
     "ctaServices": "View Services & Pricing",
     "ctaCall": "Call Practice Line",
+    "ctaGuide": "Read client FAQs",
     "philosophyEyebrow": "Care Philosophy",
     "philosophyTitle": "How Sessions Work",
     "pillar1Title": "1. Voice-Only Privacy",
     "pillar1Desc": "Zero webcams, camera anxiety, or clinic waiting rooms. Complete confidentiality over telephone or WhatsApp audio call from anywhere in India.",
     "pillar2Title": "2. ~35 Years Experience",
-    "pillar2Desc": "Mature, compassionate perspective built over decades of listening to real people, understanding cultural complexities, and restoring household peace.",
-    "pillar3Title": "3. Optional Reiki Support",
-    "pillar3Desc": "For clients interested in holistic energy relaxation, traditional Usui Reiki is available on request to support physical ease alongside counselling.",
+    "pillar2Desc": "Mature, compassionate perspective built over decades of listening to real people, understanding cultural complexities, and supporting household harmony.",
+    "pillar3Title": "3. Distance Reiki & Tarot Card Reading",
+    "pillar3Desc": "For clients seeking calm or reflection on the questions on their mind, Distance Reiki and Tarot Card Reading are available alongside counselling.",
     "boundaryTitle": "Practice Boundaries & Non-Emergency Disclaimer",
     "boundaryP1": "Dr. Shivie Gupta’s voice counselling is an emotional support, relationship mediation, and personal clarity practice. It is not an emergency crisis intervention line, psychiatric diagnostic clinic, or hospital psychiatric facility.",
     "boundaryP2Before": "If you or a loved one is experiencing severe clinical distress, self-harm thoughts, or acute psychiatric crises, please immediately reach out to professional emergency resources such as the Tele-MANAS helpline (",
@@ -224,23 +248,44 @@
     "firstCallBadge": "First-Time Callers",
     "firstCallTitle": "What to Expect on Your First Call",
     "firstCallDesc": "There is no need to prepare formal notes or rehearse your concerns, and you are warmly welcome to speak in Hindi or English. Dr. Shivie Gupta guides the conversation with patient, non-judgmental listening. No video cameras are ever used, and whatever you share remains strictly between you and Dr. Gupta.",
-    "searchPlaceholder": "Search topics (e.g. phone, privacy, fees, Reiki)...",
+    "searchPlaceholder": "Search topics (e.g. phone, privacy, fees, Reiki, Tarot)...",
     "clearBtn": "Clear",
     "clearAria": "Clear search query",
     "noResultsBefore": "No matching answers found for",
     "noResultsAfter": "Try another term (e.g. voice, phone, rishte, fees).",
+    "faqHeading": "Questions about phone counselling",
+    "lastReviewed": "Last reviewed:",
+    "seeDetailsLabel": "See details:",
+    "reikiDetailsLink": "Distance Reiki",
+    "tarotDetailsLink": "Tarot card reading",
     "categories": {
       "All": "All",
       "Voice Sessions": "Voice Sessions",
       "Counselling": "Counselling",
       "Hindi & Local": "Hindi & Local",
-      "Reiki (Optional)": "Reiki (Optional)"
+      "Reiki (Optional)": "Distance Reiki",
+      "Tarot": "Tarot"
     },
     "faqs": [
       {
+        "category": "Hindi & Local",
+        "question": "Can I get counselling in Hindi over the phone?",
+        "answer": "Yes. At Shivie's Healing & Counselling, Dr. Shivie Gupta offers confidential counselling by phone or WhatsApp audio call, in Hindi or English, anywhere in India. Individual sessions (50 min) cost ₹1,200, couple sessions (60 min) ₹1,800 and family sessions (60 min) ₹2,200. Calls are Monday–Saturday, 1–6 PM IST. No video or clinic visit is needed."
+      },
+      {
+        "category": "Counselling",
+        "question": "Do you offer counselling for stress, anxiety or overthinking?",
+        "answer": "Yes. Individual counselling with Dr. Shivie Gupta (50 min, ₹1,200, by phone, in Hindi or English) is a confidential space to talk through stress, worry, overthinking and emotional fatigue, and to work out practical coping steps. It is emotional support, not diagnosis or medication. If you are being treated for a condition, continue with your doctor. In a crisis, call Tele-MANAS 14416."
+      },
+      {
+        "category": "Counselling",
+        "question": "Can couples do relationship counselling over a phone call?",
+        "answer": "Yes. Couple and relationship counselling with Dr. Shivie Gupta is a 60-minute phone or WhatsApp audio session for ₹1,800, in Hindi or English. Both partners are heard calmly. Sessions focus on communication gaps, recurring arguments, trust, and marital or in-law expectations. No video or travel is needed. Call or WhatsApp +91 96345 12156 to book."
+      },
+      {
         "category": "Counselling",
         "question": "Why speak directly with a senior practitioner (~35 years experience) instead of a therapy app?",
-        "answer": "Unlike marketplace aggregator apps that rotate callers across junior associates or algorithmic matching queues, you speak directly with Dr. Shivie Gupta on every single session. With ~35 years of clinical wisdom, Dr. Gupta provides steady, nuanced emotional guidance for complex family dynamics, marital crossroads, and anxiety—at transparent, predictable per-session fees (₹1,200 to ₹2,200) without forced multi-session packages or subscription locks."
+        "answer": "Unlike marketplace aggregator apps that rotate callers across junior associates or algorithmic matching queues, you speak directly with Dr. Shivie Gupta on every single session. With ~35 years of counselling experience, Dr. Gupta provides steady, nuanced emotional guidance for complex family dynamics, marital crossroads, and anxiety—at transparent, predictable per-session fees (₹1,200 to ₹2,200) without forced multi-session packages or subscription locks."
       },
       {
         "category": "Voice Sessions",
@@ -255,11 +300,21 @@
       {
         "category": "Reiki (Optional)",
         "question": "Is Reiki mandatory during counselling, or is it purely optional?",
-        "answer": "Reiki is 100% optional and offered strictly upon client request as a secondary wellness complement (₹1,000 / 45 mins). Voice-only counselling for individuals, couples, and families is Dr. Shivie Gupta's core primary practice. Traditional Usui Reiki is available exclusively for clients who specifically desire calm somatic relaxation, nervous system down-regulation, or meditative stillness alongside or apart from talk sessions."
+        "answer": "Reiki is offered remotely (distance) only, upon client request (distance-only Reiki: 21-day package ₹2,100, 10 minutes per day). Voice-only counselling for individuals, couples, and families is Dr. Shivie Gupta's core practice, and Reiki is not required for counselling. Traditional Usui Reiki is available for clients who want calm relaxation or a meditative pause alongside or apart from talk sessions."
+      },
+      {
+        "category": "Reiki (Optional)",
+        "question": "What is distance Reiki, and how does the 21-day package work?",
+        "answer": "Reiki is a Japanese relaxation-based energy practice. Dr. Shivie Gupta offers it only at a distance: for 21 consecutive days she sends Usui Reiki for 10 minutes a day, and you do not need to be on a call. The package costs ₹2,100. It is a complementary wellness practice for calm and relaxation, not medical treatment, and it does not replace a doctor or counselling."
+      },
+      {
+        "category": "Tarot",
+        "question": "What is a Tarot card reading with Dr. Shivie Gupta?",
+        "answer": "A Tarot reading uses a deck of symbolic cards as prompts to reflect on a question about relationships, career or a life decision. Dr. Shivie Gupta does readings personally over a phone call, in Hindi or English. The fee is shared on request: call or WhatsApp +91 96345 12156. Tarot is for guidance and self-reflection. It does not guarantee outcomes and is not medical, legal or financial advice."
       },
       {
         "category": "Voice Sessions",
-        "question": "Why are all counselling sessions conducted exclusively over voice/phone call?",
+        "question": "Why are sessions held only on phone calls?",
         "answer": "Over ~35 years of practice, Dr. Shivie Gupta has found voice-only phone calls to offer the highest emotional safety, complete privacy, and zero video camera self-consciousness. Clients speak with genuine vulnerability from their personal sanctuary without traveling, clinic waiting rooms, or technical video fatigue."
       },
       {
@@ -270,12 +325,17 @@
       {
         "category": "Counselling",
         "question": "What is the background and experience of Dr. Shivie Gupta?",
-        "answer": "Dr. Shivie Gupta brings approximately 35 years of dedicated experience in emotional counselling, relationship guidance, and family harmony. Her practice is grounded in empathetic active listening, practical cognitive tools, and gentle biofield awareness in Dayalbagh, Agra."
+        "answer": "Dr. Shivie Gupta brings approximately 35 years of dedicated experience in emotional counselling, relationship guidance, and family harmony. Her practice is grounded in empathetic active listening and practical coping tools."
       },
       {
         "category": "Counselling",
         "question": "What are the session charges and how do I schedule an appointment?",
-        "answer": "Sessions range from ₹1,000 to ₹2,200 depending on whether it is an Individual, Couple, Family, or Reiki session. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 9634512156."
+        "answer": "Counselling sessions range from ₹1,200 to ₹2,200 (Individual, Couple, or Family); Distance Reiki is a 21-day package at ₹2,100; Tarot fee on request. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 96345 12156."
+      },
+      {
+        "category": "Voice Sessions",
+        "question": "What are the calling hours, and how quickly can I book?",
+        "answer": "Shivie's Healing & Counselling takes calls Monday to Saturday, 1:00 PM–6:00 PM IST. Call or WhatsApp +91 96345 12156, or send the request form on the Request a Session page with a preferred window (1–3 PM, 3–4:30 PM or 4:30–6 PM). Your exact session time is then confirmed with you directly."
       },
       {
         "category": "Counselling",
@@ -283,14 +343,19 @@
         "answer": "No. Voice counselling with Dr. Shivie Gupta is an emotional support and personal guidance practice. It is not an emergency crisis intervention hotline or psychiatric emergency service. Individuals experiencing severe acute distress or crisis should contact national helplines (such as Tele-MANAS at 14416 in India) or visit a local hospital immediately."
       },
       {
-        "category": "Hindi & Local",
-        "question": "Is voice-only phone counselling just as effective as in-person sessions?",
-        "answer": "Yes, completely. Speaking over a phone call lets you open up from the peace of your home without hesitation, camera anxiety, or clinic travel. With ~35 years of experience, Dr. Shivie Gupta listens with full attention and complete confidentiality."
+        "category": "Counselling",
+        "question": "Does Dr. Shivie Gupta diagnose conditions or prescribe medicines?",
+        "answer": "No. Shivie's Healing & Counselling offers emotional and relationship counselling by phone, plus optional distance Reiki and Tarot for wellness and reflection. Dr. Shivie Gupta does not diagnose mental-health conditions, prescribe medicines, or provide emergency care. For diagnosis or medication, please consult a psychiatrist or doctor. In a crisis, call Tele-MANAS 14416 or go to the nearest hospital."
+      },
+      {
+        "category": "Voice Sessions",
+        "question": "Can counselling work over a phone call?",
+        "answer": "Many clients prefer phone sessions because they can speak from their own space without a camera or travel. Whether phone or in-person suits you is personal; you can discuss this with Dr. Shivie Gupta on your first call."
       },
       {
         "category": "Hindi & Local",
         "question": "Can voice counselling help with relationship and family tension?",
-        "answer": "Yes. In Couple and Family counselling, both sides are heard calmly and practical ways are worked out to resolve anger, communication gaps, and mutual misunderstandings."
+        "answer": "Yes. In Couple and Family counselling, both sides are heard calmly and practical ways are explored to work through anger, communication gaps, and mutual misunderstandings."
       }
     ]
   },
@@ -304,9 +369,7 @@
     "whatsappLabel": "WhatsApp Message:",
     "whatsappLink": "Send Message via WhatsApp",
     "hoursLabel": "Calling Hours:",
-    "hoursValue": "Monday to Saturday: 10:00 AM – 7:00 PM IST",
-    "locationLabel": "Location:",
-    "locationValue": "Dayalbagh, Agra, Uttar Pradesh",
+    "hoursValue": "Monday to Saturday: 1:00 PM – 6:00 PM IST",
     "emailLabel": "Email:",
     "confidentialityTitle": "Confidentiality Notice:",
     "confidentialityDesc": "All discussions remain private between you and Dr. Shivie Gupta. Voice sessions eliminate video recordings, webcam exposure, or clinic waiting room visibility.",
@@ -322,8 +385,8 @@
     "nameLabel": "Your preferred name *",
     "namePlaceholder": "How should we address you?",
     "phoneLabel": "Phone number for audio call *",
-    "phonePlaceholder": "e.g. +91 98378 12345",
-    "phoneHint": "10-digit Indian mobile or +91 format",
+    "phonePlaceholder": "Your 10-digit mobile number",
+    "phoneHint": "+91 prefix optional",
     "phoneValid": "Valid phone number format",
     "serviceLabel": "Session type",
     "timeLabel": "Preferred call window",
@@ -332,21 +395,22 @@
     "messageLabel": "What feels heavy or what would you like to explore? (Optional)",
     "messageHint": "No pressure to explain fully",
     "messagePlaceholder": "Even a few words are enough (e.g. stress at home, feeling stuck, or just wanting a calm space to talk)...",
-    "hoursNote": "Regular consultation hours: Monday to Saturday, 10:00 AM – 7:00 PM IST.",
+    "hoursNote": "Regular consultation hours: Monday to Saturday, 1:00 PM – 6:00 PM IST.",
     "submitBtn": "Submit Session Request",
     "submittingBtn": "Submitting Request...",
     "serviceOptions": [
       { "value": "Individual Counselling (Voice Call)", "label": "Individual Counselling (Voice Call - 50m)" },
       { "value": "Couple Counselling (Voice Call)", "label": "Couple & Relationship Counselling (Voice Call - 60m)" },
       { "value": "Family Counselling (Voice Call)", "label": "Family Counselling (Voice Call - 60m)" },
-      { "value": "Reiki Healing (Optional)", "label": "Reiki Energy Balancing (Optional / On Request - 45m)" },
+      { "value": "Reiki Healing (Optional)", "label": "Distance Reiki (21 days, ₹2,100)" },
+      { "value": "Tarot Card Reading", "label": "Tarot Card Reading (fee on request)" },
       { "value": "General Consultation Question", "label": "General Inquiries & Availability" }
     ],
     "timeOptions": [
-      { "value": "Morning (10 AM - 1 PM)", "label": "Morning (10:00 AM – 1:00 PM IST)" },
-      { "value": "Afternoon (1 PM - 4 PM)", "label": "Afternoon (1:00 PM – 4:00 PM IST)" },
-      { "value": "Evening (4 PM - 7 PM)", "label": "Evening (4:00 PM – 7:00 PM IST)" },
-      { "value": "Flexible / As Available", "label": "Flexible / Any Available Time" }
+      { "value": "1 PM - 3 PM", "label": "Early afternoon (1:00 – 3:00 PM IST)" },
+      { "value": "3 PM - 4:30 PM", "label": "Mid-afternoon (3:00 – 4:30 PM IST)" },
+      { "value": "4:30 PM - 6 PM", "label": "Evening (4:30 – 6:00 PM IST)" },
+      { "value": "Flexible / As Available", "label": "Flexible / As Available" }
     ]
   },
   "bookingSheet": {
@@ -357,12 +421,12 @@
     "successPrivacy": "Your details remain completely private.",
     "closeBtn": "Close",
     "selectServiceLabel": "Select Session Type",
-    "reikiToggleTitle": "Include Reiki Balancing Add-on?",
-    "reikiToggleSub": "+₹1,000 • Traditional Usui biofield relaxation",
+    "reikiToggleTitle": "Add Distance Reiki package?",
+    "reikiToggleSub": "+₹2,100 • 21 days, 10 min daily (remote)",
     "nameLabel": "Your Name *",
     "namePlaceholder": "e.g. Meera Sharma",
     "phoneLabel": "Phone Number (for Audio Call) *",
-    "phonePlaceholder": "e.g. +91 98378 12345",
+    "phonePlaceholder": "Your 10-digit mobile number",
     "timeLabel": "Preferred Call Timing",
     "notesLabel": "Brief Topic or Concern (Optional)",
     "notesPlaceholder": "A sentence on what you'd like to talk through...",
@@ -374,13 +438,14 @@
       { "value": "Individual Counselling (Voice Call)", "label": "Individual Voice (₹1,200 / 50m)" },
       { "value": "Couple Counselling (Voice Call)", "label": "Couple Guidance (₹1,800 / 60m)" },
       { "value": "Family Counselling (Voice Call)", "label": "Family Dialogue (₹2,200 / 60m)" },
-      { "value": "Reiki Healing (Optional)", "label": "Reiki Balancing (₹1,000 / 45m)" }
+      { "value": "Reiki Healing (Optional)", "label": "Distance Reiki (₹2,100 / 21 days)" },
+      { "value": "Tarot Card Reading", "label": "Tarot Card Reading (fee on request)" }
     ],
     "timeOptions": [
-      { "value": "Morning (10 AM - 1 PM)", "label": "Morning (10:00 AM – 1:00 PM IST)" },
-      { "value": "Afternoon (1 PM - 4 PM)", "label": "Afternoon (1:00 PM – 4:00 PM IST)" },
-      { "value": "Evening (4 PM - 7 PM)", "label": "Evening (4:00 PM – 7:00 PM IST)" },
-      { "value": "Flexible / As Available", "label": "Flexible / Any Available Time" }
+      { "value": "1 PM - 3 PM", "label": "Early afternoon (1:00 – 3:00 PM IST)" },
+      { "value": "3 PM - 4:30 PM", "label": "Mid-afternoon (3:00 – 4:30 PM IST)" },
+      { "value": "4:30 PM - 6 PM", "label": "Evening (4:30 – 6:00 PM IST)" },
+      { "value": "Flexible / As Available", "label": "Flexible / As Available" }
     ]
   },
   "breathing": {
@@ -467,7 +532,7 @@
     "crisisNotice": "Gentle voice consultations. For acute distress or crises, please call Tele-MANAS (14416).",
     "placeholder": "Share whatever is on your mind...",
     "sendAria": "Send message",
-    "initialGreeting": "Namaste and welcome to **Shivie's Healing & Counselling**. I am here to offer a calm, unhurried space for your thoughts.\n\nDr. Shivie Gupta brings **over 35 years** of compassionate listening from Dayalbagh, Agra. All consultations take place strictly via confidential telephone or WhatsApp audio call (in Hindi or English), so there is never any video pressure.\n\n*Take your time. What is feeling heavy or in need of gentle care today?*\n\nWhenever you are ready, you can explore the sanctuary of options on [Services & Pricing](/services) or read our gentle [Client Guide](/guide).",
+    "initialGreeting": "Namaste and welcome to **Shivie's Healing & Counselling**. I am here to offer a calm, unhurried space for your thoughts.\n\nDr. Shivie Gupta brings **~35 years** of compassionate listening. All consultations take place strictly via confidential telephone or WhatsApp audio call (in Hindi or English), so there is never any video pressure.\n\n*Take your time. What is feeling heavy or in need of gentle care today?*\n\nWhenever you are ready, you can explore the sanctuary of options on [Services & Pricing](/services) or read our gentle [Client Guide](/guide).",
     "initialAction1": "Explore Session Ways",
     "initialAction2": "Read Client Guide",
     "fallbackReply": "Thank you for sharing. Dr. Shivie Gupta offers compassionate, confidential phone consultations for personal wellbeing, relationship communication, and family harmony. Whenever you feel ready, you can explore [Services & Pricing](/services) or leave a quiet note on [Request a Voice Session](/connect).",
@@ -479,14 +544,14 @@
       "Living with family / privacy",
       "Nervous about starting",
       "How voice calls work",
-      "Optional Reiki support"
+      "Reiki & Tarot"
     ]
   },
   "footer": {
     "brandTitle": "Shivie's Healing & Counselling",
     "brandPractitioner": "by Dr. Shivie Gupta (~35 Yrs Exp)",
-    "desc": "Shivie's Healing & Counselling: Confidential voice-only counselling for individuals, couples, and families across India, with optional Reiki healing by Dr. Shivie Gupta (~35 years of dedicated practice in Dayalbagh, Agra).",
-    "audioBadge": "Reiki, Tarot Guidance & Counselling • Audio Calls Only • Complete Privacy",
+    "desc": "Shivie's Healing & Counselling: Confidential voice-only counselling for individuals, couples, and families across India, with Distance Reiki and Tarot Card Reading by Dr. Shivie Gupta (~35 years of dedicated practice).",
+    "audioBadge": "Distance Reiki, Tarot Card Reading & Counselling • Audio Calls Only • Complete Privacy",
     "navTitle": "Practice Navigation",
     "navHome": "Home",
     "navAbout": "About Dr. Shivie Gupta",
@@ -497,12 +562,11 @@
     "offering1": "Individual Counselling (Voice • 50m)",
     "offering2": "Couple & Relationship Counselling (60m)",
     "offering3": "Family & Intergenerational (60m)",
-    "offering4": "Traditional Reiki Balancing (Optional)",
-    "offering5": "Telephone & WhatsApp Audio Consults",
+    "offering4": "Distance Reiki (21-day package)",
+    "offering5": "Tarot Card Reading",
     "contactTitle": "Direct Contact",
     "whatsappLink": "Message on WhatsApp",
-    "hours": "Mon – Sat: 10:00 AM – 7:00 PM IST",
-    "location": "Dayalbagh, Agra, Uttar Pradesh",
+    "hours": "Mon – Sat: 1:00 PM – 6:00 PM IST",
     "emergencyStrong": "Non-Emergency Notice:",
     "emergencyTextBefore": "This counselling practice provides emotional and relationship guidance via phone call. It does not provide emergency crisis response, medical diagnosis, or psychiatric prescriptions. If experiencing acute distress, call Tele-MANAS (",
     "emergencyTextAfter": ").",

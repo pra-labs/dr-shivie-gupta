@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import {
   getDatabase,
   saveDatabase,
@@ -12,12 +13,43 @@ import {
 import { verifyAdminSession, setAdminSession, clearAdminSession } from "@/lib/auth";
 
 // Auth Actions
+// In-memory login limiter: max 5 failed attempts per client per 15-minute window.
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 5;
+const loginFailures = new Map<string, { count: number; resetAt: number }>();
+
+function pruneLoginFailures(now: number): void {
+  for (const [key, entry] of loginFailures) {
+    if (entry.resetAt <= now) loginFailures.delete(key);
+  }
+}
+
+async function getLoginClientKey(): Promise<string> {
+  const forwarded = (await headers()).get("x-forwarded-for");
+  return forwarded?.split(",")[0]?.trim() || "unknown";
+}
+
 export async function loginAdmin(formData: FormData): Promise<{ success: boolean; message: string }> {
+  const now = Date.now();
+  pruneLoginFailures(now);
+  const key = await getLoginClientKey();
+  const entry = loginFailures.get(key);
+  if (entry && entry.count >= LOGIN_MAX_FAILURES) {
+    return { success: false, message: "Too many attempts. Try again later." };
+  }
+
   const password = formData.get("password")?.toString() || "";
   const success = await setAdminSession(password);
   if (success) {
+    loginFailures.delete(key);
     revalidatePath("/admin");
     return { success: true, message: "Welcome back, Dr. Shivie Gupta." };
+  }
+
+  if (entry && entry.resetAt > now) {
+    entry.count += 1;
+  } else {
+    loginFailures.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
   }
   return { success: false, message: "Invalid administrative passcode." };
 }
@@ -67,6 +99,9 @@ export async function saveServiceOffering(service: ServiceOffering): Promise<boo
   if (!isAuth) throw new Error("Unauthorized");
 
   const db = getDatabase();
+  // priceINR is optional (e.g. Tarot: fee on request); drop empty/NaN values
+  if (service.priceINR == null || Number.isNaN(service.priceINR)) delete service.priceINR;
+  if (service.programDays == null || Number.isNaN(service.programDays)) delete service.programDays;
   const idx = db.services.findIndex((s) => s.id === service.id);
   if (idx !== -1) {
     db.services[idx] = service;
@@ -83,7 +118,7 @@ export async function saveServiceOffering(service: ServiceOffering): Promise<boo
 // 3. FAQ Actions
 export async function saveFaq(data: {
   id?: string;
-  category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)";
+  category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)" | "Tarot";
   question: string;
   answer: string;
   isVisible: boolean;

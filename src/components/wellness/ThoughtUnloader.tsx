@@ -76,38 +76,38 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
   return (
     <div
       aria-label={u.ariaLabel}
-      className={`relative rounded-2xl border border-[#2D4A3E]/10 bg-gradient-to-b from-[#FFFFFF] via-[#FAF8F5] to-[#F5EFE6]/50 p-6 sm:p-8 shadow-xs ${className}`}
+      className={`relative rounded-2xl border border-sage-soft/50 bg-gradient-to-b from-cream via-cream to-sand/50 p-6 sm:p-8 shadow-xs ${className}`}
     >
       {/* Top Banner & Motif */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
         <div className="flex-1">
-          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-medium text-[#9E4A2A] mb-2">
+          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-medium text-gold-deep mb-2">
             <span>{u.eyebrow1}</span>
             <span aria-hidden="true">·</span>
             <span>{u.eyebrow2}</span>
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#2D4A3E] font-normal tracking-tight">
+          <h3 className="font-serif text-2xl sm:text-3xl text-sage font-normal tracking-tight">
             {u.title}
           </h3>
-          <p className="text-sm text-[#52635A] mt-2 font-normal leading-relaxed">
+          <p className="text-sm text-muted mt-2 font-normal leading-relaxed">
             {u.subtitle}
           </p>
         </div>
-        <div className="shrink-0 self-start opacity-70 hidden sm:block">
-          <QuietCupPhoneMotif size={52} color="#2D4A3E" />
+        <div className="shrink-0 self-start opacity-70 hidden sm:block text-sage">
+          <QuietCupPhoneMotif size={52} />
         </div>
       </div>
 
       {/* Prompts to nudge reflection gently */}
       <div className="mb-4">
-        <p className="text-xs font-medium text-[#52635A] mb-2">{u.promptsHeading}</p>
+        <p className="text-xs font-medium text-muted mb-2">{u.promptsHeading}</p>
         <div className="flex flex-wrap gap-1.5">
           {u.starterPrompts.map((prompt) => (
             <button
               key={prompt}
               type="button"
               onClick={() => handlePromptClick(prompt)}
-              className="text-xs px-2.5 py-1 rounded-md bg-[#FAF8F5] hover:bg-[#E8E0D2]/60 text-[#2D4A3E] border border-[#2D4A3E]/10 transition-colors text-left"
+              className="text-xs px-2.5 py-1 rounded-md bg-cream hover:bg-sand text-sage border border-sage-soft/50 transition-colors text-left"
             >
               + {prompt}
             </button>
@@ -126,7 +126,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
           onChange={handleTextChange}
           placeholder={u.placeholder}
           rows={6}
-          className="w-full rounded-xl border border-[#2D4A3E]/15 bg-white p-4 text-sm sm:text-base text-[#1F2924] placeholder:text-[#52635A]/50 focus:border-[#2D4A3E] focus:outline-none focus:ring-1 focus:ring-[#2D4A3E] resize-y transition-all leading-relaxed"
+          className="w-full rounded-xl border border-sage-soft/50 bg-white p-4 text-sm sm:text-base text-foreground placeholder:text-muted/50 focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage resize-y transition-all leading-relaxed"
           style={{ minHeight: '150px' }}
         />
       </div>
@@ -134,9 +134,9 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
       {/* Bottom Bar: Action Controls & Privacy Reassurance */}
       <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Privacy Seal Reassurance */}
-        <div className="flex items-start sm:items-center gap-2 text-xs text-[#52635A]">
+        <div className="flex items-start sm:items-center gap-2 text-xs text-muted">
           <svg
-            className="w-4 h-4 text-[#2D4A3E] shrink-0 mt-0.5 sm:mt-0"
+            className="w-4 h-4 text-sage shrink-0 mt-0.5 sm:mt-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -161,11 +161,11 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
             onClick={handleCopyNotes}
             disabled={!noteContent.trim()}
             aria-label={u.copyAria}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D4A3E]/20 bg-white hover:bg-[#FAF8F5] text-xs font-medium text-[#2D4A3E] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sage-soft bg-white hover:bg-cream text-xs font-medium text-sage disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
           >
             {hasCopied ? (
               <>
-                <svg className="w-3.5 h-3.5 text-[#2D4A3E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                <svg className="w-3.5 h-3.5 text-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
                 <span>{u.copiedBtn}</span>
@@ -184,19 +184,19 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
           {noteContent.trim() && (
             <>
               {showClearConfirm ? (
-                <div className="inline-flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-lg border border-[#9E4A2A]/30">
-                  <span className="text-[11px] text-[#9E4A2A] px-1">{u.clearConfirm}</span>
+                <div className="inline-flex items-center gap-1 bg-cream p-1 rounded-lg border border-gold-deep/30">
+                  <span className="text-[11px] text-gold-deep px-1">{u.clearConfirm}</span>
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="text-xs px-2 py-0.5 rounded bg-[#9E4A2A] text-white hover:bg-[#853C20] transition-colors"
+                    className="text-xs px-2 py-0.5 rounded bg-gold-mid text-gold-ink hover:bg-gold-light transition-colors"
                   >
                     {u.yesBtn}
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowClearConfirm(false)}
-                    className="text-xs px-2 py-0.5 rounded bg-gray-200 text-[#1F2924] hover:bg-gray-300 transition-colors"
+                    className="text-xs px-2 py-0.5 rounded bg-sand text-foreground hover:bg-sage-tint transition-colors"
                   >
                     {u.noBtn}
                   </button>
@@ -206,7 +206,7 @@ export const ThoughtUnloader: React.FC<{ className?: string }> = ({ className = 
                   type="button"
                   onClick={() => setShowClearConfirm(true)}
                   aria-label={u.clearAria}
-                  className="text-xs text-[#52635A] hover:text-[#9E4A2A] px-2 py-1 transition-colors underline underline-offset-2"
+                  className="text-xs text-muted hover:text-gold-deep px-2 py-1 transition-colors underline underline-offset-2"
                 >
                   {u.clearBtn}
                 </button>

@@ -45,20 +45,20 @@ function renderFormattedContent(text: string) {
           <Link
             key={`link-${lineIdx}-${match.index}`}
             href={linkHref}
-            className="text-[#2D4A3E] font-medium underline underline-offset-2 hover:text-[#9E4A2A] transition-colors"
+            className="text-sage font-medium underline underline-offset-2 hover:text-gold-deep transition-colors"
           >
             {linkText}
           </Link>
         );
       } else if (token.startsWith("**") && token.endsWith("**")) {
         parts.push(
-          <strong key={`bold-${lineIdx}-${match.index}`} className="font-semibold text-[#1F2924]">
+          <strong key={`bold-${lineIdx}-${match.index}`} className="font-semibold text-foreground">
             {token.substring(2, token.length - 2)}
           </strong>
         );
       } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
         parts.push(
-          <em key={`italic-${lineIdx}-${match.index}`} className="italic text-[#37473F]">
+          <em key={`italic-${lineIdx}-${match.index}`} className="italic text-foreground">
             {token.substring(1, token.length - 1)}
           </em>
         );
@@ -74,7 +74,7 @@ function renderFormattedContent(text: string) {
     if (isBullet) {
       return (
         <div key={lineIdx} className="flex items-start gap-1.5 pl-1 my-0.5">
-          <span className="text-[#C5A059] font-bold shrink-0">•</span>
+          <span className="text-gold font-bold shrink-0">•</span>
           <span>{parts}</span>
         </div>
       );
@@ -248,13 +248,13 @@ export function SuggestionAssistant() {
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-3 min-h-[48px] rounded-full bg-[#FAF8F5] text-[#2D4A3E] shadow-lg hover:shadow-xl hover:bg-[#F2EDE4] transition-all hover:scale-105 active:scale-95 cursor-pointer border border-[#E8E0D2] group"
+            className="flex items-center gap-2.5 px-4 py-3 min-h-[48px] rounded-full bg-cream text-sage shadow-lg hover:shadow-xl hover:bg-sand transition-all hover:scale-105 active:scale-95 cursor-pointer border border-border group"
             aria-label={a.triggerAria}
           >
-            <div className="w-6 h-6 rounded-full bg-[#F2EDE4] flex items-center justify-center text-[#9E4A2A] group-hover:text-[#C5A059] transition-colors">
+            <div className="w-6 h-6 rounded-full bg-sand flex items-center justify-center text-accent-icon group-hover:text-gold transition-colors">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
-            <span className="text-xs font-serif font-medium tracking-wide text-[#2D4A3E]">
+            <span className="text-xs font-serif font-medium tracking-wide text-sage">
               {a.triggerLabel}
             </span>
           </button>
@@ -266,7 +266,7 @@ export function SuggestionAssistant() {
         <>
           <div
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-xs sm:hidden animate-in fade-in duration-200"
+            className="fixed inset-0 z-40 bg-foreground/25 backdrop-blur-xs sm:hidden animate-in fade-in duration-200"
             aria-hidden="true"
           />
 
@@ -274,19 +274,19 @@ export function SuggestionAssistant() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="session-assistant-title"
-            className="fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 w-full sm:w-[420px] h-[82vh] sm:h-[550px] max-h-[85vh] bg-[#FAF8F5] rounded-t-3xl sm:rounded-3xl border border-[#E8E0D2] shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
+            className="fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 w-full sm:w-[420px] h-[82vh] sm:h-[550px] max-h-[85vh] bg-cream rounded-t-3xl sm:rounded-3xl border border-border shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300"
           >
             {/* Header */}
-            <div className="p-4 bg-[#F2EDE4] text-[#1F2924] border-b border-[#E8E0D2] flex items-center justify-between shrink-0">
+            <div className="p-4 bg-sand text-foreground border-b border-border flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E8E0D2] flex items-center justify-center text-[#9E4A2A]">
-                  <Sparkles className="w-4 h-4 text-[#C5A059]" />
+                <div className="w-8 h-8 rounded-full bg-cream border border-border flex items-center justify-center text-accent-icon">
+                  <Sparkles className="w-4 h-4 text-gold" />
                 </div>
                 <div>
-                  <h3 id="session-assistant-title" className="font-serif text-sm font-semibold text-[#1F2924] leading-tight">
+                  <p id="session-assistant-title" className="font-serif text-sm font-semibold text-foreground leading-tight">
                     {a.title}
-                  </h3>
-                  <span className="text-[10px] text-[#52635A] block font-sans">
+                  </p>
+                  <span className="text-[10px] text-muted block font-sans">
                     {a.subtitle}
                   </span>
                 </div>
@@ -295,15 +295,15 @@ export function SuggestionAssistant() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={handleReset}
-                  className="flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs text-[#52635A] hover:text-[#1F2924] hover:bg-white/60 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs text-muted hover:text-foreground hover:bg-white/60 transition-colors cursor-pointer"
                   title={a.resetTitle}
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#9E4A2A]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-accent-icon" />
                   <span>{a.clearBtn}</span>
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 min-w-[44px] min-h-[44px] rounded-full hover:bg-white/60 text-[#52635A] hover:text-[#1F2924] transition-colors cursor-pointer flex items-center justify-center"
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-full hover:bg-white/60 text-muted hover:text-foreground transition-colors cursor-pointer flex items-center justify-center"
                   aria-label={a.closeAria}
                 >
                   <X className="w-5 h-5" />
@@ -312,13 +312,13 @@ export function SuggestionAssistant() {
             </div>
 
             {/* Quick Human-Centered Reflection Chips */}
-            <div className="px-3 py-2 bg-[#FAF8F5] border-b border-[#E8E0D2] flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 text-[11px] shrink-0">
+            <div className="px-3 py-2 bg-cream border-b border-border flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 text-[11px] shrink-0">
               {a.quickChips.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => handleSend(chip)}
-                  className="inline-flex items-center min-h-[40px] px-3.5 py-1.5 rounded-full bg-white border border-[#E8E0D2] text-[#52635A] hover:border-[#C5A059] hover:bg-[#F2EDE4] hover:text-[#1F2924] cursor-pointer shadow-2xs whitespace-nowrap shrink-0 transition-colors font-medium"
+                  className="inline-flex items-center min-h-[40px] px-3.5 py-1.5 rounded-full bg-white border border-border text-muted hover:border-gold hover:bg-sand hover:text-foreground cursor-pointer shadow-2xs whitespace-nowrap shrink-0 transition-colors font-medium"
                 >
                   {chip}
                 </button>
@@ -326,7 +326,7 @@ export function SuggestionAssistant() {
             </div>
 
             {/* Message History */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-[#FAF8F5]">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed bg-cream">
               {messages.map((m, idx) => {
                 const displayContent = m.isInitial ? a.initialGreeting : m.content;
                 const action1 = m.isInitial
@@ -344,21 +344,21 @@ export function SuggestionAssistant() {
                     <div
                       className={`max-w-[88%] p-3.5 rounded-2xl ${
                         m.role === "user"
-                          ? "bg-[#2D4A3E] text-[#FAF8F5] rounded-br-xs whitespace-pre-line shadow-xs"
-                          : "bg-white text-[#37473F] border border-[#E8E0D2] rounded-bl-xs shadow-2xs"
+                          ? "btn-primary rounded-br-xs whitespace-pre-line shadow-xs"
+                          : "bg-white text-foreground border border-border rounded-bl-xs shadow-2xs"
                       }`}
                     >
                       {m.role === "user" ? displayContent : renderFormattedContent(displayContent)}
 
                       {action1 && (
-                        <div className="mt-2.5 pt-2 border-t border-[#E8E0D2]/70 flex items-center gap-2 flex-wrap">
+                        <div className="mt-2.5 pt-2 border-t border-border/70 flex items-center gap-2 flex-wrap">
                           <Link
                             href={action1.href}
                             onClick={() => setIsOpen(false)}
-                            className="inline-flex items-center gap-1.5 min-h-[40px] text-[11px] font-medium text-[#2D4A3E] bg-[#FAF8F5] px-3.5 py-1.5 rounded-full border border-[#E8E0D2] shadow-2xs hover:bg-[#F2EDE4] hover:border-[#C5A059] transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1.5 min-h-[40px] text-[11px] font-medium text-sage bg-cream px-3.5 py-1.5 rounded-full border border-border shadow-2xs hover:bg-sand hover:border-gold transition-colors whitespace-nowrap shrink-0"
                           >
                             <span className="whitespace-nowrap">{action1.label}</span>
-                            <ArrowRight className="w-3 h-3 text-[#9E4A2A] shrink-0" />
+                            <ArrowRight className="w-3 h-3 text-accent-icon shrink-0" />
                           </Link>
 
                           {action2 && (
@@ -366,7 +366,7 @@ export function SuggestionAssistant() {
                               href={action2.href}
                               target={action2.href.startsWith("http") ? "_blank" : undefined}
                               rel={action2.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                              className="inline-flex items-center gap-1.5 min-h-[40px] text-[11px] font-medium text-[#52635A] bg-white px-3.5 py-1.5 rounded-full border border-[#E8E0D2] hover:text-[#1F2924] hover:bg-[#F2EDE4] transition-colors whitespace-nowrap shrink-0"
+                              className="inline-flex items-center gap-1.5 min-h-[40px] text-[11px] font-medium text-muted bg-white px-3.5 py-1.5 rounded-full border border-border hover:text-foreground hover:bg-sand transition-colors whitespace-nowrap shrink-0"
                             >
                               <span className="whitespace-nowrap">{action2.label}</span>
                             </a>
@@ -379,8 +379,8 @@ export function SuggestionAssistant() {
               })}
               {loading && (
                 <div className="flex justify-start">
-                  <div className="p-3 rounded-2xl bg-white border border-[#E8E0D2] text-[#52635A] flex items-center gap-2 shadow-2xs">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#9E4A2A]" />
+                  <div className="p-3 rounded-2xl bg-white border border-border text-muted flex items-center gap-2 shadow-2xs">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-accent-icon" />
                     <span className="font-serif italic">{a.thinking}</span>
                   </div>
                 </div>
@@ -389,8 +389,8 @@ export function SuggestionAssistant() {
             </div>
 
             {/* Bottom Crisis Boundary Notice */}
-            <div className="px-4 py-2 bg-[#F2EDE4]/80 border-t border-[#E8E0D2] text-[10px] text-[#52635A] flex items-center gap-2 shrink-0">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#2D4A3E] shrink-0" />
+            <div className="px-4 py-2 bg-sand/80 border-t border-border text-[10px] text-muted flex items-center gap-2 shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5 text-sage shrink-0" />
               <span className="truncate">{a.crisisNotice}</span>
             </div>
 
@@ -400,22 +400,22 @@ export function SuggestionAssistant() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-2.5 sm:p-3 bg-white border-t border-[#E8E0D2] flex items-center gap-2 shrink-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]"
+              className="p-2.5 sm:p-3 bg-white border-t border-border flex items-center gap-2 shrink-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={a.placeholder}
-                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full border border-[#E8E0D2] bg-[#FAF8F5] text-base sm:text-xs text-[#1F2924] placeholder:text-[#52635A]/70 placeholder:text-xs focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent transition-all"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full border border-border bg-cream text-base sm:text-xs text-foreground placeholder:text-muted/70 placeholder:text-xs focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="p-3 min-w-[44px] min-h-[44px] rounded-full bg-[#2D4A3E] text-white disabled:opacity-40 hover:bg-[#1E332A] transition-colors cursor-pointer shrink-0 flex items-center justify-center shadow-xs"
+                className="p-3 min-w-[44px] min-h-[44px] rounded-full btn-primary disabled:opacity-40 transition-colors cursor-pointer shrink-0 flex items-center justify-center shadow-xs"
                 aria-label={a.sendAria}
               >
-                <Send className="w-4 h-4 text-[#FAF8F5]" />
+                <Send className="w-4 h-4" />
               </button>
             </form>
           </div>

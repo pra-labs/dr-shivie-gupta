@@ -97,22 +97,22 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
   return (
     <section
       aria-label={b.ariaLabel}
-      className={`relative overflow-hidden rounded-2xl border border-[#2D4A3E]/10 bg-gradient-to-b from-[#FAF8F5] via-[#F5EFE6]/70 to-[#FAF8F5] p-6 sm:p-8 text-[#1F2924] shadow-xs ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-sage-soft/50 bg-gradient-to-b from-cream via-sand/70 to-cream p-6 sm:p-8 text-foreground shadow-xs ${className}`}
     >
       {/* Decorative Botanical Motif */}
-      <div className="absolute -top-4 -right-4 pointer-events-none opacity-25">
-        <BotanicalLeafMotif size={130} color="#2D4A3E" />
+      <div className="absolute -top-4 -right-4 pointer-events-none opacity-25 text-sage">
+        <BotanicalLeafMotif size={130} />
       </div>
 
       {/* Header */}
       <div className="relative z-10 max-w-xl mx-auto text-center mb-6">
-        <span className="inline-block text-xs uppercase tracking-widest font-medium text-[#9E4A2A] mb-2">
+        <span className="inline-block text-xs uppercase tracking-widest font-medium text-gold-deep mb-2">
           {b.eyebrow}
         </span>
-        <h3 className="font-serif text-2xl sm:text-3xl text-[#2D4A3E] font-normal tracking-tight">
+        <h3 className="font-serif text-2xl sm:text-3xl text-sage font-normal tracking-tight">
           {b.title}
         </h3>
-        <p className="text-sm text-[#52635A] mt-2 font-normal leading-relaxed">
+        <p className="text-sm text-muted mt-2 font-normal leading-relaxed">
           {b.subtitle}
         </p>
       </div>
@@ -133,12 +133,12 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
               aria-pressed={isSelected}
               className={`text-xs px-3.5 py-1.5 rounded-full transition-all duration-300 font-medium ${
                 isSelected
-                  ? 'bg-[#2D4A3E] text-[#FAF8F5] shadow-xs'
-                  : 'bg-white/70 text-[#52635A] hover:bg-white border border-[#2D4A3E]/10'
+                  ? 'btn-primary shadow-xs'
+                  : 'bg-cream text-muted hover:bg-sage-tint border border-sage-soft/50'
               }`}
             >
               <span>{p.title}</span>
-              <span className={`ml-1.5 text-[10px] ${isSelected ? 'text-[#E0C17E]' : 'text-[#52635A]/70'}`}>
+              <span className={`ml-1.5 text-[10px] ${isSelected ? 'text-gold-deep' : 'text-muted/70'}`}>
                 ({p.subtitle})
               </span>
             </button>
@@ -155,28 +155,28 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
         >
           {/* Subtle Outer Halo Ring */}
           <div
-            className={`absolute inset-0 rounded-full bg-gradient-to-tr from-[#2D4A3E]/10 via-[#C5A059]/15 to-[#9E4A2A]/10 blur-xl transition-all duration-[3000ms] ease-in-out ${
+            className={`absolute inset-0 rounded-full bg-gradient-to-tr from-sage-soft/20 via-gold/15 to-gold/10 blur-xl transition-all duration-[3000ms] ease-in-out ${
               isActive ? currentPhase.scale : 'scale-90 opacity-40'
             }`}
           />
 
           {/* Outer Boundary Ring */}
-          <div className="absolute inset-4 rounded-full border border-[#2D4A3E]/15 border-dashed pointer-events-none" />
+          <div className="absolute inset-4 rounded-full border border-sage-soft/50 border-dashed pointer-events-none" />
 
           {/* Expanding / Contracting Organic Circle */}
           <div
-            className={`w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-[#E8E0D2] via-[#FAF8F5] to-[#E3D9C9] border border-[#C5A059]/40 shadow-inner flex flex-col items-center justify-center text-center p-4 transition-all ease-in-out ${
+            className={`w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-border via-cream to-border border border-gold/40 shadow-inner flex flex-col items-center justify-center text-center p-4 transition-all ease-in-out ${
               isActive ? `${currentPhase.scale} ${currentPhase.opacity}` : 'scale-95 opacity-80'
             }`}
             style={{
               transitionDuration: isActive ? `${currentPhase.duration}s` : '0.8s',
             }}
           >
-            <p className="font-serif text-lg sm:text-xl text-[#2D4A3E] transition-all duration-700 font-medium px-2">
+            <p className="font-serif text-lg sm:text-xl text-sage transition-all duration-700 font-medium px-2">
               {isActive ? currentPhase.prompt : b.restSoftly}
             </p>
             {isActive && (
-              <span className="text-[11px] uppercase tracking-wider text-[#9E4A2A] font-medium mt-1">
+              <span className="text-[11px] uppercase tracking-wider text-gold-deep font-medium mt-1">
                 {currentPhase.label}
               </span>
             )}
@@ -185,7 +185,7 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
 
         {/* Status Prompt & Reassurance */}
         <div className="mt-4 text-center min-h-[28px]">
-          <p className="text-xs text-[#52635A] font-normal italic">
+          <p className="text-xs text-muted font-normal italic">
             {isActive ? b.activeHint : b.idleHint}
           </p>
         </div>
@@ -197,7 +197,7 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
           type="button"
           onClick={togglePlay}
           aria-label={isActive ? b.pauseAria : b.beginAria}
-          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#2D4A3E] text-[#FAF8F5] text-sm font-medium hover:bg-[#3D6454] active:scale-98 transition-all shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4A3E]"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full btn-primary text-sm font-medium active:scale-98 transition-all shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {isActive ? (
             <>
@@ -222,7 +222,7 @@ export const BreathingGuide: React.FC<{ className?: string }> = ({ className = '
             type="button"
             onClick={resetCycle}
             aria-label={b.resetAria}
-            className="text-xs px-3 py-2 text-[#52635A] hover:text-[#1F2924] underline underline-offset-4 transition-colors"
+            className="text-xs px-3 py-2 text-muted hover:text-foreground underline underline-offset-4 transition-colors"
           >
             {b.resetBtn}
           </button>

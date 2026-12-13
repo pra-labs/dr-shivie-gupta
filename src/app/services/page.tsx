@@ -1,12 +1,34 @@
 import type { Metadata } from "next";
 import { ServicesClient } from "@/components/pages/ServicesClient";
+import { BreadcrumbJsonLd } from "@/components/seo/PageJsonLd";
 
 export const metadata: Metadata = {
-  title: "Voice Counselling & Reiki Services",
+  title: "Counselling Fees, Distance Reiki & Tarot",
   description:
-    "Explore Shivie's Healing & Counselling's confidential voice-only phone counselling services (Individual, Couple, Family) and optional traditional Reiki healing by Dr. Shivie Gupta (~35 years experience).",
+    "Individual ₹1,200 (50 min), couple ₹1,800 (60 min), family ₹2,200 (60 min) by phone. Distance Reiki ₹2,100 (21 days × 10 min). Tarot fee on request.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Counselling Fees, Distance Reiki & Tarot",
+    description:
+      "Individual ₹1,200 (50 min), couple ₹1,800 (60 min), family ₹2,200 (60 min) by phone. Distance Reiki ₹2,100 (21 days × 10 min). Tarot fee on request.",
+    url: "/services",
+    type: "website",
+    siteName: "Shivie's Healing & Counselling",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Counselling Fees, Distance Reiki & Tarot",
+    description:
+      "Individual ₹1,200 (50 min), couple ₹1,800 (60 min), family ₹2,200 (60 min) by phone. Distance Reiki ₹2,100 (21 days × 10 min). Tarot fee on request.",
+  },
 };
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
+      <ServicesClient />
+    </>
+  );
 }
