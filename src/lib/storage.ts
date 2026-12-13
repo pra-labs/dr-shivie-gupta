@@ -23,9 +23,10 @@ export interface SiteSettings {
   phone: string;
   whatsappUrl: string;
   email: string;
-  locality: string;
-  city: string;
-  state: string;
+  locality?: string;
+  city?: string;
+  state?: string;
+  country?: string;
   consultationMode: string;
   callingHours: string;
   disclaimer: string;
@@ -65,11 +66,9 @@ const DEFAULT_SETTINGS: SiteSettings = {
   phone: "+91 9634512156",
   whatsappUrl: "https://wa.me/919634512156?text=Hello%20Dr.%20Shivie%20Gupta,%20I%20would%20like%20to%20inquire%20about%20a%20voice%20counselling%20session.",
   email: "contact@drshiviegupta.com",
-  locality: "Dayalbagh",
-  city: "Agra",
-  state: "Uttar Pradesh",
+  country: "India",
   consultationMode: "Voice-Only (Phone / Audio Calls)",
-  callingHours: "Monday to Saturday, 10:00 AM - 7:00 PM IST",
+  callingHours: "Monday to Saturday, 1:00 PM - 6:00 PM IST",
   disclaimer:
     "Confidential voice counselling services are focused on emotional wellbeing, relationship communication, and personal clarity. They are not a substitute for licensed psychiatric medication, clinical diagnosis, or hospital interventions.",
   emergencyNotice:
@@ -85,11 +84,11 @@ function getInitialDatabase(): AppDatabase {
         phone: "+91 98200 12345",
         email: "rohit.saxena@example.com",
         serviceType: "Individual Counselling (Voice Call)",
-        preferredTime: "Evening (5 PM - 8 PM)",
+        preferredTime: "4:30 PM - 6 PM",
         message: "Looking for guidance regarding ongoing work stress and sleep restlessness.",
         timestamp: new Date(Date.now() - 86400000).toISOString(),
         status: "new",
-        internalNotes: "Prefers phone call between 6-7 PM IST.",
+        internalNotes: "Prefers phone call between 4:30-6 PM IST.",
       },
     ],
     services: servicesData,
@@ -114,6 +113,8 @@ function getInitialDatabase(): AppDatabase {
         "couple-counselling": 9,
         "family-counselling": 6,
         "reiki-healing": 4,
+        "tarot": 2,
+        "distance-reiki": 3,
       },
       searchQueries: {
         "fees": 8,
@@ -149,6 +150,26 @@ export function getDatabase(): AppDatabase {
     if (!parsed.services || parsed.services.length === 0) {
       parsed.services = servicesData;
     }
+    // Merge catalogue by id: add missing services/FAQs; refresh the Reiki entry
+    // so legacy stored pricing (INR 1,000 / 45 min) is replaced. Other admin edits stay untouched.
+    const REFRESH_IDS = new Set(["reiki-healing"]);
+    for (const svc of servicesData) {
+      const i = parsed.services.findIndex((s) => s.id === svc.id);
+      if (i === -1) parsed.services.push(svc);
+      else if (REFRESH_IDS.has(svc.id)) {
+        const { priceINR, programDays, ...rest } = parsed.services[i];
+        void priceINR;
+        void programDays;
+        parsed.services[i] = { ...rest, ...svc };
+      }
+    }
+    if (!parsed.faqs) parsed.faqs = [];
+    const knownQuestions = new Set(parsed.faqs.map((f) => f.question));
+    faqsData.forEach((item) => {
+      if (knownQuestions.has(item.question)) return;
+      if (item.category !== "Tarot") return;
+      parsed.faqs.push({ ...item, id: `faq-seed-${parsed.faqs.length + 1}`, order: parsed.faqs.length + 1, isVisible: true });
+    });
     if (!parsed.settings || !parsed.settings.phone) {
       parsed.settings = DEFAULT_SETTINGS;
     }

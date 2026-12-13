@@ -27,7 +27,7 @@ export function MobileNavigationDock() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-t border-[#E8E0D2] px-2 sm:px-3 pt-1.5 pb-[calc(0.6rem+env(safe-area-inset-bottom,0px))] shadow-lg select-none"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-cream/95 backdrop-blur-md border-t border-border px-2 sm:px-3 pt-1.5 pb-[calc(0.6rem+env(safe-area-inset-bottom,0px))] shadow-lg select-none"
       aria-label="Mobile Bottom Dock"
     >
       <div className="max-w-md mx-auto grid grid-cols-4 items-center gap-1">
@@ -35,7 +35,7 @@ export function MobileNavigationDock() {
         <Link
           href="/"
           className={`flex flex-col items-center justify-center gap-1 min-h-[46px] rounded-xl transition-all active:scale-[0.96] ${
-            isHome ? "text-[#2D4A3E] font-bold" : "text-[#52635A] hover:text-[#1F2924]"
+            isHome ? "text-sage font-bold" : "text-muted hover:text-foreground"
           }`}
         >
           <Home className="w-5 h-5" />
@@ -46,7 +46,7 @@ export function MobileNavigationDock() {
         <Link
           href="/services"
           className={`flex flex-col items-center justify-center gap-1 min-h-[46px] rounded-xl transition-all active:scale-[0.96] ${
-            isServices ? "text-[#2D4A3E] font-bold" : "text-[#52635A] hover:text-[#1F2924]"
+            isServices ? "text-sage font-bold" : "text-muted hover:text-foreground"
           }`}
         >
           <Layers className="w-5 h-5" />
@@ -56,10 +56,10 @@ export function MobileNavigationDock() {
         {/* 3. Session Companion (Triggers Guidance AI Bottom Sheet) */}
         <button
           onClick={handleOpenAssistant}
-          className="flex flex-col items-center justify-center gap-1 min-h-[46px] rounded-xl text-[#52635A] hover:text-[#2D4A3E] transition-all active:scale-[0.96] cursor-pointer"
+          className="flex flex-col items-center justify-center gap-1 min-h-[46px] rounded-xl text-muted hover:text-sage transition-all active:scale-[0.96] cursor-pointer"
           aria-label={t.assistant.triggerAria}
         >
-          <Sparkles className="w-5 h-5 text-[#C5A059]" />
+          <Sparkles className="w-5 h-5 text-gold" />
           <span className="text-[10px] tracking-wide">{t.mobileDock.companion}</span>
         </button>
 
@@ -77,10 +77,10 @@ export function MobileNavigationDock() {
                 handleOpenBooking();
               }
             }}
-            className="flex items-center justify-center gap-1.5 w-full min-h-[44px] py-2 px-3 rounded-full bg-[#2D4A3E] text-white shadow-sm font-semibold text-xs tracking-wider transition-all active:scale-[0.95]"
+            className="flex items-center justify-center gap-1.5 w-full min-h-[44px] py-2 px-3 rounded-full btn-primary shadow-sm font-semibold text-xs tracking-wider transition-all active:scale-[0.95]"
             aria-label={t.home.ctaRequestSession}
           >
-            <CalendarCheck className="w-3.5 h-3.5 text-[#C5A059]" />
+            <CalendarCheck className="w-3.5 h-3.5 text-gold" />
             <span>{t.mobileDock.book}</span>
           </Link>
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/Navbar";
@@ -13,19 +13,27 @@ import { LanguageProvider } from "@/context/LanguageContext";
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
+const devanagari = Noto_Sans_Devanagari({
+  variable: "--font-deva",
+  subsets: ["devanagari"],
+  weight: ["400", "600"],
+  display: "swap",
+  preload: false,
+});
+
 export const viewport: Viewport = {
-  themeColor: "#2D4A3E",
+  themeColor: "#FBF8F1",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,54 +41,37 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.title,
-    template: "%s | Shivie's Healing & Counselling — Dr. Shivie Gupta",
+    default:
+      "Phone Counselling in Hindi & English — Dr. Shivie Gupta | Shivie's Healing & Counselling",
+    template: "%s | Shivie's Healing & Counselling",
   },
   description: siteConfig.description,
   keywords: [
     "Shivie's Healing & Counselling",
-    "Shivie's Healing & Counselling",
+    "शिविज़ हीलिंग एंड काउंसलिंग",
     "शिवीज़ हीलिंग एंड काउंसलिंग",
     "Voice counselling India",
     "Dr. Shivie Gupta",
     "Audio phone counselling",
     "Individual counselling phone call",
-    "Couple counselling Agra",
+    "Couple counselling India",
     "Relationship counselling phone call",
     "Family guidance India",
-    "Reiki healing Agra",
-    "Confidential voice therapy"
+    "Distance Reiki healing India",
+    "Tarot card reading India",
+    "Confidential voice therapy",
   ],
   authors: [{ name: siteConfig.practitionerName, url: siteConfig.url }],
   creator: siteConfig.brandName,
   openGraph: {
     type: "website",
+    siteName: "Shivie's Healing & Counselling",
     locale: "en_IN",
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: "Shivie's Healing & Counselling — Dr. Shivie Gupta",
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.title,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
+    alternateLocale: ["hi_IN"],
   },
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: siteConfig.url,
   },
 };
 
@@ -93,9 +84,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${jakarta.variable} scroll-smooth antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${devanagari.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1F2924] selection:bg-[#2D4A3E] selection:text-white pb-20 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-background text-foreground selection:bg-sage-tint selection:text-sage-deep pb-20 md:pb-0">
         <LanguageProvider>
           <ComprehensiveJsonLd />
           <Navbar />

@@ -8,6 +8,7 @@ export interface AssistantResponse {
     | "family"
     | "individual"
     | "reiki"
+    | "tarot"
     | "pricing_format"
     | "off_topic";
   suggestedAction?: {
@@ -60,11 +61,17 @@ const COUPLE_PATTERNS = [
   /(रिश्तों|शादी|पति|पत्नी)/,
 ];
 
-// 6. Optional Reiki & Biofield Inquiries
+// 5b. Tarot Card Reading Inquiries (checked before Reiki)
+const TAROT_PATTERNS = [
+  /\b(tarot|taro|card\s*reading|cards?\s*padh|bhavishya|future\s*reading)\b/i,
+  /(टैरो|टैरोट|कार्ड\s*रीडिंग)/,
+];
+
+// 6. Distance Reiki & Biofield Inquiries
 const REIKI_PATTERNS = [
-  /\b(reiki|energy|biofield|chakra|healing|vibration|relaxation|somatic|stillness|body|usui)\b/i,
+  /\b(reiki|energy|biofield|chakra|healing|vibration|relaxation|somatic|stillness|body|usui|distance|remote|21\s*days?|door\s*se)\b/i,
   /\b(urja|dhyan|shakti|spiritual\s*healing|body\s*tight|somatic\s*grounding)\b/i,
-  /(रेकी|ऊर्जा|ध्यान)/,
+  /(रेकी|ऊर्जा|ध्यान|दूरस्थ|डिस्टेंस)/,
 ];
 
 // 7. Pricing, Timing & Contact Inquiries
@@ -125,7 +132,7 @@ Please take a gentle breath and reach out to one of these free helplines right n
 
 Whatever brought you here today, please take your time. There is no rush to explain everything or make immediate decisions. 
 
-Dr. Shivie Gupta has spent over **35 years** listening with deep patience from Dayalbagh, Agra. All consultations happen strictly over telephone or WhatsApp voice calls, so you never have to be on camera or step outside your comfort zone.
+Dr. Shivie Gupta has spent over **35 years** listening with deep patience. All consultations happen strictly over telephone or WhatsApp voice calls, so you never have to be on camera or step outside your comfort zone.
 
 *What has been sitting on your heart or mind lately?*
 
@@ -213,17 +220,39 @@ Whether you choose to speak together or start with individual clarity first, sup
     };
   }
 
-  // 6. OPTIONAL REIKI HEALING
+  // 5b. TAROT CARD READING
+  if (TAROT_PATTERNS.some((pattern) => pattern.test(text))) {
+    return {
+      matchedIntent: "tarot",
+      reply: isHi
+        ? `टैरो कार्ड रीडिंग डॉ. शिवी गुप्ता स्वयं करती हैं। इसका शुल्क अनुरोध पर बताया जाता है।\n\nबुकिंग के लिए आप फ़ोन या WhatsApp पर **+91 96345 12156** पर संपर्क कर सकते हैं, या [सेशन अनुरोध](/connect?service=tarot) भर सकते हैं।`
+        : `**Tarot Card Reading** is offered by Dr. Shivie Gupta herself, as a reflective guidance conversation over phone. The fee is shared on request.
+
+To book, call or WhatsApp **+91 96345 12156**, or send a note on [Request a Voice Session](/connect?service=tarot).
+
+*Is there a particular question or area of life you would like the reading to focus on?*`,
+      suggestedAction: {
+        label: isHi ? "टैरो के लिए अनुरोध करें" : "Request Tarot Reading",
+        href: "/connect?service=tarot",
+      },
+      secondaryAction: {
+        label: "Call / WhatsApp (+91 96345 12156)",
+        href: "tel:+919634512156",
+      },
+    };
+  }
+
+  // 6. DISTANCE REIKI HEALING
   if (REIKI_PATTERNS.some((pattern) => pattern.test(text))) {
     return {
       matchedIntent: "reiki",
       reply: `Sometimes stress doesn't just sit in the mind—it settles into the physical body as tightness in the chest, a clenched jaw, or restless nights where calm feels out of reach.
 
-**Usui Reiki Biofield Balancing** is offered by Dr. Shivie Gupta strictly as an optional, contemplative complement for clients who seek somatic relaxation and energetic stillness. It is a peaceful, meditative practice to help your nervous system gently reset.
+**Distance Reiki** is offered by Dr. Shivie Gupta remotely only, as a 21-day package at ₹2,100, with 10 minutes of Reiki each day. It is a peaceful, meditative practice to help your nervous system gently reset.
 
 *Where do you feel the tension settling in your body most right now?*
 
-Please note that Reiki is entirely optional and never required alongside counselling. You are welcome to learn more on [Services & Pricing](/services) or inquire quietly on [Request a Voice Session](/connect) if this resonance calls to you.`,
+You are welcome to learn more on [Services & Pricing](/services) or inquire quietly on [Request a Voice Session](/connect) if this resonance calls to you.`,
       suggestedAction: {
         label: "Learn About Reiki",
         href: "/services#services-list",
@@ -245,10 +274,11 @@ Please note that Reiki is entirely optional and never required alongside counsel
 - **Individual Voice Counselling:** ₹1,200 (50 mins) — personal stress, clarity, life transitions
 - **Couple & Relationship Counselling:** ₹1,800 (60 mins) — marital harmony, communication repair
 - **Family Counselling:** ₹2,200 (60 mins) — household understanding and parenting support
-- **Optional Reiki Relaxation:** ₹1,000 (45 mins) — somatic stillness and energetic balance
+- **Distance Reiki:** ₹2,100 (21-day package, 10 min/day) — remote energetic relaxation
+- **Tarot Card Reading:** fee on request
 
 **Consultation Hours:**
-Monday to Saturday, 10:00 AM – 7:00 PM IST via private phone or WhatsApp voice call.
+Monday to Saturday, 1:00 PM – 6:00 PM IST via private phone or WhatsApp voice call.
 
 *Would you like to take your time reading through our [Client Guide](/guide), or is there a particular day or time of day when your space feels quietest?*
 

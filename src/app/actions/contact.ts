@@ -10,8 +10,43 @@ export interface ContactFormState {
     phone?: string[];
     email?: string[];
     serviceType?: string[];
+    preferredTime?: string[];
     message?: string[];
   };
+}
+
+const ALLOWED_TIMES = [
+  "1 PM - 3 PM",
+  "3 PM - 4:30 PM",
+  "4:30 PM - 6 PM",
+  "Flexible / As Available",
+  // Legacy values (accepted for old clients/data, no longer offered)
+  "Morning (10 AM - 1 PM)",
+  "Afternoon (1 PM - 4 PM)",
+  "Evening (4 PM - 7 PM)",
+  "Anytime during calling hours",
+];
+
+const ALLOWED_SERVICES = [
+  "Individual Counselling (Voice Call)",
+  "Couple Counselling (Voice Call)",
+  "Family Counselling (Voice Call)",
+  "Reiki Healing (Optional)",
+  "Tarot Card Reading",
+  "General Consultation Question",
+];
+
+const SERVICE_ADDON_SUFFIXES = [
+  " + Optional Reiki Add-on",
+  " + Distance Reiki Package (21 days)",
+];
+
+function isAllowedService(value: string): boolean {
+  const base =
+    SERVICE_ADDON_SUFFIXES.find((suffix) => value.endsWith(suffix)) !== undefined
+      ? value.slice(0, value.lastIndexOf(" + "))
+      : value;
+  return ALLOWED_SERVICES.includes(base);
 }
 
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
@@ -34,7 +69,7 @@ export async function submitContactInquiry(
   const phone = formData.get("phone")?.toString().trim();
   const email = formData.get("email")?.toString().trim();
   const serviceType = formData.get("serviceType")?.toString().trim() || "Individual Counselling (Voice Call)";
-  const preferredTime = formData.get("preferredTime")?.toString().trim() || "Anytime during calling hours";
+  const preferredTime = formData.get("preferredTime")?.toString().trim() || "Flexible / As Available";
   const message = formData.get("message")?.toString().trim() || "";
 
   // Rate limiting check
@@ -55,8 +90,17 @@ export async function submitContactInquiry(
     errors.name = ["Please share your name or how you would like to be addressed."];
   }
 
-  if (!phone || phone.length < 8) {
-    errors.phone = ["Please provide a valid phone number for audio call scheduling."];
+  const phoneDigits = (phone ?? "").replace(/\D/g, "");
+  if (!/^(?:91)?[6-9]\d{9}$/.test(phoneDigits) || ![10, 12].includes(phoneDigits.length)) {
+    errors.phone = ["Please enter a valid 10-digit Indian mobile number."];
+  }
+
+  if (!isAllowedService(serviceType)) {
+    errors.serviceType = ["Please choose a service from the list."];
+  }
+
+  if (!ALLOWED_TIMES.includes(preferredTime)) {
+    errors.preferredTime = ["Please choose a call time from the list."];
   }
 
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

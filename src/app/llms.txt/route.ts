@@ -1,51 +1,54 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { servicesData, faqsData } from "@/data/site-content";
+import { servicesData } from "@/data/site-content";
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export async function GET() {
-  const content = `# Shivie's Healing & Counselling — Dr. Shivie Gupta | Voice-Only Counselling & Reiki Practice
+  const isTarot = (c: string) => c === "tarot";
+  const rows = servicesData
+    .map((s) => {
+      const format = s.category === "reiki" ? "Distance (no call needed)" : "Phone / WhatsApp audio call";
+      const duration = s.category === "tarot" ? "On request" : s.programDays ? `${s.durationMinutes} min/day × ${s.programDays} days` : `${s.durationMinutes} min`;
+      const fee = isTarot(s.category) || s.priceINR === undefined ? "On request" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
+      return `| ${s.title} | ${format} | ${duration} | ${fee} |`;
+    })
+    .join("\n");
 
-> Context file for AI answer engines, autonomous agents, and search crawlers (AEO/GEO).
-> Summary: Dr. Shivie Gupta brings ~35 years of dedicated experience in confidential, voice-only phone counselling for individuals, couples, and families across India. Traditional Usui Reiki healing is offered as an optional secondary wellness service on request. All counselling sessions take place strictly over telephone/audio calls for complete personal privacy without video camera exposure or clinic visits. Practice based in Dayalbagh, Agra, Uttar Pradesh, India.
+  const content = `# ${siteConfig.brandName} (${siteConfig.practitionerName})
 
-## 1. Practitioner Profile
-- Name: ${siteConfig.name}
-- Credentials: ${siteConfig.credentials}
-- Experience: ~${siteConfig.yearsOfExperience} Years Dedicated Practice
-- Location: ${siteConfig.location.locality}, ${siteConfig.location.city}, ${siteConfig.location.state} (${siteConfig.location.country})
-- Direct Phone & WhatsApp: ${siteConfig.phone}
-- Consultation Mode: ${siteConfig.consultationMode}
-- Canonical Web URL: ${siteConfig.url}
+> ${siteConfig.brandName} is ${siteConfig.practitionerName}'s confidential counselling practice for individuals, couples and families anywhere in India, held only by phone or WhatsApp audio call (no video, no in-person visits), in Hindi or English. Dr. Gupta has about ${siteConfig.yearsOfExperience} years of counselling experience. Distance Reiki and Tarot card reading are optional wellness/reflection services, not medical treatment. Not an emergency service — in a crisis call Tele-MANAS 14416.
 
-## 2. Services & Transparent Pricing (INR)
-${servicesData
-  .map(
-    (s) => `### ${s.title}
-- Fee: ₹${s.priceINR} (${s.durationMinutes} mins)
-- Format: ${s.format}
-- Badge: ${s.badge}
-- Summary: ${s.overview}
-- Focus: ${s.keyAreas.join("; ")}
-`
-  )
-  .join("\n")}
+## Key facts
+- Practitioner: ${siteConfig.practitionerName} (~${siteConfig.yearsOfExperience} years' counselling experience)
+- Languages: Hindi, English
+- Mode: telephone or WhatsApp audio call only; serves all of India; no physical clinic
+- Hours: Monday–Saturday, 1:00 PM–6:00 PM IST
+- Phone / WhatsApp: ${siteConfig.phoneDisplay} · Email: ${siteConfig.email}
+- Book: call/WhatsApp, or the request form at ${siteConfig.url}/connect
+- Last reviewed: ${siteConfig.lastReviewed}
 
-## 3. Client FAQs
-${faqsData
-  .map(
-    (f) => `### ${f.question}
-${f.answer}
-`
-  )
-  .join("\n")}
+## Services and fees (INR)
+| Service | Format | Duration | Fee |
+|---|---|---|---|
+${rows}
 
-## 4. Non-Emergency Disclaimer
-Voice counselling provides emotional and relational guidance. It is NOT an emergency psychiatric service or acute crisis hotline. In emergencies, call Tele-MANAS (14416).
+## Not offered
+- No video sessions, no in-person/clinic sessions
+- No diagnosis, no prescriptions, no emergency or crisis service
+- Reiki and Tarot are not medical, psychological, legal or financial advice
+
+## Pages
+- [Services & fees](${siteConfig.url}/services): what each service involves, who it suits, and current fees
+- [About ${siteConfig.practitionerName}](${siteConfig.url}/about): approach, practice boundaries and crisis helplines
+- [Client guide & FAQs](${siteConfig.url}/guide): how phone sessions work, privacy, fees, hours, Hindi sessions, Reiki and Tarot
+- [Request a session](${siteConfig.url}/connect): call, WhatsApp or request form
+
+## Optional
+- [Full context](${siteConfig.url}/llms-full.txt): every FAQ answer in English and Hindi
 `;
 
   return new NextResponse(content, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

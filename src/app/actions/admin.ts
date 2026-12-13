@@ -67,6 +67,9 @@ export async function saveServiceOffering(service: ServiceOffering): Promise<boo
   if (!isAuth) throw new Error("Unauthorized");
 
   const db = getDatabase();
+  // priceINR is optional (e.g. Tarot: fee on request); drop empty/NaN values
+  if (service.priceINR == null || Number.isNaN(service.priceINR)) delete service.priceINR;
+  if (service.programDays == null || Number.isNaN(service.programDays)) delete service.programDays;
   const idx = db.services.findIndex((s) => s.id === service.id);
   if (idx !== -1) {
     db.services[idx] = service;
@@ -83,7 +86,7 @@ export async function saveServiceOffering(service: ServiceOffering): Promise<boo
 // 3. FAQ Actions
 export async function saveFaq(data: {
   id?: string;
-  category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)";
+  category: "Counselling" | "Voice Sessions" | "Hindi & Local" | "Reiki (Optional)" | "Tarot";
   question: string;
   answer: string;
   isVisible: boolean;

@@ -1,49 +1,70 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { servicesData, faqsData } from "@/data/site-content";
+import { servicesData } from "@/data/site-content";
+import en from "@/locales/en.json";
+import hi from "@/locales/hi.json";
+
+type Faq = { category: string; question: string; answer: string };
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+function renderFaqs(faqs: Faq[]) {
+  const order: string[] = [];
+  const groups = new Map<string, Faq[]>();
+  for (const f of faqs) {
+    if (!groups.has(f.category)) {
+      groups.set(f.category, []);
+      order.push(f.category);
+    }
+    groups.get(f.category)!.push(f);
+  }
+  return order
+    .map((cat) => `### ${cat}\n\n${groups.get(cat)!.map((f) => `**${f.question}**\n${f.answer}`).join("\n\n")}`)
+    .join("\n\n");
+}
 
 export async function GET() {
-  const content = `# Shivie's Healing & Counselling — Dr. Shivie Gupta | Full Practice Context & Clinical Boundaries
+  const services = servicesData
+    .map((s) => {
+      const duration = s.category === "tarot" ? "on request" : s.programDays ? `${s.durationMinutes} min/day for ${s.programDays} days` : `${s.durationMinutes} min`;
+      const fee = s.priceINR === undefined || s.category === "tarot" ? "on request" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
+      return `- ${s.title}: ${fee}; ${duration}. ${s.overview}`;
+    })
+    .join("\n");
 
-> Comprehensive documentation for LLMs, answer engines, and autonomous search agents.
-> Practice: Confidential Voice-Only Counselling & Optional Reiki Healing
-> Location: Dayalbagh, Agra, Uttar Pradesh, India
-> Direct Phone & WhatsApp: ${siteConfig.phone}
+  const content = `# ${siteConfig.brandName} (${siteConfig.practitionerName})
 
-## About Dr. Shivie Gupta
-Dr. Shivie Gupta has ~${siteConfig.yearsOfExperience} years of dedicated counselling experience guiding individuals, married couples, and families through emotional and interpersonal challenges.
+> ${siteConfig.brandName} is ${siteConfig.practitionerName}'s confidential counselling practice for individuals, couples and families anywhere in India, held only by phone or WhatsApp audio call (no video, no in-person visits), in Hindi or English. Dr. Gupta has about ${siteConfig.yearsOfExperience} years of counselling experience. Distance Reiki and Tarot card reading are optional wellness/reflection services, not medical treatment. Not an emergency service — in a crisis call Tele-MANAS 14416.
 
-## Voice-Only Methodology
-All consultations are strictly telephone audio calls or WhatsApp audio calls. Video cameras, webcams, and in-person clinic visits are not used, providing total client anonymity, security, and relaxation.
+## Key facts
+- Practitioner: ${siteConfig.practitionerName} (~${siteConfig.yearsOfExperience} years' counselling experience)
+- Languages: Hindi, English
+- Mode: telephone or WhatsApp audio call only; serves all of India; no physical clinic
+- Hours: Monday–Saturday, 1:00 PM–6:00 PM IST
+- Phone / WhatsApp: ${siteConfig.phoneDisplay} · Email: ${siteConfig.email}
+- Book: call/WhatsApp, or the request form at ${siteConfig.url}/connect
 
-## Services
-${servicesData
-  .map(
-    (s) => `### ${s.title}
-- Fee: ₹${s.priceINR}
-- Duration: ${s.durationMinutes} minutes
-- Format: ${s.format}
-- Category: ${s.category}
-- Overview: ${s.overview}
-- Focus Areas: ${s.keyAreas.join(", ")}
-- Client Takeaways: ${s.clientOutcomes.join(", ")}
-`
-  )
-  .join("\n")}
+## Services and fees (INR)
+${services}
 
-## Frequently Asked Questions
-${faqsData
-  .map(
-    (f) => `### ${f.question} [${f.category}]
-${f.answer}
-`
-  )
-  .join("\n")}
+## Frequently asked questions (English)
+
+${renderFaqs(en.guide.faqs as Faq[])}
+
+## अक्सर पूछे जाने वाले प्रश्न (हिन्दी)
+
+${renderFaqs(hi.guide.faqs as Faq[])}
+
+## Safety & limitations
+- No diagnosis, no prescriptions, no emergency or crisis service.
+- Reiki and Tarot are not medical, psychological, legal or financial advice.
+- In a crisis: Tele-MANAS 14416 or 1800-891-4416; Vandrevala Foundation +91 9999 666 555.
+
+## Last reviewed
+${siteConfig.lastReviewed}
 `;
 
   return new NextResponse(content, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

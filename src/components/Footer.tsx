@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { MapPin, Mail, PhoneCall, Clock, MessageCircle } from "lucide-react";
+import { Mail, PhoneCall, Clock, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/analytics";
 
@@ -10,50 +10,53 @@ export function Footer() {
   const { lang, t } = useLanguage();
 
   return (
-    <footer className="bg-[#1E332A] text-[#F2EDE4] pt-16 pb-12 border-t border-[#2D4A3E]">
+    <footer className="bg-mint text-foreground pt-16 pb-12 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#2D4A3E]/70">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-border">
           {/* Brand Col */}
           <div className="space-y-4 md:col-span-1">
             <div>
-              <h3 className="font-serif text-2xl font-bold text-white leading-tight">
+              <p className="font-serif text-2xl font-bold text-heading leading-tight">
                 <span>{t.footer.brandTitle}</span>
-              </h3>
-              <span className="text-xs font-medium text-[#C5A059] block mt-0.5">
+              </p>
+              <span className="text-xs font-medium text-gold-deep block mt-0.5">
                 {t.footer.brandPractitioner}
               </span>
             </div>
-            <p className="text-xs text-[#FAF8F5]/80 leading-relaxed">
+            <p className="text-xs text-muted leading-relaxed">
               {t.footer.desc}
             </p>
-            <div className="pt-1 text-xs text-[#C5A059] font-medium">
+            <p lang="hi" className="text-xs text-muted leading-relaxed">
+              शिविज़ हीलिंग एंड काउंसलिंग — हिन्दी व अंग्रेज़ी में फ़ोन काउंसलिंग, डिस्टेंस रेकी व टैरो • डॉ. शिवी गुप्ता
+            </p>
+            <div className="pt-1 text-xs text-gold-deep font-medium">
               {t.footer.audioBadge}
             </div>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-[#C5A059]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-deep">
               {t.footer.navTitle}
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-sage transition-colors">
                   {t.footer.navHome}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-sage transition-colors">
                   {t.footer.navAbout}
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-sage transition-colors">
                   {t.footer.navServices}
                 </Link>
               </li>
               <li>
-                <Link href="/guide" className="hover:text-white transition-colors">
+                <Link href="/guide" className="hover:text-sage transition-colors">
                   {t.footer.navFaqs}
                 </Link>
               </li>
@@ -63,7 +66,7 @@ export function Footer() {
                   data-umami-event="session_cta_click"
                   data-umami-event-channel="form"
                   data-umami-event-lang={lang}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-sage transition-colors"
                 >
                   {t.footer.navConnect}
                 </Link>
@@ -73,10 +76,10 @@ export function Footer() {
 
           {/* Practice Principles */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-[#C5A059]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-deep">
               {t.footer.offeringsTitle}
-            </h4>
-            <ul className="space-y-2 text-xs text-[#FAF8F5]/80">
+            </p>
+            <ul className="space-y-2 text-xs text-muted">
               <li>{t.footer.offering1}</li>
               <li>{t.footer.offering2}</li>
               <li>{t.footer.offering3}</li>
@@ -87,24 +90,24 @@ export function Footer() {
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-[#C5A059]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-deep">
               {t.footer.contactTitle}
-            </h4>
-            <div className="space-y-2.5 text-xs text-[#FAF8F5]/80">
+            </p>
+            <div className="space-y-2.5 text-xs text-muted">
               <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-[#C5A059] shrink-0" />
+                <PhoneCall className="w-4 h-4 text-accent-icon shrink-0" />
                 <a
                   href={`tel:${siteConfig.phone}`}
                   data-umami-event="session_cta_click"
                   data-umami-event-channel="call"
                   data-umami-event-lang={lang}
-                  className="hover:text-white font-medium text-sm"
+                  className="hover:text-sage font-medium text-sm"
                 >
                   {siteConfig.phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                <MessageCircle className="w-4 h-4 text-ring shrink-0" />
                 <a
                   href={getWhatsAppUrl(lang)}
                   target="_blank"
@@ -112,22 +115,18 @@ export function Footer() {
                   data-umami-event="session_cta_click"
                   data-umami-event-channel="whatsapp"
                   data-umami-event-lang={lang}
-                  className="hover:text-white underline"
+                  className="hover:text-sage underline"
                 >
                   {t.footer.whatsappLink}
                 </a>
               </div>
               <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#B86B4B] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-accent-icon shrink-0 mt-0.5" />
                 <span>{t.footer.hours}</span>
               </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#B86B4B] shrink-0 mt-0.5" />
-                <span>{t.footer.location}</span>
-              </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">
+                <Mail className="w-4 h-4 text-accent-icon shrink-0" />
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-sage transition-colors">
                   {siteConfig.email}
                 </a>
               </div>
@@ -136,11 +135,11 @@ export function Footer() {
         </div>
 
         {/* Disclaimer & Bottom Bar */}
-        <div className="pt-8 text-center md:flex md:justify-between items-center text-xs text-[#FAF8F5]/60 space-y-4 md:space-y-0">
+        <div className="pt-8 text-center md:flex md:justify-between items-center text-xs text-muted space-y-4 md:space-y-0">
           <p className="max-w-2xl text-left">
-            <span className="font-semibold text-[#FAF8F5]/80">{t.footer.emergencyStrong}</span>{" "}
+            <span className="font-semibold text-heading">{t.footer.emergencyStrong}</span>{" "}
             {t.footer.emergencyTextBefore}
-            <a href="tel:14416" className="underline hover:text-white font-medium">
+            <a href="tel:14416" className="underline hover:text-sage font-medium">
               14416
             </a>
             {t.footer.emergencyTextAfter}
