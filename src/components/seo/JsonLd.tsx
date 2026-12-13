@@ -14,6 +14,7 @@ const openingHours = {
 export function ComprehensiveJsonLd() {
   const orgId = `${siteConfig.url}/#organization`;
   const personId = `${siteConfig.url}/#practitioner`;
+  const tarotPersonId = `${siteConfig.url}/#tarot-reader`;
   const logoUrl = `${siteConfig.url}${siteConfig.logo}`;
 
   const offerFor = (svc: (typeof servicesData)[number]) => ({
@@ -77,9 +78,9 @@ export function ComprehensiveJsonLd() {
         "@id": personId,
         name: siteConfig.practitionerName,
         honorificPrefix: "Dr.",
-        jobTitle: "Founder, Counsellor, Distance Reiki Practitioner & Tarot Reader",
+        jobTitle: "Founder, Counsellor & Distance Reiki Practitioner",
         worksFor: { "@id": orgId },
-        description: `Founder of Shivie's Healing & Counselling with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus distance Reiki and Tarot card readings across India.`,
+        description: `Founder of Shivie's Healing & Counselling with ~${siteConfig.yearsOfExperience} years of experience offering voice-only counselling for individuals, couples, and families, plus distance Reiki across India.`,
         url: siteConfig.url,
         image: logoUrl,
         telephone: siteConfig.phone,
@@ -91,10 +92,21 @@ export function ComprehensiveJsonLd() {
           "Family & Intergenerational Counselling",
           "Stress & Anxiety Support",
           "Distance Reiki",
-          "Tarot Card Reading",
         ],
         areaServed: { "@type": "Country", name: siteConfig.location.country },
         ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
+      },
+
+      // 3b. Tarot reader (separate practitioner with her own contact number)
+      {
+        "@type": "Person",
+        "@id": tarotPersonId,
+        name: siteConfig.tarot.practitionerName,
+        jobTitle: "Tarot Reader",
+        worksFor: { "@id": orgId },
+        telephone: siteConfig.tarot.phone,
+        knowsLanguage: ["hi", "en"],
+        knowsAbout: ["Tarot Card Reading"],
       },
 
       // 4. Services
@@ -105,7 +117,7 @@ export function ComprehensiveJsonLd() {
         name: svc.title,
         serviceType: svc.category === "counselling" ? "Counselling" : svc.category === "reiki" ? "Distance Reiki" : "Tarot card reading",
         description: svc.overview,
-        provider: { "@id": orgId },
+        provider: { "@id": svc.category === "tarot" ? tarotPersonId : orgId },
         areaServed: { "@type": "Country", name: siteConfig.location.country },
         inLanguage: ["hi", "en"],
         offers: {

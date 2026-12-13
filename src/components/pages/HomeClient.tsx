@@ -187,7 +187,7 @@ export function HomeClient() {
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href={getWhatsAppUrl(lang, lang === "hi" ? "नमस्ते डॉ. शिवी गुप्ता जी, मैं टैरो कार्ड रीडिंग के बारे में जानकारी लेना चाहता/चाहती हूँ।" : "Hello Dr. Shivie Gupta, I would like to enquire about a Tarot Card Reading session.")}
+                href={`${siteConfig.tarot.whatsappUrl}?text=${encodeURIComponent(lang === "hi" ? "नमस्ते अर्पिता जी, मैं टैरो कार्ड रीडिंग के बारे में जानकारी लेना चाहता/चाहती हूँ।" : "Hello Arpita, I would like to enquire about a Tarot Card Reading session.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-deep hover:underline"

@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         reply:
-          "Namaste. Dr. Shivie Gupta offers confidential phone counselling for Individual (₹1,200), Couple (₹1,800), and Family (₹2,200) guidance, plus distance Reiki (₹2,100 / 21-day package) and Tarot card readings. You may also call or WhatsApp directly at **+91 96345 12156**.",
+          "Namaste. Dr. Shivie Gupta offers confidential phone counselling for Individual (₹1,200), Couple (₹1,800), and Family (₹2,200) guidance, plus distance Reiki (₹2,100 / 21-day package) and (with Arpita Gupta, on +91 95750 04555) Tarot card readings. You may also call or WhatsApp directly at **+91 96345 12156**.",
         matchedIntent: "greeting",
       },
       { status: 200 }

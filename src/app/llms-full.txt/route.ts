@@ -26,8 +26,8 @@ function renderFaqs(faqs: Faq[]) {
 export async function GET() {
   const services = servicesData
     .map((s) => {
-      const duration = s.category === "tarot" ? "on request" : s.programDays ? `${s.durationMinutes} min/day for ${s.programDays} days` : `${s.durationMinutes} min`;
-      const fee = s.priceINR === undefined || s.category === "tarot" ? "on request" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
+      const duration = s.category === "tarot" ? "duration agreed at booking" : s.programDays ? `${s.durationMinutes} min/day for ${s.programDays} days` : `${s.durationMinutes} min`;
+      const fee = s.priceINR === undefined || s.category === "tarot" ? "shared before booking" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
       return `- ${s.title}: ${fee}; ${duration}. ${s.overview}`;
     })
     .join("\n");

@@ -43,7 +43,7 @@
     "offeringsTitle": "How much does phone counselling cost?",
     "offeringsSubtitle": "All sessions take place strictly over audio/phone call. No webcam requirements, clinic travel, or waiting rooms.",
     "reikiCalloutTitle": "Distance Reiki & Tarot Card Reading",
-    "reikiCalloutDesc": "Distance (remote) Reiki by Dr. Shivie Gupta — 21-day package ₹2,100 (10 minutes per day). Tarot Card Reading also available — fee shared before booking.",
+    "reikiCalloutDesc": "Distance (remote) Reiki by Dr. Shivie Gupta — 21-day package ₹2,100 (10 minutes per day). Tarot Card Reading with Arpita Gupta also available — fee shared before booking.",
     "reikiCalloutLink": "View all service details",
     "reikiCalloutTarotCta": "WhatsApp for Tarot",
     "journeyEyebrow": "Client Journey",
@@ -86,12 +86,12 @@
     "familyDialogue": "Family Dialogue",
     "optionalSecondary": "Optional Secondary",
     "tarot": {
-      "badge": "With Dr. Shivie Gupta",
+      "badge": "With Arpita Gupta",
       "meta": "Voice / Audio Call • Fee shared before booking",
       "title": "Tarot Card Reading",
-      "practitioner": "Conducted by Dr. Shivie Gupta",
-      "desc": "Reflective guidance on the questions on your mind through intuitive Tarot Card Reading by Dr. Shivie Gupta. Fee shared before booking.",
-      "phoneDisplay": "+91 96345 12156",
+      "practitioner": "Conducted by Arpita Gupta",
+      "desc": "Reflective guidance on the questions on your mind through intuitive Tarot Card Reading by Arpita Gupta. Fee shared before booking.",
+      "phoneDisplay": "+91 95750 04555",
       "whatsappCta": "WhatsApp for Tarot",
       "callCta": "Call for Tarot"
     },
@@ -188,7 +188,7 @@
         "title": "Tarot Card Reading",
         "price": "Fee shared before booking",
         "unit": "",
-        "desc": "Tarot Card Reading by Dr. Shivie Gupta over phone — reflective guidance on the questions on your mind.",
+        "desc": "Tarot Card Reading by Arpita Gupta over phone — reflective guidance on the questions on your mind. Call or WhatsApp +91 95750 04555 to book.",
         "clarification": "Tarot Card Reading is for guidance and self-reflection; it is not a substitute for medical, legal, or financial advice.",
         "cta": "Inquire about Tarot"
       }
@@ -217,7 +217,7 @@
     "title": "About Shivie's Healing & Counselling — Dr. Shivie Gupta",
     "p1": "With approximately 35 years of dedicated counselling experience, Dr. Shivie Gupta has walked alongside many individuals, couples, and families navigating emotional turmoil, relational strain, life transitions, and self-doubt.",
     "p2": "Her counselling approach is anchored in deep, patient active listening and confidential guidance. Recognizing that facing a therapist in a formal clinic or over high-stress video calls can heighten vulnerability and self-consciousness, Dr. Gupta conducts all counselling sessions exclusively via telephone/voice call—allowing clients to speak from their personal sanctuary in total safety and comfort, in either Hindi or English.",
-    "p3": "Alongside counselling, Dr. Gupta also offers Distance (remote) Reiki — a 21-day package — and Tarot Card Reading for clients who wish to cultivate calm and clarity alongside their emotional journey.",
+    "p3": "Alongside counselling, Dr. Gupta offers Distance (remote) Reiki — a 21-day package — for clients who wish to cultivate calm and clarity alongside their emotional journey. Tarot Card Reading is offered separately by Arpita Gupta.",
     "ctaServices": "View Services & Pricing",
     "ctaCall": "Call Practice Line",
     "ctaGuide": "Read client FAQs",
@@ -312,8 +312,8 @@
       },
       {
         "category": "Tarot",
-        "question": "What is a Tarot card reading with Dr. Shivie Gupta?",
-        "answer": "A Tarot reading uses a deck of symbolic cards as prompts to reflect on a question about relationships, career or a life decision. Dr. Shivie Gupta does readings personally over a phone call, in Hindi or English. The fee is shared before you book: call or WhatsApp +91 96345 12156. Tarot is for guidance and self-reflection. It does not guarantee outcomes and is not medical, legal or financial advice."
+        "question": "What is a Tarot card reading, and who does it?",
+        "answer": "A Tarot reading uses a deck of symbolic cards as prompts to reflect on a question about relationships, career or a life decision. Tarot readings are done by Arpita Gupta over a phone call, in Hindi or English. The fee is shared before you book: call or WhatsApp +91 95750 04555. Tarot is for guidance and self-reflection. It does not guarantee outcomes and is not medical, legal or financial advice."
       },
       {
         "category": "Voice Sessions",
@@ -398,7 +398,7 @@
     "emailLabel": "Email address (optional)",
     "emailPlaceholder": "Only if you prefer written confirmations",
     "birthSectionTitle": "Birth details (optional)",
-    "birthSectionHint": "Helpful for Tarot readings or if you'd like them considered in your session. Shared only with Dr. Shivie Gupta.",
+    "birthSectionHint": "Helpful for Tarot readings or if you'd like them considered in your session. Shared only with the practitioner you book with.",
     "dobLabel": "Date of birth",
     "tobLabel": "Time of birth",
     "tobHint": "Approximate is fine; leave blank if unknown.",
@@ -635,7 +635,7 @@
   "footer": {
     "brandTitle": "Shivie's Healing & Counselling",
     "brandPractitioner": "by Dr. Shivie Gupta (~35 Yrs Exp)",
-    "desc": "Shivie's Healing & Counselling: Confidential voice-only counselling for individuals, couples, and families across India, with Distance Reiki and Tarot Card Reading by Dr. Shivie Gupta (~35 years of dedicated practice).",
+    "desc": "Shivie's Healing & Counselling: Confidential voice-only counselling for individuals, couples, and families across India, with Distance Reiki by Dr. Shivie Gupta (~35 years of dedicated practice) and Tarot Card Reading by Arpita Gupta.",
     "audioBadge": "Distance Reiki, Tarot Card Reading & Counselling • Audio Calls Only • Complete Privacy",
     "navTitle": "Practice Navigation",
     "navHome": "Home",

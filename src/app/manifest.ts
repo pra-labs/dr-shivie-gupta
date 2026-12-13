@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Shivie's Healing & Counselling — Dr. Shivie Gupta | Voice-Only Counselling & Reiki",
     short_name: "Shivie's Healing & Counselling",
     description:
-      "Shivie's Healing & Counselling: Confidential voice-only counselling, distance Reiki healing and Tarot card readings by Dr. Shivie Gupta (~35 years experience).",
+      "Shivie's Healing & Counselling: Confidential voice-only counselling, distance Reiki healing by Dr. Shivie Gupta (~35 years experience), and Tarot card readings by Arpita Gupta.",
     start_url: "/",
     display: "standalone",
     background_color: "#FBF8F1",

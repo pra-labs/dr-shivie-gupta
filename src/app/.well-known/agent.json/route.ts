@@ -25,7 +25,7 @@ export async function GET() {
       url: `${siteConfig.url}/services#${s.slug}`,
       duration:
         s.category === "tarot"
-          ? "On request"
+          ? "Shared before booking"
           : s.programDays
             ? `${s.programDays} days × ${s.durationMinutes} mins (distance)`
             : `${s.durationMinutes} mins`,

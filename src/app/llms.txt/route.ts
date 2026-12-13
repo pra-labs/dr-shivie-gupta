@@ -9,8 +9,8 @@ export async function GET() {
   const rows = servicesData
     .map((s) => {
       const format = s.category === "reiki" ? "Distance (no call needed)" : "Phone / WhatsApp audio call";
-      const duration = s.category === "tarot" ? "On request" : s.programDays ? `${s.durationMinutes} min/day × ${s.programDays} days` : `${s.durationMinutes} min`;
-      const fee = isTarot(s.category) || s.priceINR === undefined ? "On request" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
+      const duration = s.category === "tarot" ? "Agreed at booking" : s.programDays ? `${s.durationMinutes} min/day × ${s.programDays} days` : `${s.durationMinutes} min`;
+      const fee = isTarot(s.category) || s.priceINR === undefined ? "Shared before booking" : s.programDays ? `${inr(s.priceINR)} (package)` : inr(s.priceINR);
       return `| ${s.title} | ${format} | ${duration} | ${fee} |`;
     })
     .join("\n");

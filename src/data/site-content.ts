@@ -137,13 +137,13 @@ export const servicesData: ServiceOffering[] = [
     title: "Tarot Card Reading",
     slug: "tarot-card-reading",
     category: "tarot",
-    tagline: "Intuitive Tarot guidance from Dr. Shivie Gupta for clarity at life's crossroads.",
+    tagline: "Intuitive Tarot guidance from Arpita Gupta for clarity at life's crossroads.",
     // Duration is on request; do not display it. Field retained because the type requires it.
     durationMinutes: 30,
     format: "Voice / Phone Call Only",
     badge: "Optional Secondary Service",
     overview:
-      "Tarot card readings offered personally by Dr. Shivie Gupta over a phone call, for reflection and guidance on relationships, career, and life decisions. Fee is on request; call or WhatsApp +91 96345 12156 to book.",
+      "Tarot card readings offered by Arpita Gupta over a phone call, for reflection and guidance on relationships, career, and life decisions. Fee is shared before booking; call or WhatsApp +91 95750 04555 to book.",
     keyAreas: [
       "Reflection on relationships, family, and career decisions",
       "Reflective guidance for life transitions and crossroads",
@@ -205,7 +205,7 @@ export const faqsData: FAQ[] = [
     category: "Counselling",
     question: "What are the session charges and how do I schedule an appointment?",
     answer:
-      "Counselling ₹1,200–₹2,200 (Individual ₹1,200, Couple ₹1,800, Family ₹2,200); distance Reiki 21-day package ₹2,100; Tarot fee on request. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 96345 12156.",
+      "Counselling ₹1,200–₹2,200 (Individual ₹1,200, Couple ₹1,800, Family ₹2,200); distance Reiki 21-day package ₹2,100; Tarot fee shared before booking. You can request a session using the online inquiry form or connect directly via call or WhatsApp at +91 96345 12156.",
   },
   {
     category: "Reiki (Optional)",
@@ -217,7 +217,7 @@ export const faqsData: FAQ[] = [
     category: "Tarot",
     question: "Do you offer Tarot card readings, and what is the fee?",
     answer:
-      "Yes. Dr. Shivie Gupta personally offers Tarot card readings over a phone call. The fee is shared on request; please call or WhatsApp +91 96345 12156 to book or ask.",
+      "Yes. Tarot card readings are offered by Arpita Gupta over a phone call. The fee is shared before booking; please call or WhatsApp +91 95750 04555 to book or ask.",
   },
   {
     category: "Counselling",

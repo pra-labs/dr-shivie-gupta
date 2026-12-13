@@ -290,7 +290,7 @@ export function ServicesClient() {
             </div>
           </div>
 
-          {/* 5. Tarot Card Reading (Dr. Shivie Gupta) */}
+          {/* 5. Tarot Card Reading (Arpita Gupta) */}
           <div id="tarot-card-reading" className="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-cream border border-border shadow-sm space-y-5 flex flex-col justify-between md:col-span-2">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -323,6 +323,15 @@ export function ServicesClient() {
                 </p>
               </div>
             </div>
+
+            <p className="text-xs text-muted">
+              {lang === "hi" ? "टैरो रीडिंग" : "Tarot readings by"}{" "}
+              <strong className="text-heading">{lang === "hi" ? siteConfig.tarot.practitionerNameHi : siteConfig.tarot.practitionerName}</strong>
+              {lang === "hi" ? " द्वारा" : ""} ·{" "}
+              <a href={`tel:${siteConfig.tarot.phone}`} className="font-semibold text-sage underline underline-offset-2">{siteConfig.tarot.phoneDisplay}</a>
+              {" · "}
+              <a href={siteConfig.tarot.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sage underline underline-offset-2">WhatsApp</a>
+            </p>
 
             <div className="pt-4">
               <Link

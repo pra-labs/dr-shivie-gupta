@@ -10,6 +10,14 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shiviehealing.com",
   ogImage: "/images/og-image.png",
   logo: "/images/logo.jpg",
+  /** Tarot Card Reading is done by a different practitioner with her own number */
+  tarot: {
+    practitionerName: "Arpita Gupta",
+    practitionerNameHi: "अर्पिता गुप्ता",
+    phone: "+919575004555",
+    phoneDisplay: "+91 95750 04555",
+    whatsappUrl: "https://wa.me/919575004555",
+  },
   phone: "+919634512156",
   phoneDisplay: "+91 96345 12156",
   whatsappUrl:

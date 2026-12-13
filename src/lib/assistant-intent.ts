@@ -237,10 +237,10 @@ Whether you choose to speak together or start with individual clarity first, sup
     return {
       matchedIntent: "tarot",
       reply: isHi
-        ? `टैरो कार्ड रीडिंग डॉ. शिवी गुप्ता स्वयं करती हैं। इसका शुल्क बुकिंग से पहले बता दिया जाता है।\n\nबुकिंग के लिए आप फ़ोन या WhatsApp पर **+91 96345 12156** पर संपर्क कर सकते हैं, या [सेशन अनुरोध](/connect?service=tarot) भर सकते हैं।`
-        : `**Tarot Card Reading** is offered by Dr. Shivie Gupta herself, as a reflective guidance conversation over phone. The fee is shared before you book.
+        ? `टैरो कार्ड रीडिंग अर्पिता गुप्ता करती हैं। इसका शुल्क बुकिंग से पहले बता दिया जाता है।\n\nबुकिंग के लिए आप फ़ोन या WhatsApp पर **+91 95750 04555** पर संपर्क कर सकते हैं, या [सेशन अनुरोध](/connect?service=tarot) भर सकते हैं।`
+        : `**Tarot Card Reading** is offered by Arpita Gupta, as a reflective guidance conversation over phone. The fee is shared before you book.
 
-To book, call or WhatsApp **+91 96345 12156**, or send a note on [Request a Voice Session](/connect?service=tarot).
+To book, call or WhatsApp **+91 95750 04555**, or send a note on [Request a Voice Session](/connect?service=tarot).
 
 *Is there a particular question or area of life you would like the reading to focus on?*`,
       suggestedAction: {
@@ -248,8 +248,8 @@ To book, call or WhatsApp **+91 96345 12156**, or send a note on [Request a Voic
         href: "/connect?service=tarot",
       },
       secondaryAction: {
-        label: "Call / WhatsApp (+91 96345 12156)",
-        href: "tel:+919634512156",
+        label: isHi ? "अर्पिता जी को कॉल करें (+91 95750 04555)" : "Call Arpita (+91 95750 04555)",
+        href: "tel:+919575004555",
       },
     };
   }
