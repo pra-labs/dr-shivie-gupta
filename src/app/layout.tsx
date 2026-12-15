@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
@@ -38,6 +39,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
+
+// Umami website ID, set at build time. Unset = no analytics script is loaded.
+const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -88,6 +92,13 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable} ${devanagari.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-background text-foreground selection:bg-sage-tint selection:text-sage-deep pb-20 md:pb-0">
+        {UMAMI_WEBSITE_ID ? (
+          <Script
+            src="https://analytics.pralabs.dev/script.js"
+            data-website-id={UMAMI_WEBSITE_ID}
+            strategy="afterInteractive"
+          />
+        ) : null}
         <LanguageProvider>
           <ScrollToTop />
           <ComprehensiveJsonLd />

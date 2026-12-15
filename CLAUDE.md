@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Marketing and booking site for "Shivie's Healing & Counselling" (Dr. Shivie Gupta): phone-only counselling, distance Reiki, Tarot. Next.js 16 (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4. Deployed on Vercel from `main` (the Vercel Git integration deploys every push; there is no CI workflow). Read `AGENTS.md` first: this Next.js version has breaking changes, so check `node_modules/next/dist/docs/` before using an API from memory.
+Marketing and booking site for "Shivie's Healing & Counselling" (Dr. Shivie Gupta): phone-only counselling, distance Reiki, Tarot. Next.js 16 (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4. Production runs on the self-hosted OCI ARM host (`oci-pralabs-arm`): `drshivie-web.service` on `:3004` behind Caddy, serving `shiviehealing.com`. Deploys are manual (build, copy the standalone output, restart the service); there is no CI workflow. Read `AGENTS.md` first: this Next.js version has breaking changes, so check `node_modules/next/dist/docs/` before using an API from memory.
 
 ## Commands
 
@@ -23,7 +23,7 @@ There is no test suite. Verify UI changes in a browser (Playwright against `next
 
 **Pages are thin server wrappers.** `src/app/<route>/page.tsx` sets metadata, canonicals and JSON-LD, then renders a client component from `src/components/pages/*Client.tsx` that reads `useLanguage()`. Sitewide JSON-LD is in `components/seo/JsonLd.tsx`, per-page schema (`BreadcrumbJsonLd`, `FaqJsonLd`) in `PageJsonLd.tsx`; FAQPage schema belongs on `/guide` only. `src/config/site.ts` is the single source for URL, phone, email, hours-related constants and `lastReviewed`; `NEXT_PUBLIC_SITE_URL` overrides the URL. `src/data/site-content.ts` (`servicesData`, `faqsData`) feeds `llms.txt`, `llms-full.txt` and the admin view, so facts that appear in both locales and in those files (prices, hours, phone) must be updated in all three places.
 
-**Booking flow.** `ContactForm.tsx` (and `BookingBottomSheet.tsx`) post to the server action in `src/app/actions/contact.ts`: honeypot, in-memory 1-minute-per-visitor rate limit, strict phone regex, and `ALLOWED_SERVICES` / `ALLOWED_TIMES` / `ALLOWED_CALL_LANGUAGES` allowlists. Adding a form option means updating the locale options, the allowlist, and `SessionInquiry` in `src/lib/storage.ts`. Inquiries persist to `data/app-store.json` (gitignored, local file; not durable on Vercel). `/connect?service=combo-reiki|combo-tarot` and other `service` params are resolved in `ContactForm.tsx`.
+**Booking flow.** `ContactForm.tsx` (and `BookingBottomSheet.tsx`) post to the server action in `src/app/actions/contact.ts`: honeypot, in-memory 1-minute-per-visitor rate limit, strict phone regex, and `ALLOWED_SERVICES` / `ALLOWED_TIMES` / `ALLOWED_CALL_LANGUAGES` allowlists. Adding a form option means updating the locale options, the allowlist, and `SessionInquiry` in `src/lib/storage.ts`. Inquiries persist to `data/app-store.json` (gitignored, local file on the host). `/connect?service=combo-reiki|combo-tarot` and other `service` params are resolved in `ContactForm.tsx`.
 
 **Admin.** Disabled unless configured: `src/lib/auth.ts` only allows its default secret in `NODE_ENV=development` and otherwise fails closed without `ADMIN_PASSWORD`. `src/middleware.ts` serves admin only on the `ADMIN_SUBDOMAIN` host (direct `/admin` only in development or with `ADMIN_ALLOW_DIRECT_PATH`); login has an in-memory rate limit in `actions/admin.ts`; `src/instrumentation.ts` logs startup warnings for missing env. See `.env.example`.
 
@@ -38,4 +38,4 @@ Tokens are CSS variables in `src/app/globals.css` (`:root` `--c-*`) mapped to Ta
 - Phone `+91 96345 12156`; hours Monday to Saturday, 1:00 to 6:00 PM IST; no street address or city (Dayalbagh/Agra was removed deliberately).
 - Reiki is distance-only: ₹2,100 for 21 days, 10 min daily. Tarot has no published fee, so write "shared before booking" and never invent a price.
 - Hindi brand spelling is "शिविज़"; the person's name stays "डॉ. शिवी गुप्ता". Avoid medical or outcome claims.
-- Domain is moving to `shiviehealing.com` (`contact@shiviehealing.com`); until it is attached in Vercel, canonicals point at an address that does not resolve yet.
+- Domain is `shiviehealing.com` (`contact@shiviehealing.com`), pointed at the OCI host; canonicals use it.
