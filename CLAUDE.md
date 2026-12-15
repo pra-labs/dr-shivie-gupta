@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Marketing and booking site for "Shivie's Healing & Counselling" (Dr. Shivie Gupta): phone-only counselling, distance Reiki, Tarot. Next.js 16 (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4. Production runs on the self-hosted OCI ARM host (`oci-pralabs-arm`): `drshivie-web.service` on `:3004` behind Caddy, serving `shiviehealing.com`. Deploys are manual (build, copy the standalone output, restart the service); there is no CI workflow. Read `AGENTS.md` first: this Next.js version has breaking changes, so check `node_modules/next/dist/docs/` before using an API from memory.
+Marketing and booking site for "Shivie's Healing & Counselling" (Dr. Shivie Gupta): phone-only counselling, distance Reiki, Tarot. Next.js 16 (App Router, Turbopack, `cacheComponents`), React 19, Tailwind 4. Production runs on the self-hosted OCI ARM host (`oci-pralabs-arm`): `drshivie-web.service` on `:3004` behind Caddy, serving `shiviehealing.com`. Every push to `main` deploys via `.github/workflows/deploy-oci.yml` (build, rsync the standalone output, restart `drshivie-web.service`, smoke-check `https://shiviehealing.com`). The rsync excludes `data/app-store.json*`, which holds live booking data on the host. Read `AGENTS.md` first: this Next.js version has breaking changes, so check `node_modules/next/dist/docs/` before using an API from memory.
 
 ## Commands
 

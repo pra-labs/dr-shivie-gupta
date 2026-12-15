@@ -1,0 +1,74 @@
+name: Deploy to OCI VM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-oci-prod
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js standalone bundle
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NODE_ENV: production
+          NEXT_PUBLIC_SITE_URL: https://shiviehealing.com
+        run: npm run build
+
+      - name: Prepare standalone runtime bundle
+        run: |
+          mkdir -p .next/standalone/.next/static
+          cp -r .next/static/* .next/standalone/.next/static/
+          cp -r public .next/standalone/
+
+      - name: Configure SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.OCI_SSH_KEY }}
+
+      - name: Add Oracle VM Host Key to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.OCI_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy standalone bundle via rsync
+        run: |
+          rsync -az --delete \
+            --exclude '.env' \
+            --exclude '.env.local' \
+            --exclude 'data/app-store.json*' \
+            .next/standalone/ \
+            ${{ secrets.OCI_USER }}@${{ secrets.OCI_HOST }}:${{ secrets.OCI_APP_DIR }}/
+
+      - name: Restart drshivie-web service
+        run: |
+          ssh ${{ secrets.OCI_USER }}@${{ secrets.OCI_HOST }} "sudo systemctl restart drshivie-web.service"
+
+      - name: Smoke check live production endpoint
+        run: |
+          echo "Waiting 5 seconds for service warm-up..."
+          sleep 5
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" -I https://shiviehealing.com)
+          echo "Endpoint https://shiviehealing.com returned HTTP $STATUS_CODE"
+          if [ "$STATUS_CODE" != "200" ]; then
+            echo "Smoke test failed: expected 200, got $STATUS_CODE"
+            exit 1
+          fi
+          echo "Deployment verified successfully!"
