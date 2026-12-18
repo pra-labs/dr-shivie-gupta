@@ -19,14 +19,48 @@ function dash(
   };
 }
 
+// Preset-library ids -> implemented motifs. Unlisted ids fall through to the hash-variant default.
+const MOTIF_ALIASES: Record<string, string> = {
+  'breath-waves': 'rippling-pond',
+  'boundary-shield': 'protective-shield',
+  'lotus-bloom': 'blooming-lotus',
+  'chakra-lotus': 'blooming-lotus',
+  'unwinding-spiral': 'spiral-calm',
+  'open-hands': 'hands-cradle',
+  'wave-horizon': 'anchored-boat',
+  'two-orbits': 'orbiting-moons',
+  'saturn-rings': 'orbiting-moons',
+  'heart-pulse': 'sound-wave',
+  'cracked-vessel': 'unraveling-knot',
+  'compass-rose': 'compass-needle',
+  'root-tree': 'growing-vine',
+  'sunburst-arch': 'rising-sun',
+  'balance-scales': 'balance-scale',
+  'feather-calm': 'feather-float',
+  'swan-feather': 'feather-float',
+  'peacock-feather': 'feather-float',
+  'aura-rings': 'interlocking-rings',
+  'chakra-column': 'staircase-ascent',
+  'bow-arrow': 'key-unlock',
+  'trident-moon': 'lighthouse-beam',
+  'lotus-flame': 'lantern-glow',
+  'tarot-arch': 'open-window',
+  'lightning-arch': 'prism-light',
+  'star-compass': 'neural-network',
+  'eclipse-ring': 'breathing-circle',
+};
+
 export const MotifRenderer: React.FC<{
   id: MotifId;
   palette: Palette;
   frame: number;
   beatFrame: number;
-}> = ({ id, palette, frame, beatFrame }) => {
+  /** Per-beat idle-phase offset (frames) so repeated motifs don't move in lockstep. */
+  phase?: number;
+}> = ({ id: rawId, palette, frame, beatFrame, phase = 0 }) => {
+  const id = MOTIF_ALIASES[rawId] ?? rawId;
   const p = drawProgress(beatFrame, 34);
-  const idle = frame * 0.04;
+  const idle = (frame + phase) * 0.04;
   const floatY = Math.sin(idle) * 6;
   const breathe = 1 + Math.sin(idle * 0.85) * 0.05;
 
@@ -360,6 +394,24 @@ export const MotifRenderer: React.FC<{
               <g>
                 <path d="M120 76 C96 66, 66 68, 48 80 V172 C66 160, 96 158, 120 168 C144 158, 174 160, 192 172 V80 C174 68, 144 66, 120 76 Z" {...strokeBase} stroke={palette.accent} strokeWidth={4} {...dash(460, p)} />
                 <line x1={120} y1={76} x2={120} y2={168} {...strokeBase} stroke={palette.secondary} strokeWidth={3} {...dash(95, p)} />
+              </g>
+            );
+
+          case 'crescent-moon':
+            return (
+              <g transform={`rotate(${Math.sin(idle * 0.8) * 4} 120 120)`}>
+                <path d="M150 52 A70 70 0 1 0 150 188 A56 56 0 1 1 150 52 Z" {...strokeBase} stroke={palette.accent} strokeWidth={4} {...dash(560, p)} />
+                <circle cx={176} cy={84 + Math.sin(idle) * 3} r={6} fill={palette.highlight} opacity={p} />
+                <circle cx={196} cy={132} r={4} fill={palette.secondary} opacity={p * 0.8} />
+              </g>
+            );
+
+          case 'third-eye':
+            return (
+              <g>
+                <path d="M36 120 Q120 48 204 120 Q120 192 36 120 Z" {...strokeBase} stroke={palette.accent} strokeWidth={4} {...dash(420, p)} />
+                <circle cx={120} cy={120} r={28} {...strokeBase} stroke={palette.secondary} strokeWidth={3.5} {...dash(180, p)} />
+                <circle cx={120} cy={120} r={9 * breathe} fill={palette.highlight} opacity={p} />
               </g>
             );
 

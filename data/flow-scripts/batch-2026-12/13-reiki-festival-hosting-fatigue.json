@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki for Festival Hosting Fatigue",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "मेहमानी की थकान",
+  "bottomPill": "अपना समय",
+  "scenePrompts": [
+    "an Indian woman in a busy festive kitchen preparing sweets, lots of dishes, steam, warm marigold decor, slightly tired",
+    "a lively living room full of relatives and decorations, a woman in the background looking drained, painterly",
+    "a woman slipping into a quiet corner with a stool near a window, festive lights outside, a moment of rest",
+    "a woman with closed eyes and hands in her lap, a glowing diya beside her, warm calm light",
+    "a peaceful woman smiling gently, golden ribbons of light around her, festive lanterns softly blurred behind"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अपने लिए समय क",
+      "narration": "मेहमानों और तैयारियों के बीच अपने लिए समय कब मिले?",
+      "captions": [
+        {
+          "text": "अपने लिए समय कब",
+          "highlightWords": [
+            "समय"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अपना ख़याल आख़",
+      "narration": "त्योहार में हम सबका ख़याल रखते हैं, और अपना ख़याल सबसे आख़िर में आता है।",
+      "captions": [
+        {
+          "text": "अपना ख़याल आख़िर में",
+          "highlightWords": [
+            "ख़याल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दो मिनट रसोई स",
+      "narration": "दो मिनट रसोई से हटकर बैठें, आँखें बंद करें और साँस देखें। रेकी आराम का तरीका है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "दो मिनट रसोई से दूर",
+          "highlightWords": [
+            "दो मिनट"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "topic": "Daily Stress Relief",
+  "pillar": "counselling",
+  "totalDurationSec": 34,
+  "topPill": "रोज़ का तनाव",
+  "bottomPill": "मन का सुकून",
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 5,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "थका हुआ मन",
+      "narration": "रोज़ का तनाव आपको भीतर से थका रहा है? सब कुछ संभाल लेते हैं, पर मन की बात कोई नहीं सुनता।",
+      "captions": [
+        { "text": "रोज़ का तनाव", "highlightWords": ["तनाव"] },
+        { "text": "मन की बात कोई नहीं सुनता", "highlightWords": ["मन"] }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 5,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "चुपचाप बेचैनी",
+      "narration": "जब हम अपनी बात किसी से कह नहीं पाते, तो बेचैनी चुपचाप बढ़ती जाती है। नींद हल्की हो जाती है, और छोटी बातें भी भारी लगने लगती हैं। यह कमज़ोरी नहीं है, यह मन का थक जाना है।",
+      "captions": [
+        { "text": "बेचैनी चुपचाप बढ़ती है", "highlightWords": ["बेचैनी"] },
+        { "text": "यह कमज़ोरी नहीं है", "highlightWords": ["कमज़ोरी"] }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 24,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पाँच मिनट",
+      "narration": "आज शाम पाँच मिनट सिर्फ़ अपने लिए निकालें। एक गहरी साँस लें, और जो मन में चल रहा है, उसे बिना किसी जजमेंट के लिख लें या किसी भरोसेमंद को सुनाएँ। बोझ बाँटते ही मन हल्का होने लगता है।",
+      "captions": [
+        { "text": "पाँच मिनट अपने लिए", "highlightWords": ["पाँच मिनट"] },
+        { "text": "बोझ बाँटते ही मन हल्का", "highlightWords": ["हल्का"] }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 24,
+      "endSec": 34,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "संपर्क करें",
+      "narration": "डॉ. शिवी गुप्ता के साथ गोपनीय वॉइस काउंसलिंग, व्यक्तिगत, कपल या फैमिली के लिए, और ज़रूरत हो तो रेकी भी। shiviehealing.com पर जाएँ या +91 96345 12156 पर संपर्क करें। मानसिक सहारे के लिए Tele-MANAS 14416 भी उपलब्ध है।",
+      "captions": [
+        { "text": "गोपनीय वॉइस काउंसलिंग", "highlightWords": ["गोपनीय"] },
+        { "text": "संपर्क करें", "highlightWords": ["संपर्क"] }
+      ]
+    }
+  ]
+}

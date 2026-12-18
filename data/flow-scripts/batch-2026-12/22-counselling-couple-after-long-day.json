@@ -1,0 +1,84 @@
+{
+  "topic": "Couples After a Long Day",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "कपल कम्युनिकेशन",
+  "bottomPill": "थका हुआ दिन",
+  "scenePrompts": [
+    "medium shot of an Indian couple just inside their apartment door after a long day, both tired with slumped shoulders, they fill most of the frame, warm hallway light, painterly",
+    "a couple sitting apart on a sofa, each looking away, dusty teal and terracotta, painterly",
+    "medium shot of a man holding a glass of water by the window while a woman stands on the other side of the room, both large in the frame, a quiet pause, painterly warm light",
+    "a couple sitting side by side on the sofa, one speaking gently while the other listens, warm lamp light",
+    "a couple smiling and holding hands, golden ribbons of light around them, cozy evening room"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "थकान में झगड़ा",
+      "narration": "थके हुए घर लौटने पर बात झगड़े में क्यों बदल जाती है?",
+      "captions": [
+        {
+          "text": "थकान में झगड़ा",
+          "highlightWords": [
+            "झगड़ा"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "सुनने से पहले ",
+      "narration": "थकान में हम सुनने से पहले जवाब देने लगते हैं। इसलिए छोटी बात भी बड़ी लगती है।",
+      "captions": [
+        {
+          "text": "सुनने से पहले जवाब",
+          "highlightWords": [
+            "सुनने"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दस मिनट का विर",
+      "narration": "घर लौटकर दस मिनट का विराम लें, फिर कहें, मुझे तुमसे बात करनी है, जब तुम तैयार हो।",
+      "captions": [
+        {
+          "text": "दस मिनट का विराम",
+          "highlightWords": [
+            "विराम"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

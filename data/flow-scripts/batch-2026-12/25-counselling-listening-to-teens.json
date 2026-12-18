@@ -1,0 +1,84 @@
+{
+  "topic": "Listening to Your Teenager",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "किशोर बच्चे",
+  "bottomPill": "पहले सुनें",
+  "scenePrompts": [
+    "an Indian teenager sitting silently at a dinner table with headphones around his neck, parents talking, warm home",
+    "a mother giving advice with a pointing finger while her teenage daughter looks away, painterly warm room",
+    "a father sitting beside his teenage son on a balcony step, listening quietly, evening light",
+    "a mother and daughter on a sofa, the daughter opening up with a small smile, cups of tea, cozy",
+    "a family sharing a quiet laugh in the kitchen, golden ribbons of light around them, warm home"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "बच्चे चुप क्यो",
+      "narration": "किशोर बच्चे बात करना क्यों बंद कर देते हैं?",
+      "captions": [
+        {
+          "text": "बच्चे चुप क्यों",
+          "highlightWords": [
+            "चुप"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "हर बात पर सलाह",
+      "narration": "जब हर बात पर सलाह मिलती है, तो वे खुलकर बोलना छोड़ देते हैं। सुना जाना ज़रूरी है।",
+      "captions": [
+        {
+          "text": "हर बात पर सलाह",
+          "highlightWords": [
+            "सलाह"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "बिना टोके सुने",
+      "narration": "आज बच्चे की बात बिना टोके पूरी सुनें, और पूछें, तुम्हें कैसा लगा?",
+      "captions": [
+        {
+          "text": "बिना टोके सुनें",
+          "highlightWords": [
+            "सुनें"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

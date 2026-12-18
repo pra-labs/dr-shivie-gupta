@@ -1,0 +1,84 @@
+{
+  "topic": "Overthinking at Night: A Three-Step Pause",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "रात की सोच",
+  "bottomPill": "तीन कदम",
+  "scenePrompts": [
+    "an Indian woman sitting awake in a dark living room at midnight hugging her knees, thought bubbles of swirling lines around her, teal and amber",
+    "medium close-up of an Indian woman sitting by a night window with her chin on her hand, moonlight on her face, worried and awake, her face and shoulders fill the frame, painterly, teal and amber",
+    "a notebook and pen on a bedside table, a hand writing worries on paper by a small lamp, warm light",
+    "a woman closing her notebook and exhaling slowly with relief, soft lamp light, cozy bedroom",
+    "a woman asleep with a peaceful face, gentle ribbons of golden light drifting above her, calm night scene"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पुरानी बातें घ",
+      "narration": "रात होते ही पुरानी बातें दिमाग़ में क्यों घूमती हैं?",
+      "captions": [
+        {
+          "text": "पुरानी बातें घूमती हैं",
+          "highlightWords": [
+            "घूमती"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अधूरे सवाल",
+      "narration": "दिन के शोर के बाद मन को जगह मिलती है, और वह अधूरे सवाल सामने रख देता है।",
+      "captions": [
+        {
+          "text": "अधूरे सवाल",
+          "highlightWords": [
+            "अधूरे"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "काग़ज़ पर लिख ",
+      "narration": "चिंताएँ काग़ज़ पर लिख दें, कहें कि इन्हें कल सुबह देखा जाएगा, और चार लंबी साँसें लें।",
+      "captions": [
+        {
+          "text": "काग़ज़ पर लिख दें",
+          "highlightWords": [
+            "लिख"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

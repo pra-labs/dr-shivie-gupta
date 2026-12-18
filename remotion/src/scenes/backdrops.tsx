@@ -15,15 +15,53 @@ const fullCover: React.CSSProperties = {
   pointerEvents: 'none',
 };
 
+const IMPLEMENTED_BACKDROPS = [
+  'organic-blobs',
+  'radial-glow',
+  'grain-mist',
+  'horizon-waves',
+  'floating-particles',
+  'concentric-ripples',
+  'editorial-grid',
+  'diagonal-wash',
+  'aurora-drift',
+  'botanical-shadow',
+  'warm-vignette',
+  'minimal-horizon',
+];
+
+// Preset-library ids -> implemented renderers.
+const BACKDROP_ALIASES: Record<string, string> = {
+  'warm-linen': 'grain-mist',
+  'sage-mist': 'botanical-shadow',
+  'dusk-gradient': 'diagonal-wash',
+  'midnight-velvet': 'floating-particles',
+  'rose-glow': 'radial-glow',
+  'auric-violet': 'aurora-drift',
+  'terracotta-earth': 'minimal-horizon',
+  'ocean-depth': 'horizon-waves',
+  'sacred-saffron': 'concentric-ripples',
+  'crimson-ember': 'warm-vignette',
+};
+
+export function resolveBackdropId(id: string): string {
+  if (IMPLEMENTED_BACKDROPS.includes(id)) return id;
+  if (BACKDROP_ALIASES[id]) return BACKDROP_ALIASES[id];
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return IMPLEMENTED_BACKDROPS[h % IMPLEMENTED_BACKDROPS.length];
+}
+
 export const BackdropRenderer: React.FC<{
   id: BackdropId;
   palette: Palette;
   frame: number;
   seed: number;
-}> = ({ id, palette, frame, seed }) => {
+}> = ({ id, palette, frame, seed: rawSeed }) => {
   const t = frame * 0.025;
+  const seed = rawSeed % 997; // keep sin() arguments well-conditioned for 32-bit hashes
 
-  switch (id) {
+  switch (resolveBackdropId(id)) {
     case 'organic-blobs': {
       const dx1 = Math.sin(t + seed) * 35;
       const dy1 = Math.cos(t * 0.8 + seed) * 28;
@@ -62,7 +100,8 @@ export const BackdropRenderer: React.FC<{
       );
     }
 
-    case 'grain-mist': {
+    case 'grain-mist':
+    default: {
       const shiftX = Math.sin(t * 0.6 + seed) * 24;
       const shiftY = Math.cos(t * 0.5 + seed) * 24;
       return (

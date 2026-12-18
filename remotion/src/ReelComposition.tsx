@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -9,11 +9,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { SceneRenderer } from './components/Scenes';
 import { OverlayUI } from './components/OverlayUI';
 import { LayoutRenderer } from './scenes/layouts';
-import { resolveBeatRecipe } from './scenes/resolver';
-import type { LayoutGrammar, Pillar } from './scenes/types';
+import { hashString, resolveBeatRecipe } from './scenes/resolver';
+import { PALETTE_IDS } from './scenes/palettes';
+import type { CharacterRole } from './components/Characters';
+import type { LayoutGrammar, Pillar, SceneRecipe } from './scenes/types';
 
 export interface CaptionFrame {
   beatId: string;
@@ -38,6 +39,7 @@ export interface BeatSpec {
 
 export interface ReelSpec {
   topic: string;
+  pillar?: string;
   totalDurationSec: number;
   topPill: string;
   bottomPill: string;
@@ -94,86 +96,145 @@ const getBeatTransitionStyle = (
   }
 };
 
-export const ReelComposition: React.FC<ReelCompositionProps> = ({ spec, timestamps, runId }) => {
+const PILLARS: Pillar[] = ['counselling', 'numerology', 'reiki', 'tarot', 'astrology', 'mythology'];
+
+const toPillar = (value?: string): Pillar =>
+  (PILLARS.find((p) => p === (value || '').toLowerCase()) ?? 'counselling') as Pillar;
+
+const defaultTransitionFor = (type: BeatSpec['type']) => (type === 'story' ? 'slide_pan' : 'smooth_fade');
+
+interface BeatPlan {
+  beat: BeatSpec;
+  index: number;
+  from: number;
+  duration: number;
+  recipe: SceneRecipe;
+}
+
+/** One beat: mounted in its own <Sequence>, so useCurrentFrame() is beat-local (draw-on/pop replay each beat). */
+const BeatScene: React.FC<{
+  plan: BeatPlan;
+  seed: number;
+  topic: string;
+}> = ({ plan, seed, topic }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { beat, recipe, index, duration } = plan;
+  const transitionStyle = getBeatTransitionStyle(
+    beat.transitionType ?? defaultTransitionFor(beat.type),
+    frame,
+    fps
+  );
+  return (
+    <AbsoluteFill style={transitionStyle}>
+      <LayoutRenderer
+        recipe={recipe}
+        headline={beat.calloutPill || topic}
+        narration={beat.narration}
+        seed={seed}
+        beatIndex={index}
+        beatFrames={duration}
+        characterRole={(beat.characterRole ?? 'none') as CharacterRole}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const ReelComposition: React.FC<ReelCompositionProps> = ({ spec, timestamps, runId }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
   const currentSec = frame / fps;
 
-  const activeBeat =
-    spec.beats.find((b) => currentSec >= b.startSec && currentSec < b.endSec) ||
-    spec.beats[spec.beats.length - 1];
+  const beats = useMemo(
+    () => [...spec.beats].sort((a, b) => a.startSec - b.startSec),
+    [spec.beats]
+  );
+  const pillar = toPillar(spec.pillar);
+  const topic = spec.topic || '';
+  const seed = useMemo(
+    () => hashString(`${runId || 'default'}|${topic}|${beats.map((b) => b.narration).join('|')}`),
+    [runId, topic, beats]
+  );
 
+  // Resolve every beat's recipe once (never repeats the previous layout/palette, never replayed per frame).
+  const plans = useMemo<BeatPlan[]>(() => {
+    const usedPresetIds: string[] = [];
+    const usedLayouts: LayoutGrammar[] = [];
+    let prevPalette = '';
+    const out: BeatPlan[] = [];
+    for (let index = 0; index < beats.length; index++) {
+      const beat = beats[index];
+      const base = resolveBeatRecipe({
+        sceneType: beat.sceneType || (beat as unknown as { scene?: string }).scene || 'hook',
+        pillar,
+        topic,
+        beatIndex: index,
+        runId: runId || 'default',
+        usedPresetIds,
+        usedLayouts,
+        prevLayout: usedLayouts[usedLayouts.length - 1],
+        seed,
+      });
+      let paletteId = (base.paletteId || base.palette) as string;
+      if (paletteId.replace(/-/g, '_') === prevPalette) {
+        const ids = PALETTE_IDS.filter((id) => id !== prevPalette);
+        paletteId = ids[(seed + index) % ids.length];
+      }
+      prevPalette = paletteId.replace(/-/g, '_');
+      const recipe: SceneRecipe = { ...base, paletteId, palette: paletteId };
+      usedPresetIds.push(recipe.id);
+      usedLayouts.push(recipe.layout);
+
+      const from = index === 0 ? 0 : Math.floor(beat.startSec * fps);
+      const next = beats[index + 1];
+      const end = next ? Math.floor(next.startSec * fps) : durationInFrames;
+      out.push({ beat, index, from, duration: Math.max(1, end - from), recipe });
+    }
+    return out;
+  }, [beats, pillar, topic, runId, seed, fps, durationInFrames]);
+
+  const activePlan =
+    [...plans].reverse().find((p) => frame >= p.from) ?? plans[0] ?? null;
+  const activeBeat = activePlan?.beat;
+  const beatFrame = activePlan ? Math.max(0, frame - activePlan.from) : frame;
+  const isCta = activeBeat?.type === 'cta';
+  // Layouts that print the headline in-stage must not repeat it as the lower-third callout.
+  const calloutInStage =
+    activePlan?.recipe.layout === 'editorial-typography' || activePlan?.recipe.layout === 'quote-card';
+
+  // Active caption, lingering ~8 frames after its end so it fades instead of flickering.
+  const FADE_TAIL = 8;
   const activeCaption =
-    timestamps.captions.find((c) => currentSec >= c.startSec && currentSec < c.endSec) || null;
-
-  const beatStartFrame = Math.floor((activeBeat?.startSec || 0) * fps);
-  const showBottomPill = activeBeat?.type === 'cta';
-
-  const beatFrame = Math.max(0, frame - beatStartFrame);
+    timestamps.captions.find((c) => currentSec >= c.startSec && currentSec < c.endSec) ||
+    timestamps.captions.find(
+      (c) => currentSec >= c.endSec && frame - Math.floor(c.endSec * fps) < FADE_TAIL
+    ) ||
+    null;
   const captionFrame = activeCaption
     ? Math.max(0, frame - Math.floor(activeCaption.startSec * fps))
     : 0;
-  const dynamicSceneType =
-    activeBeat?.sceneType || (activeBeat as unknown as { scene?: string })?.scene || 'reiki_lotus';
-  const defaultRole = 'none';
-  const defaultFlow =
-    activeBeat?.type === 'hook'
-      ? 'hook_open'
-      : activeBeat?.type === 'story'
-        ? 'scroll_pan'
-        : activeBeat?.type === 'examples'
-          ? 'insight_focus'
-          : 'calm_close';
-  const defaultTransition = activeBeat?.type === 'story' ? 'slide_pan' : 'smooth_fade';
-  const activeTransition = activeBeat?.transitionType ?? defaultTransition;
-  const transitionStyle = getBeatTransitionStyle(activeTransition, beatFrame, fps);
-
-  const rawIdx = spec.beats.findIndex((b) => currentSec >= b.startSec && currentSec < b.endSec);
-  const beatIndex = rawIdx >= 0 ? rawIdx : Math.max(0, spec.beats.length - 1);
-  const usedPresetIds: string[] = [];
-  const usedLayouts: LayoutGrammar[] = [];
-  let resolvedRecipe = resolveBeatRecipe({
-    sceneType: dynamicSceneType,
-    pillar: ((spec as unknown as { pillar?: string }).pillar || 'counselling') as Pillar,
-    topic: spec.topic || '',
-    beatIndex: 0,
-    runId: runId || 'default',
-    usedPresetIds,
-    usedLayouts,
-  });
-  for (let i = 0; i <= beatIndex; i++) {
-    const b = spec.beats[i];
-    resolvedRecipe = resolveBeatRecipe({
-      sceneType: b?.sceneType || dynamicSceneType,
-      pillar: ((spec as unknown as { pillar?: string }).pillar || 'counselling') as Pillar,
-      topic: spec.topic || '',
-      beatIndex: i,
-      runId: runId || 'default',
-      usedPresetIds,
-      usedLayouts,
-    });
-    usedPresetIds.push(resolvedRecipe.id);
-    usedLayouts.push(resolvedRecipe.layout);
-  }
+  const captionRemaining = activeCaption ? Math.floor(activeCaption.endSec * fps) - frame : undefined;
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1A143B' }}>
-      <AbsoluteFill style={transitionStyle}>
-        <LayoutRenderer
-          recipe={resolvedRecipe}
-          headline={activeBeat?.calloutPill || spec.topic}
-        />
-      </AbsoluteFill>
+      {plans.map((plan) => (
+        <Sequence key={`beat-${plan.index}`} from={plan.from} durationInFrames={plan.duration} layout="none">
+          <AbsoluteFill>
+            <BeatScene plan={plan} seed={seed} topic={topic} />
+          </AbsoluteFill>
+        </Sequence>
+      ))}
 
       <OverlayUI
         topic={spec.topPill || ''}
-        bottomPill={showBottomPill ? spec.bottomPill || undefined : undefined}
-        callout={activeBeat?.calloutPill || ''}
+        bottomPill={isCta ? spec.bottomPill || undefined : undefined}
+        callout={calloutInStage ? '' : activeBeat?.calloutPill || ''}
         caption={activeCaption?.text || ''}
         highlightWords={activeCaption?.highlightWords || []}
         beatFrame={beatFrame}
         captionFrame={captionFrame}
-        isCtaBeat={activeBeat?.type === 'cta'}
+        captionRemaining={captionRemaining}
+        isCtaBeat={isCta}
       />
 
       {/* Voiceover at 0 dB */}
@@ -183,8 +244,8 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ spec, timestam
       <Audio src={staticFile('ambient.wav')} volume={0.063} loop />
 
       {/* Soft pop SFX on beat transitions */}
-      {spec.beats.slice(1).map((beat) => (
-        <Sequence key={beat.id} from={Math.floor(beat.startSec * fps)} durationInFrames={15}>
+      {beats.slice(1).map((beat, i) => (
+        <Sequence key={`pop-${i}`} from={Math.floor(beat.startSec * fps)} durationInFrames={15}>
           <Audio src={staticFile('pop.wav')} volume={0.25} />
         </Sequence>
       ))}

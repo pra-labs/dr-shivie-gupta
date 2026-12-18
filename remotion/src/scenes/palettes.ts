@@ -89,9 +89,139 @@ export const PALETTES: Record<string, Palette> = {
     surface: '#261A40',
     background: '#1E1433',
   },
+  terracotta_cream: {
+    bg: '#2A1812',
+    bgAlt: '#3E2419',
+    accent: '#E8A87C',
+    secondary: '#F6E7CB',
+    text: '#FFFFFF',
+    highlight: '#FFD60A',
+    muted: '#CBD5E1',
+    surface: '#35201A',
+    background: '#2A1812',
+  },
+  sage_ivory: {
+    bg: '#1B2A1F',
+    bgAlt: '#29402F',
+    accent: '#A7C957',
+    secondary: '#F2E8CF',
+    text: '#FFFFFF',
+    highlight: '#FFE066',
+    muted: '#CBD5E1',
+    surface: '#223526',
+    background: '#1B2A1F',
+  },
+  plum_sand: {
+    bg: '#2A1530',
+    bgAlt: '#3F2148',
+    accent: '#D8B4A0',
+    secondary: '#E9C46A',
+    text: '#FFFFFF',
+    highlight: '#FFD60A',
+    muted: '#CBD5E1',
+    surface: '#331A3B',
+    background: '#2A1530',
+  },
+  rose_clay: {
+    bg: '#331820',
+    bgAlt: '#4A2430',
+    accent: '#F4A6B7',
+    secondary: '#D98F7A',
+    text: '#FFFFFF',
+    highlight: '#FFD6A5',
+    muted: '#CBD5E1',
+    surface: '#3E1D28',
+    background: '#331820',
+  },
+  ochre_linen: {
+    bg: '#2C2210',
+    bgAlt: '#433517',
+    accent: '#E3B23C',
+    secondary: '#EFE3C2',
+    text: '#FFFFFF',
+    highlight: '#FFE08A',
+    muted: '#CBD5E1',
+    surface: '#382B14',
+    background: '#2C2210',
+  },
+  ocean_mist: {
+    bg: '#0F2433',
+    bgAlt: '#17384D',
+    accent: '#7DD3E8',
+    secondary: '#A7C4D9',
+    text: '#FFFFFF',
+    highlight: '#FDE68A',
+    muted: '#CBD5E1',
+    surface: '#132E41',
+    background: '#0F2433',
+  },
+  violet_gold: {
+    bg: '#221044',
+    bgAlt: '#341A66',
+    accent: '#C084FC',
+    secondary: '#E9C46A',
+    text: '#FFFFFF',
+    highlight: '#FFD60A',
+    muted: '#CBD5E1',
+    surface: '#2B1555',
+    background: '#221044',
+  },
+  emerald_gold: {
+    bg: '#062B1F',
+    bgAlt: '#0E4130',
+    accent: '#34D399',
+    secondary: '#FACC15',
+    text: '#FFFFFF',
+    highlight: '#FFE066',
+    muted: '#CBD5E1',
+    surface: '#0A3527',
+    background: '#062B1F',
+  },
+  amber_cream: {
+    bg: '#2E1D0A',
+    bgAlt: '#4A300F',
+    accent: '#FBBF24',
+    secondary: '#FFF1D0',
+    text: '#FFFFFF',
+    highlight: '#FFE9A8',
+    muted: '#CBD5E1',
+    surface: '#3A2610',
+    background: '#2E1D0A',
+  },
+  crimson_gold: {
+    bg: '#2B0D12',
+    bgAlt: '#451520',
+    accent: '#F2B84B',
+    secondary: '#EF6B73',
+    text: '#FFFFFF',
+    highlight: '#FFD60A',
+    muted: '#CBD5E1',
+    surface: '#37101A',
+    background: '#2B0D12',
+  },
+  saffron_obsidian: {
+    bg: '#14110E',
+    bgAlt: '#241D14',
+    accent: '#FF9933',
+    secondary: '#FFD27F',
+    text: '#FFFFFF',
+    highlight: '#FFE066',
+    muted: '#CBD5E1',
+    surface: '#1C1711',
+    background: '#14110E',
+  },
 };
 
-export function getPalette(id?: string): Palette {
-  const vals = Object.values(PALETTES);
-  return (id && (PALETTES as Record<string, Palette>)[id]) || vals[0];
+export const PALETTE_IDS = Object.keys(PALETTES);
+
+/** Accepts hyphen or underscore ids; unknown ids fall back deterministically (by hash), not always to [0]. */
+export function getPalette(id?: string, fallbackSeed = 0): Palette {
+  if (id) {
+    const key = id.toLowerCase().replace(/-/g, '_');
+    if (PALETTES[key]) return PALETTES[key];
+    let h = 0;
+    for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return PALETTES[PALETTE_IDS[(h + fallbackSeed) % PALETTE_IDS.length]];
+  }
+  return PALETTES[PALETTE_IDS[fallbackSeed % PALETTE_IDS.length]];
 }

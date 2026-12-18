@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki Before Sleep",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "रात की रस्म",
+  "bottomPill": "बेहतर नींद",
+  "scenePrompts": [
+    "an Indian woman lying awake in bed at night with a glowing phone beside her, worried face, dark blue room with warm lamp",
+    "a bedside table with a phone face down, a glass of water and a small lamp, calm night atmosphere, dusty teal and amber colors",
+    "a woman placing both hands on her stomach while lying in bed, eyes closed, peaceful, soft moonlight through the window",
+    "a cozy bedroom with cotton bedsheets, a plant on the windowsill and a crescent moon outside, serene mood",
+    "a woman sleeping peacefully under a light blanket, gentle ribbons of warm light floating above her, painterly night scene"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दिमाग़ क्यों द",
+      "narration": "रात को लेटते ही दिमाग़ क्यों दौड़ने लगता है?",
+      "captions": [
+        {
+          "text": "दिमाग़ क्यों दौड़ता है",
+          "highlightWords": [
+            "दौड़ने"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "शांत सोने की र",
+      "narration": "फ़ोन की रोशनी और चिंताएँ मन को जगाए रखती हैं। शांत रस्म नींद को जगह देती है।",
+      "captions": [
+        {
+          "text": "शांत सोने की रस्म",
+          "highlightWords": [
+            "रस्म"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "हथेलियाँ पेट प",
+      "narration": "फ़ोन दूर रखें, हथेलियाँ पेट पर रखें, दस लंबी साँसें लें। यह इलाज नहीं, सुकून है।",
+      "captions": [
+        {
+          "text": "हथेलियाँ पेट पर",
+          "highlightWords": [
+            "पेट"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "topic": "Exam Stress in Families",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "इम्तिहान का तनाव",
+  "bottomPill": "भरोसा",
+  "scenePrompts": [
+    "an Indian student at a desk with piles of books late at night, worried face, a desk lamp, painterly",
+    "a student pressing both hands on her forehead over a textbook, clock on the wall, muted teal and amber",
+    "a mother gently placing a hand on her son's shoulder with a glass of milk, supportive, warm lamp light",
+    "a student stretching and taking a break at a window with fresh air, relieved, plants outside",
+    "a student smiling confidently with a closed book, golden ribbons of light around her, sunrise window"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "इम्तिहान की बे",
+      "narration": "इम्तिहान के दिनों में मन इतना बेचैन क्यों रहता है?",
+      "captions": [
+        {
+          "text": "इम्तिहान की बेचैनी",
+          "highlightWords": [
+            "बेचैनी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "नतीजे का डर",
+      "narration": "नतीजे का डर और तुलना, दोनों दबाव बढ़ाते हैं। बच्चे को सबसे पहले भरोसा चाहिए।",
+      "captions": [
+        {
+          "text": "नतीजे का डर",
+          "highlightWords": [
+            "डर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पहले भरोसा",
+      "narration": "पढ़ाई के बीच दस मिनट का विराम लें, और बच्चे से कहें, तुम्हारी मेहनत मुझे दिखती है।",
+      "captions": [
+        {
+          "text": "पहले भरोसा",
+          "highlightWords": [
+            "भरोसा"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

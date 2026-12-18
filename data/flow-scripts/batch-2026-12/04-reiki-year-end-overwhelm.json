@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki for Year-End Overwhelm",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "साल का अंत",
+  "bottomPill": "कोमल विराम",
+  "scenePrompts": [
+    "a woman surrounded by stacks of files and a wall calendar showing the last days of the year, tired, warm desk lamp, painterly",
+    "an Indian mother juggling household chores in a kitchen in the evening, steam rising, tired but caring, terracotta tones",
+    "a woman sitting alone on a balcony with a cup of chai at sunset, winter shawl, quiet reflective mood",
+    "a calm woman sitting still with palms resting in her lap in a sunlit room, a small plant beside her",
+    "a woman with eyes closed and a gentle smile, soft golden ribbons of light drifting around, serene winter morning"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "साल के आख़िर क",
+      "narration": "साल के आख़िर में इतनी थकान क्यों महसूस होती है?",
+      "captions": [
+        {
+          "text": "साल के आख़िर की थकान",
+          "highlightWords": [
+            "थकान"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "सब एक साथ भारी",
+      "narration": "डेडलाइन, ज़िम्मेदारियाँ और बीते साल का हिसाब, सब एक साथ भारी पड़ते हैं।",
+      "captions": [
+        {
+          "text": "सब एक साथ भारी",
+          "highlightWords": [
+            "भारी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रोज़ दस मिनट",
+      "narration": "रोज़ दस मिनट चुपचाप बैठें और बस साँस देखें। रेकी आराम का तरीका है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "रोज़ दस मिनट",
+          "highlightWords": [
+            "दस मिनट"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

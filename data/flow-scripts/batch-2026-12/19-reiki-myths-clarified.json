@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki Myths Clarified",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "रेकी की सच्चाई",
+  "bottomPill": "सही समझ",
+  "scenePrompts": [
+    "an Indian woman looking puzzled while reading on her phone in a living room, question marks as soft abstract shapes",
+    "two women chatting over tea, one explaining gently, one listening with interest, warm cozy room",
+    "a doctor's stethoscope and a notebook on a wooden table beside a small plant, soft morning light, painterly",
+    "a woman in a calm meditation pose on a cushion, clear honest expression, sage and cream tones",
+    "a serene smiling woman, golden ribbons of light gently flowing, clean sunlit room"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "सबसे बड़ी ग़लत",
+      "narration": "रेकी के बारे में सबसे बड़ी ग़लतफ़हमी क्या है?",
+      "captions": [
+        {
+          "text": "सबसे बड़ी ग़लतफ़हमी",
+          "highlightWords": [
+            "ग़लतफ़हमी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी इलाज नहीं",
+      "narration": "कई लोग इसे इलाज समझ लेते हैं। असल में रेकी रिलैक्सेशन का एक अभ्यास है।",
+      "captions": [
+        {
+          "text": "रेकी इलाज नहीं",
+          "highlightWords": [
+            "इलाज"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पहले डॉक्टर से",
+      "narration": "तबीयत ख़राब हो, तो पहले डॉक्टर से मिलें। रेकी चिकित्सा का विकल्प नहीं है।",
+      "captions": [
+        {
+          "text": "पहले डॉक्टर से मिलें",
+          "highlightWords": [
+            "डॉक्टर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

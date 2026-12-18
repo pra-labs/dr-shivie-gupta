@@ -1,0 +1,84 @@
+{
+  "topic": "New Year Resolution Pressure",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "नया साल",
+  "bottomPill": "बिना दबाव",
+  "scenePrompts": [
+    "an Indian woman at a desk with a long handwritten list of resolutions and a new-year calendar, overwhelmed, evening lamp light",
+    "a young man staring at his reflection in a window at night, city lights blurred, thoughtful, dusty teal tones",
+    "a hand writing one single small goal in a notebook beside a cup of chai, warm morning light, minimal painterly",
+    "a woman doing a small gentle stretch in a sunny living room, plants and a rolled yoga mat, terracotta tones",
+    "a woman smiling softly in sunrise light by a window, ribbons of golden light flowing around, hopeful mood"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "नए साल का दबाव",
+      "narration": "नया साल आ रहा है, और मन में दबाव भी?",
+      "captions": [
+        {
+          "text": "नए साल का दबाव",
+          "highlightWords": [
+            "दबाव"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "काफ़ी नहीं लगत",
+      "narration": "हर तरफ़ नए लक्ष्यों की बातें हैं, और लगता है, अभी जैसे हैं, काफ़ी नहीं।",
+      "captions": [
+        {
+          "text": "काफ़ी नहीं लगता",
+          "highlightWords": [
+            "काफ़ी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "एक छोटी आदत",
+      "narration": "इस बार बड़ा संकल्प नहीं, एक छोटी आदत चुनें, जो रोज़ पाँच मिनट में हो सके।",
+      "captions": [
+        {
+          "text": "एक छोटी आदत",
+          "highlightWords": [
+            "छोटी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

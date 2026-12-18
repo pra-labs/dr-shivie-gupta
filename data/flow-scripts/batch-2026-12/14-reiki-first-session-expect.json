@@ -1,0 +1,84 @@
+{
+  "topic": "What to Expect in a First Reiki Session",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "पहली रेकी",
+  "bottomPill": "खुला मन",
+  "scenePrompts": [
+    "a curious Indian woman standing at the door of a calm room with plants, hesitant but hopeful, warm light",
+    "a quiet healing room with a cushioned mat, a diya and soft curtains, sage and terracotta tones",
+    "a woman sitting comfortably on a chair with her eyes closed, shoulders relaxed, peaceful atmosphere",
+    "an open palm resting on the knee with a small lotus nearby, soft golden light, minimal painterly",
+    "a relaxed woman with a gentle smile, flowing ribbons of golden light around her, serene sunlit room"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पहला रेकी सेशन",
+      "narration": "पहली बार रेकी सेशन में क्या होता है?",
+      "captions": [
+        {
+          "text": "पहला रेकी सेशन",
+          "highlightWords": [
+            "पहला"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "शांत, कोमल माह",
+      "narration": "आप आराम से बैठना या लेटना चुन सकते हैं, और सेशन शांत, कोमल माहौल में होता है। कोई दबाव नहीं।",
+      "captions": [
+        {
+          "text": "शांत, कोमल माहौल",
+          "highlightWords": [
+            "कोमल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "खुले मन से",
+      "narration": "बस खुले मन से आएँ, और जो महसूस हो, उसे महसूस होने दें। यह इलाज नहीं, रिलैक्सेशन है।",
+      "captions": [
+        {
+          "text": "खुले मन से",
+          "highlightWords": [
+            "खुले"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

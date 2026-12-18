@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki and Journaling Evening",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "शाम की डायरी",
+  "bottomPill": "मन हल्का",
+  "scenePrompts": [
+    "an Indian woman at a kitchen table at evening with a tired look, a notebook and cup of chai, warm lamp light",
+    "swirling thought lines above a woman's head in a dim living room, muted teal and amber painterly",
+    "a hand writing in a journal at a wooden desk by a window at dusk, a small plant and a diya",
+    "a woman closing her journal and placing a hand on her heart, soft smile, cozy corner",
+    "a calm woman sitting by a window, golden ribbons of light drifting around her, serene evening"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "बातें मन में अ",
+      "narration": "दिन भर की बातें मन में क्यों अटकी रह जाती हैं?",
+      "captions": [
+        {
+          "text": "बातें मन में अटकी",
+          "highlightWords": [
+            "अटकी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "लिखना जगह देता",
+      "narration": "जब बातें लिखी नहीं जातीं, तो वे मन में घूमती रहती हैं। लिखना उन्हें जगह देता है।",
+      "captions": [
+        {
+          "text": "लिखना जगह देता है",
+          "highlightWords": [
+            "जगह"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "हथेलियाँ दिल प",
+      "narration": "पाँच मिनट लिखें, फिर हथेलियाँ दिल पर रखें और साँस लें। यह आराम का तरीका है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "हथेलियाँ दिल पर",
+          "highlightWords": [
+            "दिल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

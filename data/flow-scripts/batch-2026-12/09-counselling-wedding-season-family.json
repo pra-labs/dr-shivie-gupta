@@ -1,0 +1,84 @@
+{
+  "topic": "Family Pressure in Wedding Season",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "शादी का मौसम",
+  "bottomPill": "सीमाएँ",
+  "scenePrompts": [
+    "an Indian woman at a colorful wedding gathering surrounded by relatives asking questions, uneasy smile, festive marigold decor, painterly",
+    "a young woman in a saree stepping away to a quiet corner of a wedding hall, deep breath, warm lights in the background",
+    "a woman gently talking to an elderly aunt with a calm smile, both holding cups of chai, warm festive living room",
+    "a calm confident woman in a festive kurta standing by a window with marigold garlands, soft light",
+    "a woman sitting peacefully in a quiet room after the festivities, golden ribbons of light around her, sage and terracotta palette"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रिश्तेदारों के",
+      "narration": "शादी के मौसम में रिश्तेदारों के सवाल चुभते हैं?",
+      "captions": [
+        {
+          "text": "रिश्तेदारों के सवाल",
+          "highlightWords": [
+            "सवाल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अपनापन और थकान",
+      "narration": "कभी करियर, कभी शादी, कभी बच्चे। सवालों में अपनापन भी है, और थकान भी।",
+      "captions": [
+        {
+          "text": "अपनापन और थकान",
+          "highlightWords": [
+            "थकान"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "एक शांत वाक्य",
+      "narration": "एक शांत वाक्य रखें: अभी इस पर बात करना सहज नहीं लग रहा, पर आपकी परवाह दिखती है।",
+      "captions": [
+        {
+          "text": "एक शांत वाक्य",
+          "highlightWords": [
+            "शांत"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

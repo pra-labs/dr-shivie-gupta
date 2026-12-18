@@ -1,0 +1,61 @@
+{
+  "topic": "Daily Stress Relief",
+  "pillar": "counselling",
+  "totalDurationSec": 35,
+  "topPill": "रोज़ का तनाव",
+  "bottomPill": "मन का सुकून",
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 7,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "थका हुआ मन",
+      "narration": "रोज़ का तनाव आपको भीतर से थका रहा है? सब संभाल लेते हैं, पर अपने मन की सुनने का समय नहीं मिलता।",
+      "captions": [
+        { "text": "रोज़ का तनाव", "highlightWords": ["तनाव"] },
+        { "text": "अपने मन की सुनने का समय", "highlightWords": ["मन"] }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 7,
+      "endSec": 16,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "भीतर जमता बोझ",
+      "narration": "जो बातें कही नहीं जातीं, वे भीतर जमा होती रहती हैं। नींद बिगड़ती है, और छोटी बात भी चुभने लगती है। यह कमज़ोरी नहीं, मन की थकान है।",
+      "captions": [
+        { "text": "भीतर जमा होती बातें", "highlightWords": ["जमा"] },
+        { "text": "यह कमज़ोरी नहीं, थकान है", "highlightWords": ["थकान"] }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 16,
+      "endSec": 24,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पाँच मिनट",
+      "narration": "आज शाम सिर्फ़ पाँच मिनट अपने नाम करें। गहरी साँस लें, और जो मन में है, उसे किसी भरोसेमंद के सामने रख दें।",
+      "captions": [
+        { "text": "पाँच मिनट अपने नाम", "highlightWords": ["पाँच मिनट"] },
+        { "text": "किसी भरोसेमंद के सामने", "highlightWords": ["भरोसेमंद"] }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 24,
+      "endSec": 35,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "संपर्क करें",
+      "narration": "डॉ. शिवी गुप्ता के साथ गोपनीय वॉइस काउंसलिंग, और ज़रूरत हो तो रेकी भी। shiviehealing.com या +91 96345 12156 पर संपर्क करें। Tele-MANAS 14416 भी उपलब्ध है।",
+      "captions": [
+        { "text": "गोपनीय वॉइस काउंसलिंग", "highlightWords": ["गोपनीय"] },
+        { "text": "संपर्क करें", "highlightWords": ["संपर्क"] }
+      ]
+    }
+  ]
+}

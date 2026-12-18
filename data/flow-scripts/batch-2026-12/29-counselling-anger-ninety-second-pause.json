@@ -1,0 +1,84 @@
+{
+  "topic": "The Anger Pause",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "गुस्से का विराम",
+  "bottomPill": "पहले रुकें",
+  "scenePrompts": [
+    "an Indian couple in a heated argument in a living room, raised voices shown by sharp abstract lines, terracotta and teal, painterly",
+    "a woman pressing her lips together with clenched fists, red-orange tint in the background, tension",
+    "a man closing his eyes and taking a deep breath by a window, calm settling, soft light",
+    "a woman walking out to a balcony to cool down, evening breeze moving the curtains",
+    "two people sitting calmly together, talking gently, golden ribbons of light around them, warm room"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "गुस्से में कही",
+      "narration": "गुस्से में कही बात बाद में क्यों चुभती है?",
+      "captions": [
+        {
+          "text": "गुस्से में कही बात",
+          "highlightWords": [
+            "गुस्से"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "प्रतिक्रिया पह",
+      "narration": "गुस्से में प्रतिक्रिया पहले आती है और समझदारी बाद में। थोड़ा रुकना जगह देता है।",
+      "captions": [
+        {
+          "text": "प्रतिक्रिया पहले",
+          "highlightWords": [
+            "प्रतिक्रिया"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "तीन गहरी साँसे",
+      "narration": "बोलने से पहले तीन गहरी साँसें लें, और कहें, मुझे थोड़ा समय चाहिए।",
+      "captions": [
+        {
+          "text": "तीन गहरी साँसें",
+          "highlightWords": [
+            "साँसें"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

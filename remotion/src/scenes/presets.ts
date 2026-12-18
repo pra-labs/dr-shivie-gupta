@@ -1,5 +1,6 @@
 import type {
   BackdropStyle,
+  ChoreographyId,
   LayoutGrammar,
   MotifId,
   Pillar,
@@ -18,6 +19,17 @@ type PresetSeed = [
   tags: string[],
 ];
 
+const CHOREO_BY_LAYOUT: Record<LayoutGrammar, ChoreographyId> = {
+  'focal-illustration': 'push-in',
+  'editorial-typography': 'editorial-slide',
+  'split-contrast': 'split-reveal',
+  'step-checklist': 'cascade-stagger',
+  'quote-card': 'gentle-rise',
+  'timeline-progression': 'cascade-stagger',
+  'character-stage': 'focus-zoom',
+  'brand-endcard': 'breath-pulse',
+};
+
 function buildPillarPresets(pillar: Pillar, seeds: PresetSeed[]): SceneRecipe[] {
   return seeds.map(([id, name, sceneType, layout, backdrop, motif, paletteId, tags]) => ({
     id,
@@ -27,9 +39,9 @@ function buildPillarPresets(pillar: Pillar, seeds: PresetSeed[]): SceneRecipe[] 
     layout,
     backdrop,
     motif,
-    paletteId: paletteId as SceneRecipe['palette'],
-    palette: paletteId as SceneRecipe['palette'],
-    choreography: 'push-in' as SceneRecipe['choreography'],
+    paletteId,
+    palette: paletteId,
+    choreography: CHOREO_BY_LAYOUT[layout],
     tags,
   }));
 }

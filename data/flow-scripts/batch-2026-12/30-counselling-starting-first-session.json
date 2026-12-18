@@ -1,0 +1,84 @@
+{
+  "topic": "Starting Counselling: What to Expect",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "पहला कदम",
+  "bottomPill": "सुरक्षित बातचीत",
+  "scenePrompts": [
+    "an Indian woman holding her phone with a hesitant look, thumb hovering over a call button, evening living room",
+    "a hesitant person sitting on a bed edge with a phone in hand, thoughtful, dusty teal and amber tones",
+    "a woman on a phone call in a quiet room, speaking softly with a safe, relaxed posture, warm lamp light",
+    "a woman listening with a relieved expression on a call, tears of relief, tissue box on the table, soft light",
+    "a woman smiling gently after a call, golden ribbons of light around her, sunrise window and plants"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "शुरू करने से प",
+      "narration": "काउंसलिंग शुरू करने से पहले मन में डर क्यों रहता है?",
+      "captions": [
+        {
+          "text": "शुरू करने से पहले डर",
+          "highlightWords": [
+            "डर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "सुरक्षित और गो",
+      "narration": "लगता है, पता नहीं क्या पूछा जाएगा। असल में पहली बातचीत सुरक्षित, गोपनीय और आपकी गति से चलती है।",
+      "captions": [
+        {
+          "text": "सुरक्षित और गोपनीय",
+          "highlightWords": [
+            "गोपनीय"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "जितना सहज, उतन",
+      "narration": "बस जितना सहज हो, उतना कहें। वॉइस काउंसलिंग में आपको सिर्फ़ आवाज़ के ज़रिए बात करनी है।",
+      "captions": [
+        {
+          "text": "जितना सहज, उतना कहें",
+          "highlightWords": [
+            "सहज"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पहली बातचीत",
+      "narration": "पहली बातचीत के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "पहली बातचीत",
+          "highlightWords": [
+            "बातचीत"
+          ]
+        }
+      ]
+    }
+  ]
+}

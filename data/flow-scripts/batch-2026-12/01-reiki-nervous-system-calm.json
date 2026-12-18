@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki for Nervous System Calm",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "नर्वस सिस्टम",
+  "bottomPill": "कोमल ठहराव",
+  "scenePrompts": [
+    "a tired Indian woman in her thirties sitting on the edge of a sofa in a busy living room at evening, shoulders tense, soft warm light",
+    "a woman standing by a window at dusk with her hand resting on her chest, calm expression, plants on the sill, gentle golden light",
+    "close view of two hands resting softly on the heart, wearing a simple cotton kurta, warm sage and terracotta tones",
+    "a peaceful meditation corner with a cushion, a small brass diya and a potted plant, morning light through sheer curtains",
+    "an Indian woman sitting cross legged with eyes closed and a soft smile in a quiet room, flowing ribbons of golden light around her"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "शरीर शांत क्यो",
+      "narration": "भागदौड़ के बाद भी शरीर शांत क्यों नहीं होता?",
+      "captions": [
+        {
+          "text": "शरीर शांत क्यों नहीं होता",
+          "highlightWords": [
+            "शांत"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "ठहरने का मौका",
+      "narration": "जब मन सतर्क रहता है, शरीर भी तना रहता है। रेकी ठहरने का एक कोमल अभ्यास है।",
+      "captions": [
+        {
+          "text": "ठहरने का मौका",
+          "highlightWords": [
+            "ठहरने"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "हथेली दिल पर",
+      "narration": "हथेली दिल पर रखें, और धीरे-धीरे साँस छोड़ें। यह आराम का तरीका है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "हथेली दिल पर",
+          "highlightWords": [
+            "दिल"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

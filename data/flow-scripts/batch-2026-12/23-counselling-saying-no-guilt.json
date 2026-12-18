@@ -1,0 +1,84 @@
+{
+  "topic": "Saying No Without Guilt",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "ना कहना",
+  "bottomPill": "साफ़ सीमा",
+  "scenePrompts": [
+    "an Indian woman at a meeting table nodding with a forced smile while colleagues hand her more files, painterly",
+    "a woman feeling guilty at home, hand on her cheek, a ringing phone on the table, warm lamp light",
+    "a woman standing with a calm firm posture near a window, a gentle smile, deep breath",
+    "two friends talking warmly over tea, one politely declining, both relaxed, cozy cafe, warm tones",
+    "a relaxed woman walking out into sunlight, golden ribbons of light around her, free and light mood"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "ना कहने में अप",
+      "narration": "ना कहने में इतना अपराधबोध क्यों होता है?",
+      "captions": [
+        {
+          "text": "ना कहने में अपराधबोध",
+          "highlightWords": [
+            "अपराधबोध"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "साफ़ सीमा, सहज",
+      "narration": "हम सोचते हैं कि ना कहने से रिश्ता टूटेगा। जबकि साफ़ सीमा रिश्ते को सहज बनाती है।",
+      "captions": [
+        {
+          "text": "साफ़ सीमा, सहज रिश्ता",
+          "highlightWords": [
+            "सीमा"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "विनम्र और साफ़",
+      "narration": "एक विनम्र वाक्य अपनाएँ: अभी यह मेरे लिए संभव नहीं है, पर पूछने के लिए शुक्रिया।",
+      "captions": [
+        {
+          "text": "विनम्र और साफ़",
+          "highlightWords": [
+            "विनम्र"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

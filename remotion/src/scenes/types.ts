@@ -12,15 +12,7 @@ export type BackdropId = string;
 
 export type MotifId = string;
 
-export type PaletteId =
-  | 'sage-sanctuary'
-  | 'warm-terracotta'
-  | 'twilight-indigo'
-  | 'linen-charcoal'
-  | 'amber-dusk'
-  | 'eucalyptus-mist'
-  | 'plum-velvet'
-  | 'ocean-breath';
+export type PaletteId = string;
 
 export type ChoreographyId =
   | 'gentle-rise'
@@ -28,7 +20,8 @@ export type ChoreographyId =
   | 'editorial-slide'
   | 'focus-zoom'
   | 'split-reveal'
-  | 'cascade-stagger';
+  | 'cascade-stagger'
+  | 'push-in';
 
 export interface Palette {
   bg: string;

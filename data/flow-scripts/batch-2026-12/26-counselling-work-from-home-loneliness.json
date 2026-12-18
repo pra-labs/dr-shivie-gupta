@@ -1,0 +1,84 @@
+{
+  "topic": "Loneliness While Working From Home",
+  "pillar": "counselling",
+  "totalDurationSec": 28,
+  "topPill": "घर से काम",
+  "bottomPill": "जुड़ाव की कमी",
+  "scenePrompts": [
+    "an Indian man working on a laptop alone at a small home desk by a window, quiet empty apartment, muted tones",
+    "an empty cafe table with two cups, a lonely feeling, soft afternoon light, painterly",
+    "a woman on a video call smiling with her colleagues on screen, a mug of chai, bright room",
+    "a person stepping outside for a short walk with a coffee, trees and morning light",
+    "friends laughing together at a table, golden ribbons of light drifting, warm connection mood"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "घर से काम, अके",
+      "narration": "घर से काम करते हुए भी अकेलापन क्यों बढ़ता है?",
+      "captions": [
+        {
+          "text": "घर से काम, अकेलापन",
+          "highlightWords": [
+            "अकेलापन"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "चाय और बातें क",
+      "narration": "साथ बैठकर चाय और बातें कम हो गई हैं। दिन में इंसानी जुड़ाव की कमी खलती है।",
+      "captions": [
+        {
+          "text": "चाय और बातें कम",
+          "highlightWords": [
+            "बातें"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "काम के अलावा ब",
+      "narration": "आज किसी सहकर्मी से काम के अलावा भी बात करें, पाँच मिनट के लिए ही सही।",
+      "captions": [
+        {
+          "text": "काम के अलावा बात",
+          "highlightWords": [
+            "बात"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "वॉइस काउंसलिंग",
+      "narration": "गोपनीय वॉइस काउंसलिंग के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "वॉइस काउंसलिंग",
+          "highlightWords": [
+            "काउंसलिंग"
+          ]
+        }
+      ]
+    }
+  ]
+}

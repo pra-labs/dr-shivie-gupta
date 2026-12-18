@@ -1,0 +1,84 @@
+{
+  "topic": "Grounding Walk in Fresh Air",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "खुली हवा",
+  "bottomPill": "ज़मीन से जुड़ाव",
+  "scenePrompts": [
+    "an Indian woman rushing along a busy city street with a phone in hand, motion blur, muted warm tones",
+    "feet in simple sandals walking on a quiet park path with fallen leaves, soft morning light, painterly",
+    "a woman walking slowly in a green park at sunrise, a phone put away in her bag, trees and mist",
+    "a woman pausing under a large tree with eyes closed, one hand on her chest, dappled sunlight",
+    "a smiling woman walking on a garden path, golden ribbons of light flowing around her, spring green and cream"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "पैरों तले ज़मी",
+      "narration": "भागदौड़ में पैरों तले की ज़मीन का एहसास कब हुआ था?",
+      "captions": [
+        {
+          "text": "पैरों तले ज़मीन",
+          "highlightWords": [
+            "ज़मीन"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "मन को शरीर तक",
+      "narration": "हम दिन भर अपने ख्यालों में खोए रहते हैं। थोड़ी देर खुली हवा में चलना मन को शरीर तक लौटाता है।",
+      "captions": [
+        {
+          "text": "मन को शरीर तक",
+          "highlightWords": [
+            "शरीर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दस मिनट बिना फ",
+      "narration": "दस मिनट बिना फ़ोन के चलें, हर कदम और साँस पर ध्यान दें। यह आराम का अभ्यास है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "दस मिनट बिना फ़ोन",
+          "highlightWords": [
+            "बिना फ़ोन"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

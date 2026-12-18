@@ -1,15 +1,30 @@
 #!/usr/bin/env node
-import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  PILLARS,
+  atomicWriteJson,
+  isMulank6Topic,
+  jaccard,
+  loadPriorSpecs,
+  parseFlags,
+  resolveRunDir,
+  scanBanned,
+} from './lib/common.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'output', 'reel-spec.json');
-const OLLAMA_URL = 'http://127.0.0.1:11434/api/generate';
+const OLLAMA_BASE = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\/+$/, '');
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'gemma4:12b-mcp';
+const MODEL_CHAIN = [...new Set([OLLAMA_MODEL, 'gemma4:12b-mcp', 'gemma4:12b'])];
+const OLLAMA_TIMEOUT_MS = 240000;
+const OLLAMA_RETRIES = 2; // retries per model after the first attempt
+const OVERLAP_LIMIT = 0.6;
+const BODY_OVERLAP_LIMIT = 0.5;
+const PRIOR_AVOID_COUNT = 15;
+const TARGET_DURATION_SEC = 26;
+const MIN_DURATION_SEC = 22;
+const MAX_DURATION_SEC = 30;
 
-const VALID_BEAT_TYPES = new Set(['hook', 'story', 'examples', 'cta']);
+const VALID_BEAT_TYPES = ['hook', 'story', 'examples', 'cta'];
 const VALID_SCENE_TYPES = new Set([
   'night_mountains',
   'heart_halves',
@@ -23,23 +38,80 @@ const VALID_SCENE_TYPES = new Set([
   'astrology_orbit',
 ]);
 
+const PILLAR_DEFAULT_TOPIC = {
+  numerology: 'Mulank and Birth Date Numbers',
+  reiki: 'Reiki for Calm and Rest',
+  tarot: 'Tarot as Self-Reflection',
+  astrology: 'Vedic Astrology and Inner Balance',
+  mythology: 'Mythology Lessons for Daily Life',
+  counselling: 'Confidential Voice Counselling',
+};
+
+const PILLAR_DEFAULT_PILLS = {
+  numerology: ['अंक ज्योतिष', 'जन्म तारीख • अंक'],
+  reiki: ['रेकी विश्राम', 'Stillness • Breath'],
+  tarot: ['टैरो कार्ड', 'आत्म-चिंतन'],
+  astrology: ['ज्योतिष', 'ग्रह • मन • संतुलन'],
+  mythology: ['पौराणिक कथा', 'सीख • धैर्य'],
+  counselling: ['डॉ. शिवी गुप्ता', 'Voice Counselling'],
+};
+
+const PILLAR_SCENES = {
+  numerology: ['astrology_orbit', 'night_mountains', 'calendar_cta'],
+  reiki: ['reiki_lotus', 'reiki_lotus', 'heart_halves'],
+  tarot: ['tarot_lantern', 'tarot_lantern', 'silhouette_talk'],
+  astrology: ['astrology_orbit', 'night_mountains', 'heart_halves'],
+  mythology: ['mythology_waves', 'mythology_waves', 'silhouette_talk'],
+  counselling: ['silhouette_talk', 'heart_halves', 'umbrella_rain'],
+};
+
+const PILLAR_BRIEF = {
+  numerology:
+    'अंक ज्योतिष (numerology): केवल आत्म-चिंतन और जागरूकता के लिए; भविष्यवाणी या गारंटी नहीं। विषय में बताए अंक/मूलांक के अलावा कोई और मूलांक न दें।',
+  reiki: 'रेकी: वैकल्पिक, सहायक विश्राम अभ्यास; चिकित्सा का विकल्प नहीं, कोई इलाज का दावा नहीं।',
+  tarot: 'टैरो: आत्म-चिंतन का साधन; भविष्य की निश्चित भविष्यवाणी या डर नहीं।',
+  astrology: 'वैदिक ज्योतिष: परंपरा और आत्म-चिंतन के रूप में; डर या निश्चित परिणाम का दावा नहीं।',
+  mythology: 'पौराणिक कथा: कथा का सार और आज के जीवन की सीख; धार्मिक विवाद नहीं।',
+  counselling: 'गोपनीय वॉइस-ओनली काउंसलिंग (व्यक्तिगत, कपल, परिवार); यह जानकारी आपातकालीन सहायता नहीं है।',
+};
+
 function parseArgs(argv) {
-  let topic = 'Mulank 6';
-  for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
-    if (arg === '--topic' && argv[i + 1]) {
-      topic = argv[++i];
-    } else if (arg.startsWith('--topic=')) {
-      topic = arg.slice('--topic='.length);
-    }
+  const flags = parseFlags(argv);
+  const pillarRaw = typeof flags.pillar === 'string' ? flags.pillar.trim().toLowerCase() : '';
+  if (pillarRaw && !PILLARS.includes(pillarRaw)) {
+    throw new Error(`Invalid --pillar "${pillarRaw}". Must be one of: ${PILLARS.join(', ')}`);
   }
-  return { topic: topic.trim() || 'Mulank 6' };
+  const topicRaw = typeof flags.topic === 'string' ? flags.topic.trim() : '';
+  if (!topicRaw && !pillarRaw) {
+    throw new Error('Pass --topic "<topic>" and/or --pillar <pillar>. (No implicit Mulank 6 default.)');
+  }
+  const pillar = pillarRaw || inferPillar(topicRaw);
+  const topic = topicRaw || PILLAR_DEFAULT_TOPIC[pillar];
+  const angle = typeof flags.angle === 'string' ? flags.angle.trim() : '';
+  return { topic, pillar, angle, runDir: resolveRunDir(flags) };
 }
 
-function getFallbackSpec(topic) {
-  const t = String(topic || '').toLowerCase();
+/** Word-aware term test (no substring matches such as 'star' in 'start'). */
+function hasTerm(text, re) {
+  return re.test(String(text || '').toLowerCase());
+}
+const W = (body) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${body})(?![\\p{L}\\p{M}\\p{N}])`, 'iu');
 
-  if (t.includes('counselling') || t.includes('voice') || t.includes('family') || t.includes('overthinking')) {
+function inferPillar(topic) {
+  const t = String(topic || '');
+  if (hasTerm(t, W('mulank|मूलांक|numerology|अंक ज्योतिष'))) return 'numerology';
+  if (hasTerm(t, W('reiki|रेकी|gokai|chakra|somatic|nervous'))) return 'reiki';
+  if (hasTerm(t, W('tarot|टैरो|hermit|temperance|arcana'))) return 'tarot';
+  if (hasTerm(t, W('astrology|ज्योतिष|moon|chandra|shani|rahu|ketu|graha|planet'))) return 'astrology';
+  if (hasTerm(t, W('myth|mythology|पौराणिक|samudra|manthan|arjuna|gandhari|dhritarashtra|karna|nachiketa|yama|mahabharat|ramayan'))) return 'mythology';
+  return 'counselling';
+}
+
+function getPillarFallback(topic, pillar) {
+  const t = String(topic || '').toLowerCase();
+  const p = pillar || inferPillar(topic);
+
+  if (p === 'counselling') {
     return {
       topic,
       totalDurationSec: 23,
@@ -66,7 +138,7 @@ function getFallbackSpec(topic) {
           endSec: 11,
           sceneType: 'heart_halves',
           calloutPill: 'डॉ. शिवी गुप्ता',
-          narration: 'डॉ. शिवी गुप्ता पर डॉ. शिवी गुप्ता के साथ शांत, गोपनीय फ़ोन परामर्श एक सहज जगह देता है।',
+          narration: 'डॉ. शिवी गुप्ता के साथ शांत, गोपनीय फ़ोन परामर्श एक सहज जगह देता है।',
           captions: [
             { text: 'गोपनीय फ़ोन परामर्श', highlightWords: ['गोपनीय'] },
             { text: 'एक सहज जगह', highlightWords: ['सहज'] },
@@ -102,7 +174,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('mulank 1') || t.includes('leadership')) {
+  if (p === 'numerology' && hasTerm(t, W('mulank\\s*1|मूलांक\\s*1|leadership'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -165,7 +237,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('nachiketa') || t.includes('yama')) {
+  if (p === 'mythology' && hasTerm(t, W('nachiketa|yama|नचिकेता|यम'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -228,7 +300,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('somatic') || t.includes('nervous')) {
+  if (p === 'reiki' && hasTerm(t, W('somatic|nervous|breath|stillness|विश्राम'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -291,7 +363,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('temperance')) {
+  if (p === 'tarot' && hasTerm(t, W('temperance|संतुलन'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -354,7 +426,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('chandra') || t.includes('emotional')) {
+  if (p === 'astrology' && hasTerm(t, W('chandra|emotional|emotions|चंद्र'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -417,7 +489,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('reiki')) {
+  if (p === 'reiki' && hasTerm(t, W('gokai|principles|सूत्र|reiki gokai'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -481,7 +553,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('tarot') || t.includes('hermit') || t.includes('star')) {
+  if (p === 'tarot' && hasTerm(t, W('hermit|हर्मिट'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -544,7 +616,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('moon') || t.includes('astrology') || t.includes('shani')) {
+  if (p === 'astrology' && hasTerm(t, W('moon|phases|चंद्रमा'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -607,7 +679,7 @@ function getFallbackSpec(topic) {
     };
   }
 
-  if (t.includes('samudra') || t.includes('myth') || t.includes('arjuna') || t.includes('gandhari') || t.includes('karna')) {
+  if (p === 'mythology' && hasTerm(t, W('samudra|manthan|समुद्र|मंथन'))) {
     return {
       topic,
       totalDurationSec: 23,
@@ -670,6 +742,7 @@ function getFallbackSpec(topic) {
     };
   }
 
+  if (p === 'numerology' && isMulank6Topic(topic)) {
   return {
     topic,
     totalDurationSec: 23,
@@ -736,136 +809,363 @@ function getFallbackSpec(topic) {
       },
     ],
   };
-}
-
-function buildPrompt(topic) {
-  return `You are a Hindi vertical Reel scriptwriter for Dr. Shivie Gupta (डॉ. शिवी गुप्ता — voice-only counselling, optional Reiki, and grounded reflective insights).
-Generate a tight 24 to 28 second Reel specification as a single valid JSON object strictly for the topic: "${topic}".
-Use clean conversational Hindi/Devanagari (never English/Hinglish captions like "Silent Treatment" or "Comment Now", and NEVER mention Mulank 6 or 6 • 15 • 24 unless the topic itself is Mulank 6).
-
-Follow this exact 4-beat structure:
-1. 0-4s ("hook"): Direct relatable hook + short Devanagari topPill + concise Devanagari bottomPill.
-2. 4-12s ("story"): Everyday situation/conflict tailored strictly to "${topic}".
-3. 12-20s ("examples"): Turning point / calm insight.
-4. 20-26s ("cta"): Natural closing with Dr. Shivie Gupta (डॉ. शिवी गुप्ता), drshiviegupta.com, +91 98378 91692 (and Tele-MANAS 14416 on counselling topics).
-
-Return ONLY JSON matching this exact schema:
-{
-  "topic": "${topic}",
-  "totalDurationSec": 26,
-  "topPill": "<short Devanagari topic pill>",
-  "bottomPill": "<short Devanagari takeaway pill>",
-  "beats": [
-    {
-      "id": "beat-1-hook",
-      "type": "hook" | "story" | "examples" | "cta",
-      "startSec": number,
-      "endSec": number,
-      "sceneType": "night_mountains" | "heart_halves" | "umbrella_rain" | "silhouette_talk" | "calendar_cta",
-      "calloutPill": string,
-      "narration": string (natural Hindi/Hinglish in Devanagari),
-      "captions": [
-        { "text": string (2-4 words in Devanagari), "highlightWords": string[] }
-      ]
-    }
-  ]
-}`;
-}
-
-function normalizeSpec(raw, topic) {
-  const fallback = getFallbackSpec(topic);
-  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.beats) || raw.beats.length < 4) {
-    return fallback;
   }
 
-  const duration = Number(raw.totalDurationSec);
-  const totalDurationSec =
-    Number.isFinite(duration) && duration >= 20 && duration <= 25 ? Math.round(duration) : 23;
+  return genericPillarSpec(p, topic);
+}
 
-  const beats = raw.beats.slice(0, 4).map((beat, idx) => {
-    const fb = fallback.beats[idx];
-    const type = VALID_BEAT_TYPES.has(beat?.type) ? beat.type : fb.type;
-    const sceneType = VALID_SCENE_TYPES.has(beat?.sceneType) ? beat.sceneType : fb.sceneType;
-    const startSec = Number.isFinite(Number(beat?.startSec)) ? Number(beat.startSec) : fb.startSec;
-    const endSec = Number.isFinite(Number(beat?.endSec)) ? Number(beat.endSec) : fb.endSec;
+const GENERIC_BEATS = {
+  numerology: {
+    pills: ['अंक ज्योतिष', 'आत्म-चिंतन • अंक'],
+    beats: [
+      ['astrology_orbit', 'जन्म तारीख के अंक', 'क्या आपने कभी सोचा है कि आपकी जन्म तारीख के अंक आपके स्वभाव के बारे में क्या इशारा करते हैं?', [['जन्म तारीख के अंक', ['अंक']], ['स्वभाव का इशारा', ['स्वभाव']]]],
+      ['night_mountains', 'मूलांक का अर्थ', 'अंक ज्योतिष में जन्म तारीख के अंकों को जोड़कर मूलांक निकाला जाता है, और हर अंक एक ग्रह की ऊर्जा से जोड़ा जाता है।', [['तारीख से मूलांक', ['मूलांक']], ['ग्रह की ऊर्जा', ['ग्रह']]]],
+      ['silhouette_talk', 'आत्म-चिंतन का साधन', 'इसे भविष्यवाणी नहीं, खुद को समझने का एक आईना मानें, और अपनी आदतों व भावनाओं को शांति से देखें।', [['भविष्यवाणी नहीं', ['नहीं']], ['खुद को समझें', ['समझें']]]],
+      ['comment_cta', 'कमेंट में बताएं 👇', 'कमेंट में लिखें, आपको अपने अंक की कौन सी बात सबसे सच्ची लगती है?', [['कमेंट में लिखें', ['कमेंट']], ['आपका अनुभव ✨', ['अनुभव']]]],
+    ],
+  },
+  reiki: {
+    pills: ['रेकी विश्राम', 'शांत पल • सांस'],
+    beats: [
+      ['reiki_lotus', 'शांत पल', 'थके हुए मन को कभी-कभी सबसे ज़्यादा ज़रूरत सिर्फ़ कुछ शांत पलों की होती है, क्या आपको भी ऐसा लगता है?', [['कुछ शांत पल', ['शांत']], ['थके मन के लिए', ['मन']]]],
+      ['reiki_lotus', 'वैकल्पिक सहयोग', 'रेकी एक वैकल्पिक विश्राम अभ्यास है, जो धीमी सांस और स्थिर ध्यान के साथ भीतर की बेचैनी को हल्का करने में सहयोग दे सकता है।', [['वैकल्पिक विश्राम', ['विश्राम']], ['धीमी सांस', ['सांस']]]],
+      ['heart_halves', 'आज का अभ्यास', 'तीन गहरी सांस लें, कंधे ढीले करें और कुछ पल बस अपनी सांस को महसूस करें।', [['तीन गहरी सांस', ['सांस']], ['कंधे ढीले करें', ['ढीले']]]],
+      ['comment_cta', 'कमेंट में बताएं 👇', 'कमेंट में बताएं, दिन में शांत होने के लिए आप कौन सा छोटा पल चुनते हैं?', [['कमेंट में बताएं', ['कमेंट']], ['आपका पल 🌿', ['पल']]]],
+    ],
+  },
+  tarot: {
+    pills: ['टैरो कार्ड', 'आत्म-चिंतन'],
+    beats: [
+      ['tarot_lantern', 'टैरो • आत्म-चिंतन', 'टैरो का कोई भी कार्ड भविष्य नहीं बताता, तो फिर वह हमें क्या दिखाता है?', [['भविष्य नहीं बताता', ['भविष्य']], ['तो क्या दिखाता?', ['क्या']]]],
+      ['tarot_lantern', 'प्रतीक की भाषा', 'हर कार्ड एक प्रतीक है, जो हमें अपनी मौजूदा भावनाओं और फ़ैसलों को ठहरकर देखने का एक नया नज़रिया देता है।', [['हर कार्ड एक प्रतीक', ['प्रतीक']], ['नया नज़रिया', ['नज़रिया']]]],
+      ['silhouette_talk', 'खुद से सवाल', 'कार्ड देखकर खुद से पूछें, मैं अभी क्या महसूस कर रहा हूँ, और मुझे किस बात पर ध्यान देना है?', [['खुद से सवाल', ['सवाल']], ['क्या महसूस हो रहा', ['महसूस']]]],
+      ['comment_cta', 'कमेंट में बताएं 👇', 'कमेंट में लिखें, आज आपके मन में कौन सा सवाल घूम रहा है?', [['कमेंट में लिखें', ['कमेंट']], ['आपका सवाल ✨', ['सवाल']]]],
+    ],
+  },
+  astrology: {
+    pills: ['ज्योतिष', 'ग्रह • मन • संतुलन'],
+    beats: [
+      ['astrology_orbit', 'ग्रह और मन', 'ज्योतिष में ग्रहों को अक्सर डर से जोड़ा जाता है, पर क्या यह पूरी सच्चाई है?', [['ग्रहों का डर?', ['डर?']], ['पूरी सच्चाई नहीं', ['सच्चाई']]]],
+      ['night_mountains', 'प्रतीक, फ़ैसला नहीं', 'वैदिक परंपरा में ग्रह जीवन के अलग-अलग पहलुओं के प्रतीक हैं, और उन्हें समझना खुद को जानने की एक कोशिश भर है।', [['ग्रह प्रतीक हैं', ['प्रतीक']], ['खुद को जानना', ['जानना']]]],
+      ['heart_halves', 'सजग रहने की आदत', 'किसी भी नतीजे से डरने के बजाय अपनी आदतों को देखें, धैर्य रखें और ज़रूरत हो तो किसी भरोसेमंद से बात करें।', [['डर नहीं, धैर्य', ['धैर्य']], ['आदतों को देखें', ['आदतों']]]],
+      ['comment_cta', 'कमेंट में बताएं 👇', 'कमेंट में बताएं, ज्योतिष आपके लिए डर है या मार्गदर्शन?', [['कमेंट में बताएं', ['कमेंट']], ['आपकी राय ✨', ['राय']]]],
+    ],
+  },
+  mythology: {
+    pills: ['पौराणिक कथा', 'सीख • धैर्य'],
+    beats: [
+      ['mythology_waves', 'कथा का आईना', 'हमारी पौराणिक कथाएं सिर्फ़ किस्से नहीं हैं, वे आज की उलझनों का आईना भी हैं।', [['सिर्फ़ किस्से नहीं', ['किस्से']], ['आज का आईना', ['आईना']]]],
+      ['mythology_waves', 'मुश्किल घड़ी का चुनाव', 'हर कथा में कोई पात्र किसी मुश्किल घड़ी में चुनाव करता है, और वही चुनाव हमें धैर्य, कर्तव्य या करुणा का रास्ता दिखाता है।', [['मुश्किल घड़ी का चुनाव', ['चुनाव']], ['धैर्य और करुणा', ['करुणा']]]],
+      ['silhouette_talk', 'आज की सीख', 'अगली बार जब उलझन हो, तो एक पल रुककर सोचें कि वह पात्र आपकी जगह होता तो क्या करता।', [['एक पल रुकें', ['रुकें']], ['पात्र से सीख', ['सीख']]]],
+      ['comment_cta', 'कमेंट में बताएं 👇', 'कमेंट में लिखें, आपकी पसंदीदा पौराणिक कथा कौन सी है?', [['कमेंट में लिखें', ['कमेंट']], ['आपकी कथा ✨', ['कथा']]]],
+    ],
+  },
+};
 
-    const captions = Array.isArray(beat?.captions) && beat.captions.length > 0
-      ? beat.captions
-          .filter((c) => c && typeof c.text === 'string' && c.text.trim())
-          .map((c) => ({
-            text: c.text.trim(),
-            highlightWords: Array.isArray(c.highlightWords)
-              ? c.highlightWords.filter((w) => typeof w === 'string' && w.trim())
-              : [],
-          }))
-      : fb.captions;
-
-    return {
-      id: typeof beat?.id === 'string' && beat.id.trim() ? beat.id.trim() : fb.id,
-      type,
-      startSec,
-      endSec: endSec > startSec ? endSec : fb.endSec,
-      sceneType,
-      calloutPill:
-        typeof beat?.calloutPill === 'string' && beat.calloutPill.trim()
-          ? beat.calloutPill.trim()
-          : fb.calloutPill,
-      narration:
-        typeof beat?.narration === 'string' && beat.narration.trim()
-          ? beat.narration.trim()
-          : fb.narration,
-      captions: captions.length > 0 ? captions : fb.captions,
-    };
-  });
-
+function genericPillarSpec(pillar, topic) {
+  const g = GENERIC_BEATS[pillar] || GENERIC_BEATS.mythology;
+  const times = [[0, 3], [3, 11], [11, 19], [19, 23]];
   return {
-    topic: typeof raw.topic === 'string' && raw.topic.trim() ? raw.topic.trim() : topic,
-    totalDurationSec,
-    topPill: typeof raw.topPill === 'string' && raw.topPill.trim() ? raw.topPill.trim() : fallback.topPill,
-    bottomPill:
-      typeof raw.bottomPill === 'string' && raw.bottomPill.trim()
-        ? raw.bottomPill.trim()
-        : fallback.bottomPill,
-    beats,
+    topic,
+    totalDurationSec: 23,
+    topPill: g.pills[0],
+    bottomPill: g.pills[1],
+    beats: g.beats.map(([sceneType, calloutPill, narration, caps], idx) => ({
+      id: `beat-${idx + 1}-${VALID_BEAT_TYPES[idx]}`,
+      type: VALID_BEAT_TYPES[idx],
+      startSec: times[idx][0],
+      endSec: times[idx][1],
+      sceneType,
+      calloutPill,
+      narration,
+      captions: caps.map(([text, highlightWords]) => ({ text, highlightWords })),
+    })),
   };
 }
 
-async function generateFromOllama(topic) {
-  const response = await fetch(OLLAMA_URL, {
+const BRAND_CTA_RE = /shiviehealing\.com|96345|14416|tele-?\s*manas/i;
+const TELEMANAS_RE = /14416|tele-?\s*manas/i;
+
+/** Patch CTA so it always carries site/phone/Tele-MANAS; counselling always carries Tele-MANAS. */
+function ensureBrandCta(spec) {
+  const cta = spec.beats[spec.beats.length - 1];
+  let n = String(cta.narration || '').trim();
+  const notes = [];
+  if (!BRAND_CTA_RE.test(n)) {
+    n = `${n} डॉ. शिवी गुप्ता, shiviehealing.com।`;
+    notes.push('cta: appended brand site');
+  }
+  if (spec.pillar === 'counselling' && !TELEMANAS_RE.test(n)) {
+    n = `${n} संकट में Tele-MANAS 14416 पर संपर्क करें।`;
+    notes.push('cta: appended Tele-MANAS');
+  }
+  cta.narration = n;
+  return notes;
+}
+
+/** Contiguous beat timing scaled to total (voice step re-times to real audio later). */
+function retimeBeats(spec) {
+  const ratios = [0, 4, 12, 20, 26];
+  const total = spec.totalDurationSec;
+  spec.beats.forEach((b, i) => {
+    b.startSec = Number(((ratios[i] / 26) * total).toFixed(2));
+    b.endSec = Number(((ratios[i + 1] / 26) * total).toFixed(2));
+  });
+}
+
+function getFallbackSpec(topic, pillar) {
+  const spec = getPillarFallback(topic, pillar);
+  spec.pillar = pillar || inferPillar(topic);
+  spec.topic = topic;
+  spec.totalDurationSec = TARGET_DURATION_SEC;
+  ensureBrandCta(spec);
+  retimeBeats(spec);
+  return orderKeys(spec);
+}
+
+function orderKeys(spec) {
+  const { topic, pillar, totalDurationSec, topPill, bottomPill, beats } = spec;
+  return { topic, pillar, totalDurationSec, topPill, bottomPill, beats };
+}
+
+class RejectError extends Error {}
+
+const DEVANAGARI = /[ऀ-ॿ]/g;
+const LETTERS = /[\p{L}]/gu;
+
+function devanagariRatio(str) {
+  const letters = String(str).match(LETTERS) || [];
+  if (letters.length === 0) return 0;
+  return (String(str).match(DEVANAGARI) || []).length / letters.length;
+}
+
+function buildPrompt(topic, pillar, angle, priors) {
+  const avoid = [];
+  let budget = 1800;
+  for (const pr of priors) {
+    for (const line of [pr.hook, pr.cta]) {
+      const t = String(line || '').replace(/\s+/g, ' ').trim().slice(0, 110);
+      if (t && budget - t.length > 0) {
+        avoid.push(`- ${t}`);
+        budget -= t.length;
+      }
+    }
+  }
+  const scenes = PILLAR_SCENES[pillar].join(' | ');
+  return `You are a Hindi vertical Reel scriptwriter for Dr. Shivie Gupta (डॉ. शिवी गुप्ता: voice-only counselling, optional Reiki, reflective guidance).
+Write ONE fresh 24-28 second Reel spec as a single valid JSON object for pillar "${pillar}", topic "${topic}".${angle ? ` Angle: ${angle}.` : ''}
+Guardrails: ${PILLAR_BRIEF[pillar]}
+Language: clean conversational Hindi in Devanagari only (no Hinglish captions). Never mention "Mulank 6", "6 • 15 • 24" or SamvadUrja unless the topic itself is Mulank 6. No medical claims or guarantees.
+Total spoken narration across the 4 beats: about 300-380 Devanagari characters.
+
+Beats in this exact order: 1 "hook" (0-4s, a specific relatable question or surprising line), 2 "story" (4-12s, everyday situation tied to the topic), 3 "examples" (12-20s, 1-2 concrete calm steps or insights), 4 "cta" (20-26s, a natural close that mentions डॉ. शिवी गुप्ता and shiviehealing.com or +91 96345 12156${pillar === 'counselling' ? ', plus Tele-MANAS 14416 for urgent distress' : ''}).
+sceneType must be one of: night_mountains, heart_halves, umbrella_rain, silhouette_talk, calendar_cta, comment_cta, tarot_lantern, mythology_waves, reiki_lotus, astrology_orbit (prefer ${scenes} for this pillar).
+Captions: 2-3 per beat, 2-4 Devanagari words each; every highlightWords entry must appear verbatim inside that caption's text.
+${avoid.length ? `Do NOT reuse or paraphrase these earlier hooks/CTAs:\n${avoid.join('\n')}\n` : ''}
+Return ONLY JSON:
+{"topic":"${topic}","totalDurationSec":26,"topPill":"<short Devanagari pill>","bottomPill":"<short pill>","beats":[{"id":"beat-1-hook","type":"hook","startSec":0,"endSec":4,"sceneType":"...","calloutPill":"...","narration":"...","captions":[{"text":"...","highlightWords":["..."]}]}]}`;
+}
+
+function validateAndNormalize(raw, topic, pillar, priors) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.beats) || raw.beats.length < 4) {
+    throw new RejectError('schema: fewer than 4 beats');
+  }
+  const warnings = [];
+  const duration = Number(raw.totalDurationSec);
+  const totalDurationSec =
+    Number.isFinite(duration) && duration >= MIN_DURATION_SEC && duration <= MAX_DURATION_SEC
+      ? Math.round(duration)
+      : TARGET_DURATION_SEC;
+  if (totalDurationSec !== Math.round(duration)) warnings.push(`totalDurationSec ${raw.totalDurationSec} out of range, set ${TARGET_DURATION_SEC}`);
+
+  const scenes = PILLAR_SCENES[pillar];
+  const beats = raw.beats.slice(0, 4).map((beat, idx) => {
+    const narration = typeof beat?.narration === 'string' ? beat.narration.trim() : '';
+    if (narration.length < 15 || narration.length > 260) {
+      throw new RejectError(`beat ${idx + 1}: narration length ${narration.length} outside 15-260`);
+    }
+    if (devanagariRatio(narration) < 0.6) throw new RejectError(`beat ${idx + 1}: narration not Devanagari`);
+    const captions = (Array.isArray(beat?.captions) ? beat.captions : [])
+      .filter((c) => c && typeof c.text === 'string' && c.text.trim())
+      .map((c) => {
+        const text = c.text.trim();
+        const hl = (Array.isArray(c.highlightWords) ? c.highlightWords : []).filter(
+          (w) => typeof w === 'string' && w.trim() && text.includes(w),
+        );
+        return { text, highlightWords: hl };
+      });
+    if (captions.length === 0) throw new RejectError(`beat ${idx + 1}: no usable captions`);
+    if (captions.some((c) => devanagariRatio(c.text) < 0.4 && !/\d/.test(c.text))) {
+      throw new RejectError(`beat ${idx + 1}: non-Devanagari caption`);
+    }
+    let sceneType = beat?.sceneType;
+    if (!VALID_SCENE_TYPES.has(sceneType)) {
+      sceneType = scenes[Math.min(idx, scenes.length - 1)];
+      warnings.push(`beat ${idx + 1}: invalid sceneType -> ${sceneType}`);
+    }
+    const calloutPill =
+      typeof beat?.calloutPill === 'string' && beat.calloutPill.trim() ? beat.calloutPill.trim() : '';
+    if (!calloutPill) throw new RejectError(`beat ${idx + 1}: missing calloutPill`);
+    return {
+      id: `beat-${idx + 1}-${VALID_BEAT_TYPES[idx]}`,
+      type: VALID_BEAT_TYPES[idx],
+      startSec: 0,
+      endSec: 0,
+      sceneType,
+      calloutPill,
+      narration,
+      captions,
+    };
+  });
+
+  const [defTop, defBottom] = PILLAR_DEFAULT_PILLS[pillar];
+  const pill = (v, d) => {
+    const t = typeof v === 'string' ? v.trim() : '';
+    if (t && t.length <= 40) return t;
+    warnings.push(`pill defaulted: ${d}`);
+    return d;
+  };
+  const spec = orderKeys({
+    topic,
+    pillar,
+    totalDurationSec,
+    topPill: pill(raw.topPill, defTop),
+    bottomPill: pill(raw.bottomPill, defBottom),
+    beats,
+  });
+
+  warnings.push(...ensureBrandCta(spec));
+  retimeBeats(spec);
+
+  const total = beats.reduce((n, b) => n + b.narration.length, 0);
+  if (total < 220 || total > 640) throw new RejectError(`narration total ${total} chars outside 220-640`);
+
+  const hits = scanBanned({ spec: JSON.stringify(spec) }, topic);
+  if (hits.length) throw new RejectError(`banned content: ${hits.map((h) => h.pattern).join(', ')}`);
+
+  const hook = beats[0].narration;
+  const body = beats.slice(1, -1).map((b) => b.narration).join(' ');
+  for (const pr of priors) {
+    const jh = jaccard(hook, pr.hook);
+    // CTAs carry a mandated brand sentence, so similarity there is expected: only hook and body must differ.
+    const jb = jaccard(body, pr.body ?? pr.narration);
+    if (jh > OVERLAP_LIMIT) throw new RejectError(`hook overlaps ${pr.run} (${jh.toFixed(2)})`);
+    if (jb > BODY_OVERLAP_LIMIT) throw new RejectError(`body overlaps ${pr.run} (${jb.toFixed(2)})`);
+  }
+  return { spec, warnings };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function listOllamaModels() {
+  const res = await fetch(`${OLLAMA_BASE}/api/tags`, { signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(`/api/tags HTTP ${res.status}`);
+  const data = await res.json();
+  return (data.models || []).map((m) => m.name);
+}
+
+async function callOllama(model, prompt) {
+  const response = await fetch(`${OLLAMA_BASE}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: OLLAMA_MODEL,
-      prompt: buildPrompt(topic),
+      model,
+      prompt,
       format: 'json',
       stream: false,
+      think: false,
+      keep_alive: '30m',
+      options: {
+        temperature: 0.9,
+        top_p: 0.95,
+        seed: crypto.randomInt(1, 2 ** 31 - 1),
+        num_predict: 900,
+        num_ctx: 4096,
+      },
     }),
-    signal: AbortSignal.timeout(90000),
+    signal: AbortSignal.timeout(OLLAMA_TIMEOUT_MS),
   });
-
   if (!response.ok) {
-    throw new Error(`Ollama HTTP ${response.status}`);
+    const body = (await response.text().catch(() => '')).slice(0, 200);
+    throw new Error(`Ollama HTTP ${response.status} ${body}`);
   }
-
   const data = await response.json();
-  if (!data || typeof data.response !== 'string') {
-    throw new Error('Missing Ollama response payload');
+  if (!data || typeof data.response !== 'string' || !data.response.trim()) {
+    throw new Error('empty Ollama response');
+  }
+  if ((data.prompt_eval_count || 0) + (data.eval_count || 0) >= 4000) {
+    console.warn(`[generate-spec] warning: context nearly full (prompt ${data.prompt_eval_count} + gen ${data.eval_count} of 4096)`);
+  }
+  try {
+    return JSON.parse(data.response);
+  } catch {
+    const m = data.response.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('response is not JSON');
+    return JSON.parse(m[0]);
+  }
+}
+
+async function generateSpec({ topic, pillar, angle, runDir }) {
+  const priors = loadPriorSpecs(PRIOR_AVOID_COUNT, runDir);
+  const prompt = buildPrompt(topic, pillar, angle, priors);
+  const reasons = [];
+  let models;
+  try {
+    const available = await listOllamaModels();
+    models = MODEL_CHAIN.filter((m) => available.some((a) => a === m || a === `${m}:latest`));
+    if (models.length === 0) reasons.push(`none of ${MODEL_CHAIN.join(', ')} installed in Ollama`);
+  } catch (err) {
+    models = [];
+    reasons.push(`Ollama unreachable at ${OLLAMA_BASE}: ${err.message}`);
   }
 
-  return JSON.parse(data.response);
+  for (const model of models) {
+    for (let attempt = 0; attempt <= OLLAMA_RETRIES; attempt++) {
+      try {
+        const raw = await callOllama(model, prompt);
+        const { spec, warnings } = validateAndNormalize(raw, topic, pillar, priors);
+        for (const w of warnings) console.warn(`[generate-spec] note: ${w}`);
+        return { spec, source: `ollama:${model}`, attempts: reasons.length + 1, reasons, priorsChecked: priors.length };
+      } catch (err) {
+        const msg = `${model} attempt ${attempt + 1}: ${err.name === 'TimeoutError' ? 'timeout' : err.message}`;
+        reasons.push(msg);
+        console.warn(`[generate-spec] ${msg}`);
+        if (!(err instanceof RejectError)) await sleep(1500);
+      }
+    }
+  }
+
+  console.warn(`[generate-spec] falling back to pillar-aware static spec (${reasons.slice(-1)[0] || 'no model'})`);
+  const spec = getFallbackSpec(topic, pillar);
+  const hits = scanBanned({ spec: JSON.stringify(spec) }, topic);
+  if (hits.length) throw new Error(`fallback spec failed banned scan: ${hits.map((h) => h.pattern).join(', ')}`);
+  for (const pr of priors) {
+    if (jaccard(spec.beats[0].narration, pr.hook) > OVERLAP_LIMIT) {
+      console.warn(`[generate-spec] warning: fallback hook repeats ${pr.run}; self-eval will flag it`);
+      break;
+    }
+  }
+  return { spec, source: 'fallback', attempts: reasons.length, reasons, priorsChecked: priors.length };
 }
 
 async function main() {
-  const { topic } = parseArgs(process.argv.slice(2));
-  const raw = await generateFromOllama(topic);
-  const spec = normalizeSpec(raw, topic);
-
-  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(spec, null, 2)}\n`, 'utf8');
-  console.log(`Generated ${OUTPUT_PATH} [source: ollama, beats: ${spec.beats.length}, duration: ${spec.totalDurationSec}s]`);
+  const args = parseArgs(process.argv.slice(2));
+  const { spec, source, attempts, reasons, priorsChecked } = await generateSpec(args);
+  const specPath = path.join(args.runDir, 'spec.json');
+  atomicWriteJson(specPath, spec);
+  atomicWriteJson(path.join(args.runDir, 'generation-meta.json'), {
+    source,
+    pillar: args.pillar,
+    topic: args.topic,
+    attempts,
+    reasons,
+    priorsChecked,
+    generatedAt: new Date().toISOString(),
+  });
+  console.log(`Generated ${specPath} [source: ${source}, pillar: ${spec.pillar}, beats: ${spec.beats.length}, duration: ${spec.totalDurationSec}s]`);
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error(err.message || err);
   process.exit(1);
 });

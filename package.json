@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "create-reel": "node scripts/create-reel.mjs",
-    "create-short": "node scripts/create-reel.mjs"
+    "create-short": "node scripts/create-reel.mjs",
+    "create-flow": "node scripts/create-flow-reel.mjs"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.22.3",

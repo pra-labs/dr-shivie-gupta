@@ -1,0 +1,84 @@
+{
+  "topic": "Five Reiki Principles for Today",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "रेकी सिद्धांत",
+  "bottomPill": "आज का दिन",
+  "scenePrompts": [
+    "an Indian woman waking up in a sunlit bedroom, stretching with a hopeful smile, morning light through curtains",
+    "five small glowing lotus flowers in a row on a wooden shelf, soft sage and terracotta background, painterly",
+    "a woman making morning tea in a bright kitchen with a calm focused expression, plants on the sill",
+    "a woman sitting on a balcony at sunrise, hands in her lap, eyes closed, gentle breeze",
+    "a smiling woman walking in a garden path, golden ribbons of light flowing around her, bright morning"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "आज का दिन हल्क",
+      "narration": "आज का दिन हल्का कैसे बनाएँ?",
+      "captions": [
+        {
+          "text": "आज का दिन हल्का",
+          "highlightWords": [
+            "हल्का"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "क्रोध नहीं, चि",
+      "narration": "रेकी के सिद्धांत याद दिलाते हैं: आज क्रोध नहीं, चिंता नहीं, आभार, मेहनत और दया।",
+      "captions": [
+        {
+          "text": "क्रोध नहीं, चिंता नहीं",
+          "highlightWords": [
+            "चिंता"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "एक सिद्धांत चु",
+      "narration": "सुबह एक सिद्धांत चुनें और दिन भर उसे याद रखें। यह आत्म-चिंतन का तरीका है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "एक सिद्धांत चुनें",
+          "highlightWords": [
+            "एक"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

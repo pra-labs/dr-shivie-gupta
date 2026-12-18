@@ -1,0 +1,84 @@
+{
+  "topic": "A Slow Evening Ritual",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "धीमी शाम",
+  "bottomPill": "मन को उतरना",
+  "scenePrompts": [
+    "an Indian woman closing a laptop at a desk at sunset, still tense, warm orange window light",
+    "a busy mind shown as swirling thin lines above a quiet woman on a sofa, muted teal and amber",
+    "a woman dimming a lamp and holding a warm glass of water in a cozy living room, evening mood",
+    "a woman sitting with palms resting in her lap and eyes closed, a diya glowing, soft shadows",
+    "a peaceful woman in a dim cozy room, ribbons of golden light drifting slowly around her"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "काम बंद, मन चा",
+      "narration": "शाम को काम बंद होने के बाद भी मन क्यों चलता रहता है?",
+      "captions": [
+        {
+          "text": "काम बंद, मन चालू",
+          "highlightWords": [
+            "मन"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "मन को उतरने का",
+      "narration": "दिन का शोर थमता है, पर मन को उतरने का समय चाहिए। एक छोटा रिवाज उसे धीमा करता है।",
+      "captions": [
+        {
+          "text": "मन को उतरने का समय",
+          "highlightWords": [
+            "उतरने"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "लाइट धीमी करें",
+      "narration": "लाइट धीमी करें, गुनगुना पानी पिएँ और दो मिनट हथेलियाँ गोद में रखें। यह आराम है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "लाइट धीमी करें",
+          "highlightWords": [
+            "धीमी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

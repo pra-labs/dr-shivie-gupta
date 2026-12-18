@@ -6,7 +6,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Work Burnout & Exhaustion हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -60,9 +60,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -81,7 +81,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Exam & Academic Pressure हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -135,9 +135,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -156,7 +156,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Post-Breakup Grief हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -210,9 +210,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -231,7 +231,7 @@
     "hook_0_3s": "भीड़ में रहकर भी अचानक घबराहट क्यों होने लगती है?",
     "voiceId": "HC",
     "topPill": "भीड़ में घबराहट • डॉ. शिवी गुप्ता",
-    "bottomPill": "drshiviegupta.com • +91 98378 91692",
+    "bottomPill": "shiviehealing.com • +91 96345 12156",
     "beats": [
       {
         "id": "beat-1-hook",
@@ -293,9 +293,9 @@
         "startSec": 22,
         "endSec": 31,
         "sceneType": "calendar_cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • drshiviegupta.com",
+        "calloutPill": "डॉ. शिवी गुप्ता • shiviehealing.com",
         "characterRole": "none",
-        "narration": "गोपनीय वॉइस-ओनली काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस-ओनली काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -314,7 +314,7 @@
     "hook_0_3s": "काम में अच्छा करने के बाद भी खुद पर शक क्यों होता है?",
     "voiceId": "HC",
     "topPill": "ऑफिस में आत्म-संदेह • डॉ. शिवी गुप्ता",
-    "bottomPill": "drshiviegupta.com • +91 98378 91692",
+    "bottomPill": "shiviehealing.com • +91 96345 12156",
     "beats": [
       {
         "id": "beat-1-hook",
@@ -376,9 +376,9 @@
         "startSec": 22,
         "endSec": 31,
         "sceneType": "calendar_cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • drshiviegupta.com",
+        "calloutPill": "डॉ. शिवी गुप्ता • shiviehealing.com",
         "characterRole": "none",
-        "narration": "गोपनीय वॉइस-ओनली काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस-ओनली काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -397,7 +397,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Sleeplessness & Overthinking हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -451,9 +451,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -472,7 +472,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Family Expectation Conflict हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -526,9 +526,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -547,7 +547,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Loneliness in a New City हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -601,9 +601,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -622,7 +622,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Career Switch Fear हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -676,9 +676,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -697,7 +697,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Panic Attacks Before Meetings हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -751,9 +751,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -772,7 +772,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Perfectionism Paralysis हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -826,9 +826,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -847,7 +847,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Caretaker Fatigue हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -901,9 +901,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -922,7 +922,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Financial Stress & Worry हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -976,9 +976,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -997,7 +997,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Sibling Rivalry & Comparison हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1051,9 +1051,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1072,7 +1072,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Grief After Losing a Loved One हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1126,9 +1126,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1147,7 +1147,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Fear of Public Speaking हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1201,9 +1201,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1222,7 +1222,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Toxic Workplace Boundaries हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1276,9 +1276,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1297,7 +1297,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Postpartum Emotional Overwhelm हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1351,9 +1351,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1372,7 +1372,7 @@
     "hook_0_3s": "जब दोनों एक ही घर में हों, पर बात करना मुश्किल लगे?",
     "voiceId": "HC",
     "topPill": "रिश्तों में संवाद • डॉ. शिवी गुप्ता",
-    "bottomPill": "drshiviegupta.com • +91 98378 91692",
+    "bottomPill": "shiviehealing.com • +91 96345 12156",
     "beats": [
       {
         "id": "beat-1-hook",
@@ -1434,9 +1434,9 @@
         "startSec": 22,
         "endSec": 31,
         "sceneType": "calendar_cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • drshiviegupta.com",
+        "calloutPill": "डॉ. शिवी गुप्ता • shiviehealing.com",
         "characterRole": "none",
-        "narration": "गोपनीय वॉइस-ओनली कपल काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस-ओनली कपल काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1455,7 +1455,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि In-Law Adjustment Stress हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1509,9 +1509,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1530,7 +1530,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Quarter-Life Crisis हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1584,9 +1584,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1605,7 +1605,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Mid-Life Purpose Doubt हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1659,9 +1659,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1680,7 +1680,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Retirement Identity Loss हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1734,9 +1734,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1755,7 +1755,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Chronic Procrastination हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1809,9 +1809,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1830,7 +1830,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Rejection Sensitivity हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1884,9 +1884,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1905,7 +1905,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Body Image Insecurity हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -1959,9 +1959,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -1980,7 +1980,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Comparison on Social Media हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2034,9 +2034,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2055,7 +2055,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Decision Fatigue हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2109,9 +2109,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2130,7 +2130,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Anger Outbursts at Home हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2184,9 +2184,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2205,7 +2205,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Guilt Over Saying No हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2259,9 +2259,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2280,7 +2280,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Fear of Failure हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2334,9 +2334,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2355,7 +2355,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Fear of Success हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2409,9 +2409,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2430,7 +2430,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Childhood Emotional Neglect हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2484,9 +2484,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2505,7 +2505,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Trust Issues in Relationships हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2559,9 +2559,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2580,7 +2580,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Long-Distance Relationship Strain हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2634,9 +2634,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2655,7 +2655,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Divorce Recovery हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2709,9 +2709,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2730,7 +2730,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Single Parenting Stress हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2784,9 +2784,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2805,7 +2805,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Teenage Rebellion & Parent Worry हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2859,9 +2859,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2880,7 +2880,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Empty Nest Syndrome हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -2934,9 +2934,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -2955,7 +2955,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Elder Care Burnout हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3009,9 +3009,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3030,7 +3030,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Job Loss & Identity Shock हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3084,9 +3084,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3105,7 +3105,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Startup Founder Loneliness हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3159,9 +3159,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3180,7 +3180,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Creative Block & Self-Doubt हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3234,9 +3234,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3255,7 +3255,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Academic PhD Isolation हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3309,9 +3309,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3330,7 +3330,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Medical Diagnosis Anxiety हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3384,9 +3384,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3405,7 +3405,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Health Hypochondria हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3459,9 +3459,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3480,7 +3480,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Phobia of Flying हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3534,9 +3534,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3555,7 +3555,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Driving Anxiety हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3609,9 +3609,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3630,7 +3630,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Nighttime Racing Thoughts हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3684,9 +3684,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3705,7 +3705,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Morning Dread हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3759,9 +3759,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3780,7 +3780,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Sunday Scaries हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3834,9 +3834,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3855,7 +3855,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन People-Pleasing Exhaustion हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3909,9 +3909,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -3930,7 +3930,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Codependency in Love हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -3984,9 +3984,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4005,7 +4005,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Emotional Numbness हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4059,9 +4059,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4080,7 +4080,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Suppressed Tears हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4134,9 +4134,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4155,7 +4155,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Unresolved Resentment हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4209,9 +4209,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4230,7 +4230,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Forgiving Yourself हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4284,9 +4284,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4305,7 +4305,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Letting Go of Control हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4359,9 +4359,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4380,7 +4380,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Coping with Sudden Change हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4434,9 +4434,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4455,7 +4455,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Relocation Homesickness हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4509,9 +4509,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4530,7 +4530,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Cultural Shock Abroad हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4584,9 +4584,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4605,7 +4605,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Workplace Bullying हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4659,9 +4659,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4680,7 +4680,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Micromanagement Stress हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4734,9 +4734,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4755,7 +4755,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Undervalued at Work हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4809,9 +4809,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4830,7 +4830,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Salary Negotiation Anxiety हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4884,9 +4884,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4905,7 +4905,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Interview Freeze हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -4959,9 +4959,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -4980,7 +4980,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Stage Fright हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5034,9 +5034,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5055,7 +5055,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Memory Blank Under Stress हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5109,9 +5109,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5130,7 +5130,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Seasonal Mood Dip हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5184,9 +5184,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5205,7 +5205,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Festival Loneliness हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5259,9 +5259,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5280,7 +5280,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Birthday Blues हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5334,9 +5334,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5355,7 +5355,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Anniversary Grief हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5409,9 +5409,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5430,7 +5430,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Friendship Drift हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5484,9 +5484,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5505,7 +5505,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Betrayal by a Close Friend हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5559,9 +5559,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5580,7 +5580,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Gossip & Reputation Worry हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5634,9 +5634,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5655,7 +5655,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Digital Detox Withdrawal हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5709,9 +5709,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5730,7 +5730,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Doomscrolling Habit हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5784,9 +5784,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5805,7 +5805,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Validation Addiction हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5859,9 +5859,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5880,7 +5880,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Low Self-Worth हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -5934,9 +5934,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -5955,7 +5955,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Negative Self-Talk हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6009,9 +6009,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6030,7 +6030,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Catastrophic Thinking हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6084,9 +6084,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6105,7 +6105,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Hypervigilance हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6159,9 +6159,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6180,7 +6180,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Emotional Burnout in Doctors हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6234,9 +6234,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6255,7 +6255,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Teacher Stress & Compassion Fatigue हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6309,9 +6309,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6330,7 +6330,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Remote Work Isolation हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6384,9 +6384,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6405,7 +6405,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Night Shift Mood Swings हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6459,9 +6459,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6480,7 +6480,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Chronic Pain & Mood हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6534,9 +6534,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6555,7 +6555,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार PCOS & Emotional Fluctuations हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6609,9 +6609,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6630,7 +6630,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Thyroid & Anxiety Overlap हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6684,9 +6684,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6705,7 +6705,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Menopause Mood Shifts हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6759,9 +6759,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6780,7 +6780,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Pre-Wedding Jitters हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6834,9 +6834,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6855,7 +6855,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Arranged Marriage Doubt हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6909,9 +6909,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -6930,7 +6930,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Infertility Emotional Toll हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -6984,9 +6984,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7005,7 +7005,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Miscarriage Silent Grief हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7059,9 +7059,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7080,7 +7080,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Adoption Waiting Anxiety हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7134,9 +7134,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7155,7 +7155,7 @@
     "hook_0_3s": "क्या आपने कभी महसूस किया है कि Step-Parenting Boundaries हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7209,9 +7209,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7230,7 +7230,7 @@
     "hook_0_3s": "अक्सर हम सोचते नहीं, लेकिन Financial Infidelity Stress हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7284,9 +7284,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7305,7 +7305,7 @@
     "hook_0_3s": "दिन की भागदौड़ में कई बार Debt Shame & Silence हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7359,9 +7359,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7380,7 +7380,7 @@
     "hook_0_3s": "जब मन शांत न हो, तब Retirement Savings Worry हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7434,9 +7434,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",
@@ -7455,7 +7455,7 @@
     "hook_0_3s": "क्या आपके साथ भी ऐसा होता है कि Asking for Help Stigma हमारे मन को चुपचाप प्रभावित करता है?",
     "voiceId": "HC",
     "topPill": "मन की बात • डॉ. शिवी गुप्ता",
-    "bottomPill": "Dr. Shivie Gupta • +91 98378 91692",
+    "bottomPill": "Dr. Shivie Gupta • +91 96345 12156",
     "beats": [
       {
         "startSec": 0,
@@ -7509,9 +7509,9 @@
         "startSec": 22,
         "endSec": 30,
         "sceneType": "cta",
-        "calloutPill": "डॉ. शिवी गुप्ता • +91 98378 91692",
+        "calloutPill": "डॉ. शिवी गुप्ता • +91 96345 12156",
         "characterRole": "dr_shivie",
-        "narration": "गोपनीय वॉइस काउंसलिंग के लिए drshiviegupta.com या +91 98378 91692 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
+        "narration": "गोपनीय वॉइस काउंसलिंग के लिए shiviehealing.com या +91 96345 12156 पर जुड़ें। संकट में Tele-MANAS 14416 पर कॉल करें।",
         "captions": [
           {
             "text": "आज ही संपर्क करें",

@@ -1,0 +1,84 @@
+{
+  "topic": "How Distance Reiki Works",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "डिस्टेंस रेकी",
+  "bottomPill": "घर बैठे",
+  "scenePrompts": [
+    "an Indian woman at home looking curiously at her phone on a sofa, cozy living room, warm afternoon light, plants",
+    "a quiet corner of a home with a cushion, a shawl and a small lamp, inviting calm space, sage and terracotta tones",
+    "a woman switching her phone to silent and placing it on a side table, soft light, tidy peaceful room",
+    "a woman sitting comfortably with eyes closed, hands resting on her knees, a diya glowing on a shelf",
+    "a serene woman at peace, golden ribbons of light flowing across the room from a distant window, painterly"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दूर बैठे भी रे",
+      "narration": "क्या दूर बैठे भी रेकी सेशन लिया जा सकता है?",
+      "captions": [
+        {
+          "text": "दूर बैठे भी रेकी",
+          "highlightWords": [
+            "दूर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अपने ही घर में",
+      "narration": "डिस्टेंस रेकी में आप अपने ही घर में, अपनी सुविधा से बैठते हैं।",
+      "captions": [
+        {
+          "text": "अपने ही घर में",
+          "highlightWords": [
+            "घर"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "शांत जगह चुनें",
+      "narration": "शांत जगह चुनें, फ़ोन साइलेंट करें। यह आराम के लिए है, इलाज के लिए नहीं।",
+      "captions": [
+        {
+          "text": "शांत जगह चुनें",
+          "highlightWords": [
+            "शांत"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी के बारे म",
+      "narration": "डिस्टेंस रेकी के बारे में पूछने के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी के बारे में पूछें",
+          "highlightWords": [
+            "पूछने"
+          ]
+        }
+      ]
+    }
+  ]
+}

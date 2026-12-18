@@ -1,0 +1,84 @@
+{
+  "topic": "Caregiver Fatigue",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "देखभाल की थकान",
+  "bottomPill": "अपने लिए रुकना",
+  "scenePrompts": [
+    "an Indian woman helping an elderly parent with medicine at home, caring but visibly tired, warm room",
+    "a woman balancing household tasks, a child's school bag, groceries and a phone, painterly, terracotta palette",
+    "a woman sitting alone on a stair step with her head resting on her hand, quiet pause, soft light",
+    "a woman loosening her shoulders with a long exhale by a window, curtains moving softly",
+    "a gently smiling woman, golden ribbons of light around her shoulders, sunlit room with plants"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "सबकी देखभाल, ख",
+      "narration": "सबकी देखभाल करते-करते क्या थकान महसूस होती है?",
+      "captions": [
+        {
+          "text": "सबकी देखभाल, खुद थके",
+          "highlightWords": [
+            "थके"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "थकान भी असली ह",
+      "narration": "परिवार की ज़िम्मेदारी निभाना प्रेम है, पर थकान भी असली है। अपने लिए रुकना स्वार्थ नहीं है।",
+      "captions": [
+        {
+          "text": "थकान भी असली है",
+          "highlightWords": [
+            "असली"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "दस मिनट बिना क",
+      "narration": "आज दस मिनट बिना किसी काम के बैठें, और साँस के साथ कंधे ढीले करें। रेकी आराम है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "दस मिनट बिना काम",
+          "highlightWords": [
+            "दस मिनट"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

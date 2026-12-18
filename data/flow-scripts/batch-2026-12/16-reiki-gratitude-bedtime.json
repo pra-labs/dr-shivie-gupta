@@ -1,0 +1,84 @@
+{
+  "topic": "Gratitude Before Sleep",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "शुक्रगुज़ारी",
+  "bottomPill": "हल्की नींद",
+  "scenePrompts": [
+    "an Indian woman sitting on the edge of her bed at night, thoughtful, a warm bedside lamp and a window with stars",
+    "scattered small glowing moments like tiny lights floating above a notebook on a bedside table, painterly",
+    "a woman counting three things on her fingers with a soft smile, cozy bedroom, warm light",
+    "a hand resting on the heart over a cotton nightdress, peaceful face on a pillow, dusty teal and amber",
+    "a woman sleeping peacefully, golden ribbons of light above her bed, calm night painterly scene"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "कौन-सा विचार ह",
+      "narration": "सोने से पहले कौन-सा विचार मन को हल्का करता है?",
+      "captions": [
+        {
+          "text": "कौन-सा विचार हल्का करे",
+          "highlightWords": [
+            "हल्का"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "अच्छी बातें छू",
+      "narration": "दिन भर की कमियाँ याद रहती हैं, और अच्छी बातें छूट जाती हैं। शुक्रगुज़ारी संतुलन लाती है।",
+      "captions": [
+        {
+          "text": "अच्छी बातें छूटती हैं",
+          "highlightWords": [
+            "अच्छी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "तीन अच्छी बाते",
+      "narration": "तीन अच्छी बातें याद करें, हथेली दिल पर रखें और मुस्कुराकर साँस लें। यह इलाज नहीं, अभ्यास है।",
+      "captions": [
+        {
+          "text": "तीन अच्छी बातें",
+          "highlightWords": [
+            "तीन"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}

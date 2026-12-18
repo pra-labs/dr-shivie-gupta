@@ -597,12 +597,7 @@ const SilhouetteTalkScene: React.FC<{ frame: number; fps: number }> = ({ frame, 
   );
 };
 
-const CalendarCtaScene: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const badges = [
-    { num: '6', bubble: 'मेरी 6', x: 240, delay: 0, accent: '#E07A5F' },
-    { num: '15', bubble: 'मेरी 15', x: 540, delay: 8, accent: '#2EC4B6' },
-    { num: '24', bubble: 'मेरी 24', x: 840, delay: 16, accent: '#C5A059' },
-  ];
+const CalendarCtaScene: React.FC<{ frame: number }> = ({ frame }) => {
   const lineDraw = interpolate(frame, [6, 42], [600, 0], { extrapolateRight: 'clamp' });
 
   return (
@@ -642,75 +637,6 @@ const CalendarCtaScene: React.FC<{ frame: number; fps: number }> = ({ frame, fps
         opacity="0.45"
       />
 
-      {false && badges.map((b, idx) => {
-        const pop = spring({
-          frame: Math.max(0, frame - b.delay),
-          fps,
-          config: { damping: 14, stiffness: 105 },
-        });
-        const scale = interpolate(pop, [0, 1], [0.8, 1]);
-        const floatY = Math.sin(frame * 0.04 + idx * 1.2) * 5;
-
-        return (
-          <g
-            key={b.num}
-            transform={`translate(${b.x}, ${950 + floatY}) scale(${scale}) translate(${-b.x}, -950)`}
-            opacity={pop}
-          >
-            <rect
-              x={b.x - 102}
-              y="720"
-              width="204"
-              height="68"
-              rx="34"
-              fill="#241D4D"
-              stroke="#C5A059"
-              strokeWidth="2"
-            />
-            <text
-              x={b.x}
-              y="765"
-              textAnchor="middle"
-              fill="#FFF8E7"
-              fontSize="32"
-              fontWeight="700"
-              fontFamily="Noto Sans Devanagari, Poppins, sans-serif"
-            >
-              {b.bubble}
-            </text>
-
-            <rect
-              x={b.x - 110}
-              y="835"
-              width="220"
-              height="240"
-              rx="28"
-              fill="#221B49"
-              stroke={b.accent}
-              strokeWidth="4"
-            />
-            <rect
-              x={b.x - 110}
-              y="835"
-              width="220"
-              height="64"
-              rx="24"
-              fill={b.accent}
-            />
-            <text
-              x={b.x}
-              y="1010"
-              textAnchor="middle"
-              fill="#FFF8E7"
-              fontSize="94"
-              fontWeight="800"
-              fontFamily="Poppins, sans-serif"
-            >
-              {b.num}
-            </text>
-          </g>
-        );
-      })}
     </svg>
   );
 };
@@ -935,7 +861,7 @@ const CommentCtaScene: React.FC<{ frame: number; fps: number; label?: string }> 
       <g transform={`translate(540, 920) scale(${scale}) translate(-540, -920)`} opacity={pop}>
         <rect x="240" y="800" width="600" height="220" rx="36" fill="#221B49" stroke="#C5A059" strokeWidth="4" />
         <text x="540" y="925" textAnchor="middle" fill="#FFF8E7" fontSize="48" fontWeight="800" fontFamily="Noto Sans Devanagari, Poppins, sans-serif">
-          {label || 'कमेंट में बताएं 👇'}
+          {label || ''}
         </text>
       </g>
     </svg>
@@ -951,6 +877,9 @@ export const SceneRenderer: React.FC<{
   transitionType?: string;
   beatFrame?: number;
   runId?: string;
+  headline?: string;
+  contrast?: [string, string];
+  steps?: string[];
 }> = ({
   sceneType,
   frame,
@@ -960,6 +889,9 @@ export const SceneRenderer: React.FC<{
   transitionType = 'smooth_fade',
   beatFrame = 0,
   runId,
+  headline = '',
+  contrast = ['', ''],
+  steps = [],
 }) => {
   const seed = hashRunId(runId);
   const driftDir = seed % 2 === 0 ? 1 : -1;
@@ -990,7 +922,7 @@ export const SceneRenderer: React.FC<{
             <div style={{ textAlign: 'center', transform: `scale(${interpolate(beatFrame, [0, 20], [0.94, 1], { extrapolateRight: 'clamp' })})` }}>
               <div style={{ width: interpolate(beatFrame, [0, 30], [0, 220], { extrapolateRight: 'clamp' }), height: 4, backgroundColor: '#C5A059', margin: '0 auto 28px', borderRadius: 2 }} />
               <div style={{ color: '#FFF8E7', fontSize: 54, fontWeight: 800, lineHeight: 1.35, fontFamily: 'Noto Sans Devanagari, Poppins, sans-serif' }}>
-                शांत मन • स्पष्ट संवाद
+                {headline}
               </div>
             </div>
           </AbsoluteFill>
@@ -1000,10 +932,10 @@ export const SceneRenderer: React.FC<{
           <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 72px' }}>
             <div style={{ display: 'flex', gap: 24, width: '100%' }}>
               <div style={{ flex: 1, backgroundColor: 'rgba(224,122,95,0.16)', border: '1px solid #E07A5F', borderRadius: 24, padding: 28, textAlign: 'center', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
-                अतिरिक्त दबाव
+                {contrast[0]}
               </div>
               <div style={{ flex: 1, backgroundColor: 'rgba(46,196,182,0.16)', border: '1px solid #2EC4B6', borderRadius: 24, padding: 28, textAlign: 'center', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
-                सहज ठहराव
+                {contrast[1]}
               </div>
             </div>
           </AbsoluteFill>
@@ -1012,7 +944,7 @@ export const SceneRenderer: React.FC<{
         return (
           <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 96px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20, width: '100%' }}>
-              {['1. रुकें और सांस लें', '2. बिना जजमेंट सुनें', '3. शांत कदम चुनें'].map((label, idx) => {
+              {steps.map((label, idx) => {
                 const op = interpolate(beatFrame, [idx * 14, idx * 14 + 14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
                 return (
                   <div key={label} style={{ opacity: op, backgroundColor: 'rgba(26,20,59,0.9)', border: '1px solid #C5A059', borderRadius: 20, padding: '20px 28px', color: '#FFF8E7', fontSize: 34, fontWeight: 700 }}>
@@ -1032,7 +964,7 @@ export const SceneRenderer: React.FC<{
       case 'silhouette_talk':
         return <SilhouetteTalkScene frame={frame} fps={fps} />;
       case 'calendar_cta':
-        return <CalendarCtaScene frame={frame} fps={fps} />;
+        return <CalendarCtaScene frame={frame} />;
       case 'tarot_lantern':
         return <TarotLanternScene frame={frame} />;
       case 'mythology_waves':
@@ -1042,7 +974,7 @@ export const SceneRenderer: React.FC<{
       case 'astrology_orbit':
         return <AstrologyOrbitScene frame={frame} />;
       case 'comment_cta':
-        return <CommentCtaScene frame={frame} fps={fps} />;
+        return <CommentCtaScene frame={frame} fps={fps} label={headline} />;
       default:
         return <NightMountainsScene frame={frame} />;
     }

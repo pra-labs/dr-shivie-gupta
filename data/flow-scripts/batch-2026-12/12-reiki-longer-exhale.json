@@ -1,0 +1,84 @@
+{
+  "topic": "Reiki and the Longer Exhale",
+  "pillar": "reiki",
+  "totalDurationSec": 28,
+  "topPill": "लंबी साँस",
+  "bottomPill": "कोमल ठहराव",
+  "scenePrompts": [
+    "an anxious Indian man in a crowded metro train holding a strap, tense shoulders, muted terracotta tones, painterly",
+    "close view of a woman breathing quickly with a hand on her chest, soft focus, warm indoor light",
+    "a woman sitting on a cushion on a balcony with eyes closed, long slow exhale, morning mist and plants",
+    "a woman's hands resting on her belly, cotton kurta, sage green background, gentle light",
+    "a serene woman smiling with closed eyes, ribbons of golden light flowing outward with her breath"
+  ],
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "साँस इतनी छोटी",
+      "narration": "तनाव में साँस इतनी छोटी क्यों हो जाती है?",
+      "captions": [
+        {
+          "text": "साँस इतनी छोटी क्यों",
+          "highlightWords": [
+            "छोटी"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-2-story",
+      "type": "story",
+      "startSec": 6,
+      "endSec": 14,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "लंबी साँस ठहरा",
+      "narration": "जल्दी-जल्दी साँस लेना शरीर को और सतर्क रखता है। लंबी साँस छोड़ना ठहराव देता है।",
+      "captions": [
+        {
+          "text": "लंबी साँस ठहराव",
+          "highlightWords": [
+            "ठहराव"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-3-examples",
+      "type": "examples",
+      "startSec": 14,
+      "endSec": 21,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "चार में लें, छ",
+      "narration": "चार गिनती में साँस लें, छह में छोड़ें, और हथेलियाँ पेट पर रखें। यह रिलैक्सेशन है, इलाज नहीं।",
+      "captions": [
+        {
+          "text": "चार में लें, छह में छोड़ें",
+          "highlightWords": [
+            "छह"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beat-4-cta",
+      "type": "cta",
+      "startSec": 21,
+      "endSec": 28,
+      "sceneType": "silhouette_talk",
+      "calloutPill": "रेकी सेशन",
+      "narration": "रेकी सेशन के लिए डॉ. शिवी गुप्ता से shiviehealing.com या +91 96345 12156। Tele-MANAS 14416 भी उपलब्ध।",
+      "captions": [
+        {
+          "text": "रेकी सेशन",
+          "highlightWords": [
+            "रेकी"
+          ]
+        }
+      ]
+    }
+  ]
+}
